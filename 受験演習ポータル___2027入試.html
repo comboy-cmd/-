@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="受験トレーナー">
+  <title>受験演習ポータル — 2027入試</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Hiragino Sans"', '"Hiragino Kaku Gothic ProN"', 'Meiryo', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    html, body {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior-y: none;
+      overflow-x: hidden;
+    }
+    .pt-safe {
+      padding-top: calc(1rem + var(--safe-top));
+    }
+    .pb-safe {
+      padding-bottom: calc(2rem + var(--safe-bottom));
+    }
+  </style>
+  <script>
+    (function() {
+      try {
+        if (localStorage.getItem('study_portal_dark') === '1') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="min-h-[100dvh] bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased transition-colors">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-20 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 pt-safe pb-3 px-4">
+    <div class="max-w-lg mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center font-bold text-lg shadow-sm">
+          勉
+        </div>
+        <div>
+          <h1 class="text-base font-bold tracking-tight leading-tight">受験演習ポータル</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">2027年度入試・6アプリ統合</p>
+        </div>
+      </div>
+      <button id="darkToggle" type="button" aria-label="ダークモード切替"
+        class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 active:scale-95 transition">
+        <svg id="iconMoon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
+        </svg>
+        <svg id="iconSun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="5"/><path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-lg mx-auto px-4 pt-5 pb-safe space-y-6">
+
+    <!-- Section 1: 演習トレーナー -->
+    <section>
+      <div class="flex items-center justify-between mb-2.5 px-1">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">演習トレーナー（本番DNA 80問）</h2>
+        <span class="text-[11px] text-slate-400 dark:text-slate-500">端末内自動保存</span>
+      </div>
+      <div class="space-y-3" id="trainerList"></div>
+    </section>
+
+    <!-- Section 2: 単語・熟語フラッシュカード -->
+    <section>
+      <div class="flex items-center justify-between mb-2.5 px-1">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">単語・熟語フラッシュカード</h2>
+        <span class="text-[11px] text-slate-400 dark:text-slate-500">スキマ時間向け</span>
+      </div>
+      <div class="space-y-3" id="flashcardList"></div>
+    </section>
+
+    <!-- Footer tip -->
+    <footer class="pt-2 text-center">
+      <p class="text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">
+        Safariの共有ボタン →「ホーム画面に追加」でアプリのように起動できます。<br>
+        学習データはすべてこの端末内（localStorage）にのみ保存されます。
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    const TRAINER_APPS = [
+      {
+        href: './chem.html',
+        badge: '化',
+        badgeClass: 'bg-blue-600 text-white',
+        ringClass: 'hover:border-blue-400 dark:hover:border-blue-500',
+        title: '科学大化学 トレーナー',
+        subtitle: '東京科学大 前期化学・新課程ΔH対応',
+        storageKey: 'titech_chem_trainer_dna_v22',
+        defaultCount: 80
+      },
+      {
+        href: './seikei.html',
+        badge: '政',
+        badgeClass: 'bg-teal-700 text-white',
+        ringClass: 'hover:border-teal-400 dark:hover:border-teal-500',
+        title: '共テ政経 トレーナー',
+        subtitle: '公共、政治・経済・2027新課程',
+        storageKey: 'kyotsu_seikei_trainer_dna_v22',
+        defaultCount: 80
+      },
+      {
+        href: './info1.html',
+        badge: '情',
+        badgeClass: 'bg-indigo-600 text-white',
+        ringClass: 'hover:border-indigo-400 dark:hover:border-indigo-500',
+        title: '共テ情報Ⅰ トレーナー',
+        subtitle: '情報Ⅰ・DNCL/データ活用・2027新課程',
+        storageKey: 'kyotsu_info1_trainer_dna_v22',
+        defaultCount: 80
+      }
+    ];
+
+    const FLASHCARD_APPS = [
+      {
+        href: './kobun.html',
+        badge: '古',
+        badgeClass: 'bg-rose-600 text-white',
+        ringClass: 'hover:border-rose-400 dark:hover:border-rose-500',
+        title: '古文単語テスト',
+        subtitle: 'フラッシュカード演習'
+      },
+      {
+        href: './eitan.html',
+        badge: '単',
+        badgeClass: 'bg-amber-600 text-white',
+        ringClass: 'hover:border-amber-400 dark:hover:border-amber-500',
+        title: '英単語テスト',
+        subtitle: 'フラッシュカード演習'
+      },
+      {
+        href: './eijuku.html',
+        badge: '熟',
+        badgeClass: 'bg-emerald-600 text-white',
+        ringClass: 'hover:border-emerald-400 dark:hover:border-emerald-500',
+        title: '英熟語テスト',
+        subtitle: 'フラッシュカード演習'
+      }
+    ];
+
+    function readTrainerStats(storageKey, defaultCount) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return { total: defaultCount, done: 0, review: 0 };
+        const data = JSON.parse(raw);
+        const total = Array.isArray(data.questions) ? data.questions.length : defaultCount;
+        const done = data.history ? Object.keys(data.history).length : 0;
+        const review = data.reviewMap ? Object.keys(data.reviewMap).length : 0;
+        return { total, done, review };
+      } catch (e) {
+        return { total: defaultCount, done: 0, review: 0 };
+      }
+    }
+
+    function renderApps() {
+      const trainerEl = document.getElementById('trainerList');
+      trainerEl.innerHTML = TRAINER_APPS.map(app => {
+        const st = readTrainerStats(app.storageKey, app.defaultCount);
+        const pct = st.total > 0 ? Math.round((st.done / st.total) * 100) : 0;
+        const reviewPill = st.review > 0
+          ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-800">復習 ${st.review}</span>`
+          : '';
+        return `
+          <a href="${app.href}" class="block rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 ${app.ringClass} p-4 shadow-sm active:scale-[0.99] transition">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl ${app.badgeClass} flex items-center justify-center font-bold text-xl shrink-0 shadow-sm">
+                ${app.badge}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-[15px] text-slate-900 dark:text-white truncate">${app.title}</h3>
+                  <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">${app.subtitle}</p>
+                <div class="flex items-center gap-2 mt-2">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">全${st.total}問</span>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">演習済 ${st.done}（${pct}%）</span>
+                  ${reviewPill}
+                </div>
+              </div>
+            </div>
+          </a>
+        `;
+      }).join('');
+
+      const flashEl = document.getElementById('flashcardList');
+      flashEl.innerHTML = FLASHCARD_APPS.map(app => `
+        <a href="${app.href}" class="block rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 ${app.ringClass} p-4 shadow-sm active:scale-[0.99] transition">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl ${app.badgeClass} flex items-center justify-center font-bold text-lg shrink-0 shadow-sm">
+              ${app.badge}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-bold text-[15px] text-slate-900 dark:text-white truncate">${app.title}</h3>
+                <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">${app.subtitle}</p>
+            </div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    function syncDarkIcons() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.getElementById('iconMoon').classList.toggle('hidden', isDark);
+      document.getElementById('iconSun').classList.toggle('hidden', !isDark);
+    }
+
+    document.getElementById('darkToggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('study_portal_dark', isDark ? '1' : '0'); } catch (e) {}
+      syncDarkIcons();
+    });
+
+    syncDarkIcons();
+    renderApps();
+  </script>
+</body>
+</html>
