@@ -1,0 +1,3129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>古文単語テスト＆フラッシュカード｜必須384語</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --primary: #9f1239;
+      --primary-hover: #881337;
+      --primary-soft: #fff1f2;
+      --primary-border: #fecdd3;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --nav-height: 68px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      min-height: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Layout Container */
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--bg);
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(244, 246, 251, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: calc(10px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) 10px max(14px, env(safe-area-inset-left, 0px));
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .app-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .app-title-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .app-main {
+      flex: 1;
+      padding: 12px max(14px, env(safe-area-inset-right, 0px)) calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 32px) max(14px, env(safe-area-inset-left, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .app-main.quiz-active {
+      padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 520px;
+      min-height: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px));
+      padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 30;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .bottom-nav.hidden {
+      display: none;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      position: relative;
+      transition: color 0.15s ease;
+      padding: 6px 4px;
+    }
+
+    .nav-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke-width: 2;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+
+    .nav-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 22%;
+      right: 22%;
+      height: 3px;
+      border-radius: 0 0 3px 3px;
+      background: var(--primary);
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 6px;
+      right: calc(50% - 22px);
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--amber);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Common Cards & Controls */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 15px;
+      transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+      text-align: center;
+      user-select: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(159, 18, 57, 0.22);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-soft);
+    }
+
+    .btn-danger-outline {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1.5px solid var(--danger-border);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1.5px solid var(--amber-border);
+    }
+
+    .btn-amber.active {
+      background: var(--amber);
+      color: #fff;
+      border-color: var(--amber);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    /* Pills & Chips */
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .chip-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .chip-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      font-weight: 700;
+      font-size: 13.5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn .chip-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .chip-btn.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .chip-btn.selected .chip-sub {
+      color: var(--primary);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .badge-pos {
+      background: #ccfbf1;
+      color: #115e59;
+    }
+
+    .badge-tag {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .badge-wrong {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .badge-star {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    /* Audio Button */
+    .audio-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .audio-btn:active {
+      transform: scale(0.92);
+    }
+
+    .audio-btn.speaking {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .audio-btn-sm {
+      width: 34px;
+      height: 34px;
+    }
+
+    /* Form Controls */
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(159, 18, 57, 0.14);
+    }
+
+    .textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    /* Home KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .kpi-num.accent { color: var(--primary); }
+    .kpi-num.amber { color: var(--amber); }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Resume Banner */
+    .resume-card {
+      background: linear-gradient(135deg, #9f1239 0%, #881337 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 8px 24px rgba(159, 18, 57, 0.26);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .resume-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .resume-title {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .resume-meta {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 2px;
+    }
+
+    .resume-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-resume-go {
+      flex: 1;
+      background: #ffffff;
+      color: var(--primary);
+      min-height: 44px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 14.5px;
+    }
+
+    .btn-resume-discard {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* Quiz View */
+    .quiz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .quiz-word-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 16px 16px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .quiz-word-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      min-height: 24px;
+    }
+
+    .quiz-word-text {
+      font-size: clamp(22px, 6.2vw, 27px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.25;
+      word-break: break-word;
+      margin-bottom: 12px;
+    }
+
+    .quiz-reveal-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .btn-reveal-big {
+      min-height: 74px;
+      font-size: 17px;
+      font-weight: 800;
+      border-radius: 18px;
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(159, 18, 57, 0.26);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .btn-reveal-sub {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.86;
+    }
+
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.14s ease;
+    }
+
+    .choice-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .choice-idx {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .choice-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: #065f46;
+    }
+
+    .choice-btn.correct .choice-idx {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .choice-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+
+    .choice-btn.wrong .choice-idx {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .choice-btn.dimmed {
+      opacity: 0.55;
+    }
+
+    /* Feedback Card */
+    .feedback-card {
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: fadeUp 0.18s ease;
+    }
+
+    .feedback-card.is-correct {
+      background: var(--success-soft);
+      border: 1.5px solid var(--success-border);
+    }
+
+    .feedback-card.is-wrong {
+      background: var(--danger-soft);
+      border: 1.5px solid var(--danger-border);
+    }
+
+    .feedback-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .feedback-status {
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .feedback-card.is-correct .feedback-status { color: var(--success); }
+    .feedback-card.is-wrong .feedback-status { color: var(--danger); }
+
+    .feedback-meaning {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .feedback-note {
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: var(--text-sub);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    /* Flashcard View */
+    .fc-controls-card {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fc-filter-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .fc-stage {
+      position: relative;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .fc-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      min-height: 248px;
+      padding: 16px 18px 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .fc-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .fc-card-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px 4px;
+      gap: 12px;
+    }
+
+    .fc-word {
+      font-size: clamp(22px, 6.4vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.24;
+      word-break: break-word;
+    }
+
+    .fc-answer-area {
+      width: 100%;
+      margin-top: 8px;
+      padding-top: 14px;
+      border-top: 1.5px dashed var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      animation: fadeUp 0.16s ease;
+    }
+
+    .fc-meaning {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .fc-note {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      background: var(--surface-soft);
+      padding: 10px 12px;
+      border-radius: 10px;
+      text-align: left;
+    }
+
+    .fc-tap-hint {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .fc-nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 10px;
+    }
+
+    /* Segmented Tabs */
+    .seg-tabs {
+      display: flex;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .seg-tab {
+      flex: 1;
+      min-height: 38px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+      transition: all 0.15s ease;
+      padding: 6px 8px;
+    }
+
+    .seg-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+    }
+
+    /* Word List Rows */
+    .word-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .word-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .word-row-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .word-row-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .word-row-en {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .word-row-ja {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .word-row-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .word-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn.star-on {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    .icon-btn.danger {
+      color: var(--danger);
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+    }
+
+    /* Gemini Copy Box */
+    .gemini-card {
+      background: linear-gradient(135deg, #f0fdfa 0%, #ecfeff 100%);
+      border: 1.5px solid var(--primary-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gemini-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gemini-desc {
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .gemini-preview {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+      white-space: pre-wrap;
+      max-height: 200px;
+      overflow-y: auto;
+      color: var(--text-sub);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+    }
+
+    .empty-state-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(3px);
+      z-index: 60;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 12px calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 560px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 480px;
+      max-height: calc(88dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+      animation: fadeUp 0.16s ease;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      width: calc(100% - 32px);
+      max-width: 460px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      animation: fadeUp 0.18s ease;
+      text-align: center;
+    }
+
+    .toast.success { background: #065f46; }
+    .toast.error { background: #991b1b; }
+
+    /* Switch */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .toggle-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }
+
+    .toggle-pill.on {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Result Score Ring */
+    .result-hero {
+      text-align: center;
+      padding: 22px 16px;
+    }
+
+    .result-score {
+      font-size: 44px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .result-sub {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-top: 6px;
+    }
+
+    .helper-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .row-flex {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .flex-1 { flex: 1; }
+
+    .hidden { display: none !important; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="app-title">
+        <span>KotenMaster</span>
+        <span class="app-title-badge">古文単語384</span>
+      </div>
+      <div id="header-right" class="row-flex"></div>
+    </header>
+
+    <main id="app-main" class="app-main"></main>
+
+    <nav id="bottom-nav" class="bottom-nav" aria-label="メインナビゲーション">
+      <button type="button" class="nav-btn active" data-tab="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>クイズ</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="flashcard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h10"/><path d="M7 10h6"/></svg>
+        <span>カード</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="review">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>復習</span>
+        <span id="nav-review-badge" class="nav-badge hidden">0</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="manage">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>単語管理</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal Backdrop -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-panel" class="modal-panel"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-wrap" class="toast-wrap" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 1. Initial Dataset (384 University Exam Classical Japanese Words)
+      // ==========================================
+      const COMPACT_WORDS = [["あいなし","つまらない、筋違いだ、むやみに、わけもなく","形","あ行",""],["あかず","もの足りない、飽きることのない","連語","あ行",""],["あからさまなり","ほんのちょっと","形動","あ行",""],["あきらむ【明らむ】","明らかにする、はっきり見る","動","あ行",""],["あく【飽く】","満足する","動","あ行",""],["あくがる【憧る】","さまよい出る、心が離れる","動","あ行",""],["あさまし","驚きあきれる、情けない、嘆かわしい","形","あ行",""],["あし【悪し】","悪い、不快だ、みにくい","形","あ行",""],["あそぶ【遊ぶ】","詩歌、管弦、舞などを楽しむ","動","あ行",""],["あだなり【徒なり】","はかない、むなしい、無駄だ、あてにならない、浮気だ、不誠実だ","形動","あ行",""],["あたらし【惜し】","惜しい、もったいない","形","あ行",""],["あぢきなし【味気無し】","つまらない、無益だ、にがにがしい","形","あ行",""],["あてなり【貴なり】","高貴だ、身分が高い、上品だ、優美だ","形動","あ行",""],["あな","あら、まあ、ああ","連語","あ行",""],["あない【案内】","事情、物事の内情","名","あ行",""],["あなかしこ","決して～するな","連語","あ行",""],["あながちなり【強ちなり】","強引だ、一途だ","形動","あ行",""],["あなかま","ああ、やかましい、しっ、静かに","連語","あ行",""],["あはれなり","しみじみとした趣がある","形動","あ行",""],["あふ【逢ふ・会ふ】","男女が出会い、結婚する","動","あ行",""],["あへなし【敢へ無し】","どうしようもない、張り合いがない","形","あ行",""],["あまた【数多】","たくさん、数多く","副","あ行",""],["あやし【賤し・怪し・奇し】","不思議だ、珍しい、身分が低い、みすぼらしい、不届きだ、道理に外れている","形","あ行",""],["あやにくなり","不都合だ、残念だ、具合が悪い","形動","あ行",""],["あらぬ","ほかの、別の、意外な、とんでもない","連語","あ行",""],["あらはなり【顕なり】","丸見えだ、露骨だ","形動","あ行",""],["あらまし","予定、計画、将来の希望","名","あ行",""],["あらまほし【有らまほし】","理想的だ、望ましい","形","あ行",""],["あり【有り・在り】","いる、ある、生きている","動","あ行",""],["ありあけ【有り明け】","夜が明けてもまだ空に残っている月","名","あ行",""],["ありがたし【有り難し】","めったにない、珍しい","形","あ行",""],["ありく【歩く】","動き回る、あちこち移動する","動","あ行",""],["ありつる【有りつる】","先ほどの、さっきの、例の","連語","あ行",""],["あるかなきか","あるのかないのかわからないほどだ、生きているのかいないのかわからないほどだ","連語","あ行",""],["あるじ【主・饗】","主人、客をもてなすこと","名","あ行",""],["あるじす","もてなす、ごちそうする","動","あ行",""],["いうなり【優なり】","優雅だ、上品だ、すぐれている、立派だ","形動","あ行",""],["いかが【如何】","どう～か、どうして～か","副","あ行",""],["いかがはせむ","どうしようか、いや、どうにもならない、どうしたらよいだろうか","連語","あ行",""],["いかで【如何で】","なんとかして、どうして～か","副","あ行",""],["いかに","どのように～か、どうして～か、どれほど、実に","副","あ行",""],["いかめし","おごそかだ、厳格だ、盛大だ、激しい、強い","形","あ行",""],["いさ","さあ、いやあ、さあどうだか","副","あ行",""],["いさよひ【十六夜】","陰暦の十六夜の月、また、その夜","名","あ行",""],["いそぎ【急ぎ】","準備、用意","名","あ行",""],["いたく","ひどく、非常に、あまり、たいして～ない","副","あ行",""],["いたづらなり【徒らなり】","無駄である、むなしい","形動","あ行",""],["いたはる","大切にする、世話をする、苦労する、病気になる","動","あ行",""],["いづく","どこ","名","あ行",""],["いつしか【何時しか】","早く、いつの間にか","副","あ行",""],["いと","たいそう、非常に、たいして、それほど","副","あ行",""],["いとけなし","幼い、あどけない","形","あ行",""],["いとど","ますます、いっそう","副","あ行",""],["いとほし","気の毒だ、かわいそうだ、いじらしい、かわいい","形","あ行",""],["いぬ【寝ぬ】","寝る、眠る","動","あ行",""],["いぬ【往ぬ・去ぬ】","去る、行ってしまう、過ぎ去る、経過する","動","あ行",""],["いはけなし【稚けなし】","幼い、あどけない","形","あ行",""],["いふかひなし【言ふ甲斐無し】","どうしようもない、言いようがない、身分が低い","形","あ行",""],["いぶせし","気が晴れない、うっとうしい","形","あ行",""],["いふばかりなし","言葉では言い尽くせない","連語","あ行",""],["いふもおろかなり","言葉では言い尽くせない","連語","あ行",""],["いへばさらなり","今さら言うまでもない","連語","あ行",""],["いまいまし【忌ま忌まし】","不吉だ、縁起が悪い","形","あ行",""],["います","いらっしゃる、～ていらっしゃる","動","あ行",""],["いまめかし【今めかし】","現代風だ、当世風だ、はなやかだ","形","あ行",""],["いみじ","はなはだしい、たいそう、とてもよい、とても悪い","形","あ行",""],["いむ【忌む・斎む】","忌み嫌う、慎む","動","あ行",""],["いらふ【答ふ・応ふ】","返事をする、答える","動","あ行",""],["いろ","風情、表情、顔色、気配、態度、恋愛、色欲","名","あ行",""],["うかぶ","水面に浮かぶ、暗記する、暗唱する、出世させる","動","あ行",""],["うし【憂し】","つらい、ゆううつだ、気が進まない、いやだ","形","あ行",""],["うしろめたし【後ろめたし】","不安だ、気がかりだ","形","あ行",""],["うしろやすし【後ろ安し】","心配事がない、安心だ、頼もしい","形","あ行",""],["うす【失す】","死ぬ、消える","動","あ行",""],["うたて","いやで、情けなく、ますますひどく","副","あ行",""],["うたてし","いやだ、いとわしい、情けない、気の毒だ","形","あ行",""],["うちつけなり","突然だ、だしぬけだ、ぶしつけだ、露骨だ、軽率だ","形動","あ行",""],["うち・だいり【内・内裏】","宮中、天皇","名","あ行",""],["うつくし【愛し・美し】","かわいい、いとしい、きれいだ、立派だ","形","あ行",""],["うつつ【現】","現実、正気","名","あ行",""],["うつる【移る】","移動する、色あせる、盛りが過ぎる、変わる","動","あ行",""],["うつろふ【移ろふ】","移動する、色づく、色あせる、散る、心変わりする","動","あ行",""],["うるさし","わずらわしい、面倒だ、嫌味だ","形","あ行",""],["うるせし","達者だ、利発だ","形","あ行",""],["うるはし【麗し・美し】","端正で美しい、美しく立派だ","形","あ行",""],["え（～ず）","～できない","副","あ行",""],["えもいはず","なんとも言いようがない","連語","あ行",""],["えんなり【艶なり】","優美だ、なまめかしく美しい","形動","あ行",""],["おきつ","あらかじめ決めておく、指図する、命令する","動","あ行",""],["おくる【後る・遅る】","取り残される、先立たれる、劣る","動","あ行",""],["おこす【遣す】","こちらによこす、送ってくる","動","あ行",""],["おこたる【怠る】","休む、怠ける、病気がなおる、快方に向かう","動","あ行",""],["おこなふ【行ふ】","仏道修行をする、勤行する","動","あ行",""],["おごる【驕る・奢る】","思い上がる、傲慢に振る舞う、ぜいたくをする","動","あ行",""],["おと","声、音、噂、評判、便り、音沙汰","名","あ行",""],["おとなし【大人し】","思慮分別がある、大人びて落ち着いている","形","あ行",""],["おとなふ","音を立てる、声を出す、訪問する、手紙を出す","動","あ行",""],["おどろおどろし","おおげさだ、仰々しい、不気味だ、おそろしい","形","あ行",""],["おどろく【驚く】","目を覚ます、はっと気がつく","動","あ行",""],["おのづから【自ら】","たまたま、偶然に、自然と、ひょっとして","副","あ行",""],["おはす【御座す】","いらっしゃる、～ていらっしゃる","動","あ行",""],["おぼえ","評判、人望、噂、感じ、感覚、寵愛を受けること","名","あ行",""],["おほかた（～ず）【大方】","全く、少しも～ない、一般に、おおよそ","副","あ行",""],["おほけなし","身のほど知らずだ、分不相応だ、恐れ多い、もったいない","形","あ行",""],["おぼす","お思いになる","動","あ行",""],["おぼつかなし【覚束無し】","はっきりしない、ぼんやりしている、気がかりだ、不安だ","形","あ行",""],["おほとのごもる","お眠りになる、お休みになる","動","あ行",""],["おほやけ【公】","宮中、朝廷、天皇","名","あ行",""],["おぼゆ【覚ゆ】","思われる、感じる、思い出される","動","あ行",""],["おぼろけ（げ）なり【朧け（げ）なり】","普通だ、並一通りだ、並大抵ではない、格別だ","形動","あ行",""],["おもしろし【面白し】","趣深い、風流だ、興味が深い、愉快だ","形","あ行",""],["およすく","成長する、大人びる、ませる","動","あ行",""],["おろかなり【疎かなり】","おろそかだ、いいかげんだ","形動","あ行",""],["かきくらす","悲しみにくれる","動","か行",""],["かく【斯く】","こう、このように","副","か行",""],["かげ【影・景】","光、姿","名","か行",""],["かこつ【託つ】","嘆く、不平を言う、他人のせいにする","動","か行",""],["かしがまし（かしかまし）","やかましい","形","か行",""],["かしこし【畏し・賢し】","恐れ多い、恐ろしい、賢い、すばらしい、立派だ、幸運だ、はなはだしく","形","か行",""],["かしこまる","恐れ敬う、恐縮する、お礼を言う、わびる、正座する、承知する","動","か行",""],["かしづく【傅く】","大切に育てる、大事に世話をする","動","か行",""],["かずならず","取るに足りない、物の数ではない","連語","か行",""],["かたくななり【頑ななり】","無教養だ、頑固だ","形動","か行",""],["かたし【難し】","難しい、めったにない","形","か行",""],["かたち【形・容貌】","姿、顔だち、器量","名","か行",""],["かたはらいたし【傍ら痛し】","みっともない、苦々しい、気の毒だ、はずかしい","形","か行",""],["かたほなり","不十分だ、未熟だ","形動","か行",""],["かたみ","思い出の品、遺品","名","か行",""],["かたみに【互に】","お互いに、交互に","副","か行",""],["かづく【被く】","かぶる、かぶせる、ほうびとして与える、いただく","動","か行",""],["かづく【潜く】","水の中にもぐる、水の中にもぐらせる","動","か行",""],["かなし【愛し】","いとしい、かわいい、趣がある、心ひかれる","形","か行",""],["かひなし【甲斐無し】","効果がない、無駄だ、どうしようもない","形","か行",""],["かまふ","準備する、用意する、計画する","動","か行",""],["がり【許】","～のもとに","連語","か行",""],["かる【離る】","離れる、疎遠になる","動","か行",""],["きこしめす【聞こし召す】","お聞きになる、召し上がる","動","か行",""],["きこゆ【聞こゆ】","申し上げる、聞こえる、～申し上げる","動","か行",""],["きは【際】","身分、地位、程度","名","か行",""],["きょうず【興ず】","おもしろがる","動","か行",""],["きよげなり【清げなり】","小ぎれいで美しい、きれいだ","形動","か行",""],["きよらなり","清らかで美しい、華やかで美しい","形動","か行",""],["ぐす【具す】","共に行く、そなわる、連れて行く、そなえる","動","か行",""],["くちをし【口惜し】","残念だ、情けない、つまらない、物足りない","形","か行",""],["くまなし","陰がない、隠れている部分がない、精通している、欠けた点がない","形","か行",""],["くもゐ","宮中、空、はるか遠く離れたところ、都","名","か行",""],["けいす【啓す】","皇后や皇太子に申し上げる","動","か行",""],["けうなり【希（稀）有なり】","めったにない、不思議だ、驚くべきだ","形動","か行",""],["けしうはあらず","それほど悪くはない","連語","か行",""],["けしからず【怪（異）しからず】","奇怪だ、異様だ、不都合だ","連語","か行",""],["けしき【気色】","様子、状態、気配、きざし、兆候","名","か行",""],["げに【実に】","なるほど、確かに、本当に","副","か行",""],["けはひ","様子、雰囲気、感じ","名","か行",""],["こうず","疲れる、体が弱る、困る","動","か行",""],["ここち","気持ち、気分、病気、気分が悪いこと","名","か行",""],["ここら【幾許】","たくさん、数多く、たいそう、はなはだ","副","か行",""],["こころあり","風流を解する心がある、分別がある、思いやりがある","連語","か行",""],["こころうし【心憂し】","情けない、つらい、不愉快だ、気にくわない","形","か行",""],["こころぐるし【心苦し】","気の毒だ、つらい、心配だ","形","か行",""],["こころざし","愛情、誠意、謝礼","名","か行",""],["こころづきなし【心付き無し】","不愉快だ、気にくわない","形","か行",""],["こころなし【心無し】","思慮がない、思いやりがない、風流心のない","形","か行",""],["こころにくし【心憎し】","奥ゆかしい、心ひかれる、上品だ","形","か行",""],["こころばへ【心ばへ】","気遣い、気立て、性格、趣向、風情","名","か行",""],["こころもとなし【心許無し】","待ち遠しい、じれったい、不安だ、気がかりだ","形","か行",""],["こころやすし","安心だ、親しい","形","か行",""],["こころやる","気を晴らす","動","か行",""],["こしかた","通り過ぎてきたところ、過ぎ去った時間、過去","名","か行",""],["こちたし【言痛し・事痛し】","仰々しい、大げさだ、非常に多い、はなはだしい","形","か行",""],["こちなし","無作法だ、無礼だ、無骨だ、無風流だ","形","か行",""],["ごとし【如し】","～のようだ","連語","か行",""],["ことやうなり【異様なり】","普通とは違っている様子だ","形動","か行",""],["ことわり【理】","道理、筋道、理由、わけ","名","か行",""],["ことわる","説明する、判断する","動","か行",""],["このかみ","年長者、兄または姉","名","か行",""],["こはし","堅い、こわばっている、強い、手ごわい","形","か行",""],["こまやかなり","精細で美しい、心がこもっている、色が濃い","形動","か行",""],["ごらんず","ご覧になる","動","か行",""],["さ【然】","そう、そのように","副","さ行",""],["さうざうし","物足りない、心寂しい","形","さ行",""],["さうなし【双無し】","並ぶ者がない、すばらしい","形","さ行",""],["ざえ【才】","学問、漢詩文の知識、才能、教養","名","さ行",""],["さかし【賢し】","しっかりしている、かしこい、賢明だ","形","さ行",""],["さがなし【性無し】","意地が悪い、口やかましい","形","さ行",""],["さすがに【流石に】","そうは言ってもやはり","副","さ行",""],["さて","そのままで、そうして、ところで","副","さ行",""],["さながら","そのまま、全部","副","さ行",""],["さはれ（さばれ）","どっちにもなれ、それはそうだが","副","さ行",""],["さぶらふ","お仕えする、参上する、おります、ございます","動","さ行",""],["さらなり【更なり】","言うまでもない、もちろんだ","形動","さ行",""],["さらに（～ず）【更に】","まったく～ない、全然～ない","副","さ行",""],["さりとも","そうであっても、だからといって、いくらなんでも","連語","さ行",""],["さる【然る】","もっともな、しかるべき、相当な、そのような、そんな","連語","さ行",""],["さる【避る】","避ける、断る、辞退する","動","さ行",""],["さるは【然るは】","というのは、実は、そうではあるが、そのくせ実は","連語","さ行",""],["さるべき","ふさわしい、相応な、立派な、そうなって当然の","連語","さ行",""],["さるものにて","もちろんのこととして、言うまでもなく","連語","さ行",""],["さればこそ","思ったとおりだ、案の定だ","連語","さ行",""],["しかり","そうである","動","さ行",""],["しげし","草木が生い茂っている、数量・回数が多い、絶え間がない、わずらわしい","形","さ行",""],["したたむ【認む】","整理する、処理する、用意する、支度する","動","さ行",""],["しのぶ【忍ぶ・偲ぶ】","人目を避ける、つつみ隠す、思い慕う、なつかしむ","動","さ行",""],["しほたる","ぐっしょり濡れる、涙で袖が濡れる","動","さ行",""],["しる【知る】","親しく付き合う、世話をする、治める","動","さ行",""],["しるし【著し】","はっきりしている、目立っている","形","さ行",""],["しろしめす","ご存じである、お治めになる、領有なさる","動","さ行",""],["す【為】","する、行う、作る","動","さ行",""],["すきずきし【好き好きし】","風流である、色好みである、恋愛好きである","形","さ行",""],["すごし","気味が悪い、物寂しい、すばらしい","形","さ行",""],["すさぶ","気の向くままにする、気の向くままに～する","動","さ行",""],["すさまじ【凄じ】","興ざめだ、もの寂しい","形","さ行",""],["すずろなり【漫ろなり】","わけもなく、あてもなく、やたら、むやみ","形動","さ行",""],["ずちなし","どうしようもない、なすすべがない","形","さ行",""],["すなはち【即ち・則ち】","すぐに、即座に","副","さ行",""],["すむ【住む】","住む、夫婦となる","動","さ行",""],["せうそこ【消息】","手紙、便り、取り次ぎの依頼、訪問","名","さ行",""],["せうと","兄または弟","名","さ行",""],["せちなり","切実だ、すばらしい、感極まる、大切だ、一途に","形動","さ行",""],["せむ（ん）かたなし【為む（ん）方無し】","どうしようもない、なすすべがない","形","さ行",""],["せめて","強いて、無理に、非常に、ひどく","副","さ行",""],["そうす【奏す】","天皇や上皇に申し上げる","動","さ行",""],["そこはかとなし","はっきりわからない、これといった理由がない、とりとめがない","形","さ行",""],["そのかみ","昔、当時、あの頃、その時","名","さ行",""],["そらごと","嘘、作りごと","名","さ行",""],["たえて【絶えて】","少しも、全く","副","た行",""],["たがふ【違ふ】","食い違う、そむく","動","た行",""],["たてまつる【奉る】","差し上げる、召し上がる、お召しになる","動","た行",""],["たのし","楽しい、豊かだ、裕福だ","形","た行",""],["たのむ【頼む】","あてにする、たよる、あてにさせる","動","た行",""],["たのもし","当てにできる、期待できる、豊かだ、裕福だ","形","た行",""],["たはぶる","遊ぶ、ふざける","動","た行",""],["たまはる【賜る・給はる】","いただく、頂戴する、お与えになる","動","た行",""],["たまふ【給ふ・賜ふ】","お与えになる、くださる、お～になる、～なさる","動","た行",""],["ためらふ","体を休ませる、養生する、感情を抑える、気を静める","動","た行",""],["たゆし","疲れている、だるい、気が利かない、にぶい","形","た行",""],["たより【頼り・便り】","よりどころ、頼みとするもの、よい機会、縁、手がかり","名","た行",""],["ちぎり","約束、宿縁、因縁、夫婦の縁","名","た行",""],["ちぎる【契る】","約束する、愛を誓う、夫婦となる","動","た行",""],["ついで","順序、機会","名","た行",""],["つかうまつる","お仕えする、～して差し上げる、お～申し上げる","動","た行",""],["つきかげ【月影】","月の光","名","た行",""],["つきづきし【付き付きし】","ふさわしい、似つかわしい、好ましい","形","た行",""],["つたなし【拙し】","下手だ、未熟だ、愚かだ、劣っている","形","た行",""],["つつまし【慎まし】","気が引ける、遠慮される、きまりが悪い","形","た行",""],["つつむ【包む・慎む】","隠す、遠慮する","動","た行",""],["つとめて","早朝、翌朝","名","た行",""],["つゆ（～ず）【露】","まったく～ない、全然～ない","副","た行",""],["つらし【辛し】","冷淡だ、つらい","形","た行",""],["つれづれなり【徒然なり】","退屈だ、手持ちぶさただ、もの寂しい","形動","た行",""],["つれなし","冷淡だ、無関心だ、さりげない","形","た行",""],["て【手】","筆跡、文字、手段、方向","名","た行",""],["とがむ","非難する、怪しむ、不審に思う、問いただす","動","た行",""],["ときめく【時めく】","時勢に合って栄える、栄えている、かわいがられる","動","た行",""],["とく【疾く】","早く、さっそく、急に","副","た行",""],["ところせし【所狭し】","窮屈だ、気づまりだ、場所が狭い、余地がない","形","た行",""],["とし【疾し】","速い、早い","形","た行",""],["としごろ【年頃】","長年の間、数年間","名","た行",""],["とぶらふ【訪ふ・弔ふ】","訪問する、見舞う、弔問する、とむらう","動","た行",""],["とみに【頓に】","すぐには、急には","副","た行",""],["な（～そ）","～するな、～してくれるな","副","な行",""],["なかなか","中途半端に、なまじっか、かえって、むしろ","副","な行",""],["なかなかなり【中中なり】","中途半端だ、なまじっかだ","形動","な行",""],["ながむ【眺む】","物思いにふける、ぼんやりと見やる、遠くを見渡す","動","な行",""],["ながむ【詠む】","詩歌を詠みあげる、詩歌を作る","動","な行",""],["なごり【名残】","余情、面影","名","な行",""],["なさけ【情け】","風流の心、情趣、思いやり、情愛","名","な行",""],["なし","不存在である、留守だ","形","な行",""],["な～そ","どうか～しないでほしい、～してくれるな","連語","な行",""],["なつかし【懐かし】","心ひかれる、親しみがもてる","形","な行",""],["なづむ","滞る、先に進めずにいる、悩み苦しむ、こだわる","動","な行",""],["なのめなり【斜めなり】","普通だ、平凡だ、いいかげんだ","形動","な行",""],["なべて","すべて、一般に、総じて","副","な行",""],["なほ【猶・尚】","やはり、さらに、いっそう","副","な行",""],["なほざりなり","いいかげんだ","形動","な行",""],["なまめかし【生めかし・艶かし】","優雅だ、優美だ、若々しく美しい、みずみずしい","形","な行",""],["なめし","無礼だ、失礼だ","形","な行",""],["なやむ【悩む】","わずらう、病気で苦しむ","動","な行",""],["ならふ【慣らふ・習ふ】","慣れる、慣れ親しむ、学ぶ、学習する","動","な行",""],["にくし【憎し】","気にいらない、しゃくにさわる、みにくい、見苦しい","形","な行",""],["にほふ【匂ふ】","照り輝く、美しく照り映える","動","な行",""],["ねたし","しゃくにさわる、くやしい","形","な行",""],["ねんごろなり【懇ろなり】","熱心だ、ていねいだ、親密だ","形動","な行",""],["ねんず【念ず】","がまんする、心の中で祈る","動","な行",""],["のたまふ【宣ふ】","おっしゃる","動","な行",""],["ののしる【罵る・喧る】","大声をあげて騒ぐ、評判になる、勢いがさかんだ","動","な行",""],["はかなし【果無し・果敢なし】","頼りない、あてにならない、ちょっとした、とるに足らない","形","は行",""],["はかばかし【果果し・捗捗し】","しっかりしている、はっきりしている、確かだ","形","は行",""],["はしたなし【端なし】","間が悪い、みっともない、中途半端だ","形","は行",""],["はた【将】","ひょっとして、やはり、また","副","は行",""],["はづかし【恥づかし】","立派だ、すぐれている、きまりが悪い","形","は行",""],["はな【花・華】","桜の花、梅の花","名","は行",""],["はべり【侍り】","お仕えする、あります、おります","動","は行",""],["はらから","兄弟姉妹","名","は行",""],["ひがこと【僻事】","誤り、まちがい、悪事","名","は行",""],["ひがひがし【僻僻し】","ひねくれている","形","は行",""],["ひねもす【終日】","一日中","副","は行",""],["ひま","瞬間、絶え間、合い間、不仲、絶好の機会","名","は行",""],["びんなし【便無し】","不都合だ、都合が悪い","形","は行",""],["ふみ【文・書】","手紙、書物、学問、漢詩","名","は行",""],["ふる【古る】","古くなる、年をとる、老いる","動","は行",""],["ふるさと","古都、旧都、生まれ故郷、なじみの土地、自宅、我が家","名","は行",""],["ほい【本意】","本来の意志、本来の目的","名","は行",""],["ほいなし【本意無し】","残念だ、不本意だ、もの足りない","形","は行",""],["ほだし【絆】","束縛するもの、妨げ、手かせ足かせ","名","は行",""],["ほど【程】","ころ、広さ、身分、様子","名","は行",""],["まゐらす【参らす】","さしあげる、～してさしあげる、お～申し上げる","動","ま行",""],["まゐる【参る】","参上する、召し上がる、お召しになる","動","ま行",""],["まうく","蓄積する、作る、設置する、得をする、利益を得る","動","ま行",""],["まうけ","用意、準備、ごちそう","名","ま行",""],["まうす【申す】","申し上げる、～し申し上げる","動","ま行",""],["まうづ【参づ・詣づ】","参上する、うかがう、参拝する","動","ま行",""],["まかる【罷る】","退出する、さがる、参る","動","ま行",""],["まさなし【正無し】","よくない、正しくない、けしからん、見苦しい、みっともない","形","ま行",""],["まだし","まだその時期ではない、不十分だ、未熟だ","形","ま行",""],["まどふ【惑ふ】","思い乱れる、思い悩む、あわてる","動","ま行",""],["まねぶ【学ぶ】","まねする、そのまま伝える、学ぶ","動","ま行",""],["まばゆし","まぶしい、美しい、すばらしい、恥ずかしい","形","ま行",""],["まほし","～たい、～たがる、～てほしい","連語","ま行",""],["ままに","～するとすぐに、～ので、～につれて","連語","ま行",""],["まめなり【忠実なり・実なり】","誠実だ、まじめだ、実用的だ","形動","ま行",""],["まめやかなり【忠実やかなり】","誠実だ、まじめだ、実用的だ","形動","ま行",""],["まもる【守る】","じっと見つめる、見守る","動","ま行",""],["まれびと・まらうと・まらうど","客","名","ま行",""],["みぐしおろす【御髪下ろす】","髪の毛をそり落として出家する","連語","ま行",""],["みそかなり","ひそかに、こっそり","形動","ま行",""],["みゆ【見ゆ】","見える、見られる、現れる、結婚する","動","ま行",""],["みる【見る】","見る、会う、結婚する","動","ま行",""],["むげなり【無下なり】","ひどい","形動","ま行",""],["むつかし【難し】","うっとうしい、不快だ、わずらわしい、気味が悪い","形","ま行",""],["めざまし【目覚まし】","気にくわない、心外だ、立派だ、すばらしい","形","ま行",""],["めづ【愛づ】","愛する、かわいがる、ほめる","動","ま行",""],["めづらし【珍し】","新鮮だ、目新しい、賞賛すべきだ","形","ま行",""],["めでたし","すばらしい、立派だ","形","ま行",""],["めやすし【目安し・目易し】","感じがよい、無難だ","形","ま行",""],["もてなす","振る舞う、待遇する、応対する、もてはやす","動","ま行",""],["ものぐるほし【物狂ほし】","正気を失ったような","形","ま行",""],["ものす【物す】","～する、ある、いる、行く、来る","動","ま行",""],["もよほす","せき立てる、催促する","動","ま行",""],["やうやう（く）【漸う（く）】","しだいに、だんだんと","副","や行",""],["やをら","静かに、そっと","副","や行",""],["やがて【軈て・頓て】","そのまま、すぐに、ただちに","副","や行",""],["やさし【優し・恥し】","優雅だ、優美だ、つらい、はずかしい","形","や行",""],["やすらふ","立ち止まる、たたずむ、ためらう","動","や行",""],["やつす","目立たないようにする、地味な姿に変える、出家する","動","や行",""],["やむごとなし【止事無し】","高貴だ、並々でない、捨ておけない","形","や行",""],["やる【遣る】","行かせる、送る","動","や行",""],["ゆゑ【故】","理由、原因、事情、風情、趣","名","や行",""],["ゆかし","見たい、知りたい、行きたい、心がひかれる","形","や行",""],["ゆくりなく","突然に、不意に、思いがけなく","副","や行",""],["ゆくりなし","思いがけない、突然だ、不用意だ、軽率だ","形","や行",""],["ゆめ（～な）【努・勤】","決して～するな","副","や行",""],["ゆめゆめ","決して～するな、決して～ない、ちっとも～ない","副","や行",""],["ゆゆし","いまわしい、不吉だ、はなはだしい","形","や行",""],["ゆるす","解放する、自由にする、認める、評価する","動","や行",""],["よ【世】","男女の仲、世間、俗世","名","や行",""],["よをすつ【世を捨つ】","俗世間を離れて、出家する","連語","や行",""],["よし【良し・好し・善し】","すぐれている、美しい、かしこい","形","や行",""],["よし【由】","由緒、いわれ、理由、事情、いきさつ、手段、方法、風情","名","や行",""],["よしなし【由無し】","つまらない、理由がない","形","や行",""],["よすが【縁・因・便】","親類、縁者、身や心を寄せる所、ゆかり","名","や行",""],["よに【世に】","非常に、たいそう、決して～ない","副","や行",""],["よも～じ","まさか～ではないだろう","連語","や行",""],["よもすがら【夜もすがら】","一晩中","副","や行",""],["よろし【宜し】","まあまあよい、好ましい","形","や行",""],["よろづ【万】","多くの数、さまざま","名","や行",""],["らうがはし","乱雑だ、うるさい","形","ら行",""],["らうたし【労たし】","かわいい、いとしい","形","ら行",""],["らうらうじ","巧みだ、物慣れている、上品だ","形","ら行",""],["れい【例】","先例、前例、普段、いつものこと","名","ら行",""],["ゐる【居る・率る】","座る、座っている、引き連れる","動","わ行",""],["をかし","趣がある、風情がある","形","わ行",""],["をこがまし【痴がまし】","ばかばかしい、まがぬけている、さしでがましい","形","わ行",""],["をこなり","愚かだ、ばかげている","形動","わ行",""],["をさをさ（～ず）","ほとんど～ない、めったに～ない","副","わ行",""],["をし【愛し】","愛らしい、いとしい、かわいらしい","形","わ行",""],["をりふし","その時々、季節、ちょうどその時","名","わ行",""],["わざと","わざわざ、特に、とりわけ","副","わ行",""],["わたる【渡る】","行く、来る、通る、いらっしゃる","動","わ行",""],["わづらふ【煩ふ】","悩む、病気になる、～するのに苦労する","動","わ行",""],["わななく","体、声が震える","動","わ行",""],["わびし【侘びし】","心細い、寂しい、つらい、情けない","形","わ行",""],["わぶ【侘ぶ】","気落ちする、嘆く、困る、当惑する","動","わ行",""],["わりなし【理無し】","無理だ、無茶だ、どうしようもない","形","わ行",""],["わろし【悪し】","よくない、ぱっとしない、好ましくない","形","わ行",""]];
+      const DEFAULT_WORDS = COMPACT_WORDS.map((row, idx) => ({
+        id: 'k_' + String(idx + 1).padStart(3, '0'),
+        word: row[0],
+        meaning: row[1],
+        pos: row[2],
+        tag: row[3],
+        note: row[4] || ''
+      }));
+
+      const STORAGE_KEY = 'koten_master_384_v1';
+
+      // ==========================================
+      // 2. State & Persistence (Safe localStorage)
+      // ==========================================
+      function createDefaultState() {
+        return {
+          version: 1,
+          words: DEFAULT_WORDS.map(w => ({ ...w })),
+          reviewMap: {}, // { [wordId]: { addedAt: number } }
+          stats: {},     // { [wordId]: { attempts: number, correct: number, wrongCount: number, lastStudiedAt: number } }
+          quizSession: null, // active quiz progress
+          prefs: {
+            showPosInQuiz: true
+          }
+        };
+      }
+
+      let state = loadState();
+
+      // Ephemeral UI State
+      const ui = {
+        tab: 'home', // 'home' | 'quiz' | 'quizResult' | 'flashcard' | 'review' | 'manage'
+        homeTarget: 'all', // 'all' | 'tag' | 'unstudied' | 'review'
+        homeTag: '',
+        homeCount: 10, // 10 | 20 | 50 | 0 (0 = all)
+        lastResult: null,
+
+        // Flashcard UI state
+        fcTarget: 'all',
+        fcTag: '',
+        fcShuffle: false,
+        fcDeck: [],
+        fcIndex: 0,
+        fcFlipped: false,
+
+        // Review UI state
+        reviewSubTab: 'list', // 'list' | 'browse'
+        reviewSort: 'wrongDesc', // 'wrongDesc' | 'addedDesc' | 'alpha'
+        reviewBrowseQuery: '',
+        reviewBrowseTag: '',
+        reviewBrowseLimit: 50,
+        geminiCopyMode: 'all', // 'all' | 'random20' | 'random10' | 'topWrong20'
+        showGeminiPreview: false,
+
+        // Manage UI state
+        manageSubTab: 'list', // 'list' | 'bulk' | 'backup'
+        manageQuery: '',
+        manageTag: '',
+        manageLimit: 50,
+        bulkFormat: 'csv', // 'csv' | 'json'
+        bulkDuplicate: 'skip', // 'skip' | 'overwrite'
+        bulkText: ''
+      };
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.words)) return createDefaultState();
+          return {
+            version: 1,
+            words: parsed.words,
+            reviewMap: parsed.reviewMap && typeof parsed.reviewMap === 'object' ? parsed.reviewMap : {},
+            stats: parsed.stats && typeof parsed.stats === 'object' ? parsed.stats : {},
+            quizSession: parsed.quizSession || null,
+            prefs: {
+              showPosInQuiz: parsed.prefs && typeof parsed.prefs.showPosInQuiz === 'boolean' ? parsed.prefs.showPosInQuiz : true
+            }
+          };
+        } catch (e) {
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Storage blocked or quota exceeded; keep running in memory
+        }
+      }
+
+      // ==========================================
+      // 3. Utilities (Audio, Toast, Clipboard, Modal, Helpers)
+      // ==========================================
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function generateId() {
+        return 'w_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function getWordById(id) {
+        return state.words.find(w => w.id === id) || null;
+      }
+
+      function getAllTags() {
+        const list = [];
+        const seen = new Set();
+        state.words.forEach(w => {
+          const t = (w.tag || '').trim();
+          if (t && !seen.has(t)) {
+            seen.add(t);
+            list.push(t);
+          }
+        });
+        return list;
+      }
+
+      function matchesTagFilter(wordObj, tagFilter) {
+        if (!tagFilter) return true;
+        return (wordObj.tag || '').trim() === tagFilter;
+      }
+
+      function isInReview(wordId) {
+        return Boolean(state.reviewMap[wordId]);
+      }
+
+      function getWrongCount(wordId) {
+        return (state.stats[wordId] && state.stats[wordId].wrongCount) || 0;
+      }
+
+      function getAttempts(wordId) {
+        return (state.stats[wordId] && state.stats[wordId].attempts) || 0;
+      }
+
+      function getReviewWords() {
+        return state.words.filter(w => Boolean(state.reviewMap[w.id]));
+      }
+
+      function addToReview(wordId) {
+        if (!state.reviewMap[wordId]) {
+          state.reviewMap[wordId] = { addedAt: Date.now() };
+        }
+      }
+
+      function removeFromReview(wordId) {
+        delete state.reviewMap[wordId];
+      }
+
+      function toggleReview(wordId) {
+        if (isInReview(wordId)) {
+          removeFromReview(wordId);
+          saveState();
+          return false;
+        } else {
+          addToReview(wordId);
+          saveState();
+          return true;
+        }
+      }
+
+      function showToast(msg, type) {
+        const wrap = document.getElementById('toast-wrap');
+        const el = document.createElement('div');
+        el.className = 'toast' + (type ? ' ' + type : '');
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.2s ease';
+          setTimeout(() => el.remove(), 220);
+        }, 2300);
+      }
+
+      function speakWord(text, btnEl) {
+        if (!text) return;
+        try {
+          if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+            showToast('このブラウザでは音声再生に対応していません', 'error');
+            return;
+          }
+          window.speechSynthesis.cancel();
+          const cleanedText = String(text)
+            .replace(/【[^】]*】/g, '')
+            .replace(/（[^）]*）/g, '')
+            .replace(/\([^)]*\)/g, '')
+            .replace(/[～〜…]/g, '、')
+            .replace(/・/g, '、')
+            .replace(/\s+/g, '')
+            .trim() || text;
+          const utter = new SpeechSynthesisUtterance(cleanedText);
+          utter.lang = 'ja-JP';
+          utter.rate = 0.95;
+          if (btnEl) {
+            btnEl.classList.add('speaking');
+            utter.onend = () => btnEl.classList.remove('speaking');
+            utter.onerror = () => btnEl.classList.remove('speaking');
+          }
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          if (btnEl) btnEl.classList.remove('speaking');
+          showToast('音声再生を開始できませんでした', 'error');
+        }
+      }
+
+      function copyToClipboard(text, successMsg) {
+        const fallback = () => {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (ok) {
+              showToast(successMsg || 'クリップボードにコピーしました', 'success');
+            } else {
+              showToast('コピーに失敗しました', 'error');
+            }
+          } catch (err) {
+            showToast('コピーに失敗しました', 'error');
+          }
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(successMsg || 'クリップボードにコピーしました', 'success'))
+            .catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      // In-page Modal
+      const modalBackdrop = document.getElementById('modal-backdrop');
+      const modalPanel = document.getElementById('modal-panel');
+
+      function openModal(html, onBind) {
+        modalPanel.innerHTML = html;
+        modalBackdrop.classList.remove('hidden');
+        if (onBind) onBind(modalPanel);
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.add('hidden');
+        modalPanel.innerHTML = '';
+      }
+
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      function openConfirmModal({ title, message, confirmLabel, danger, onConfirm }) {
+        openModal(`
+          <h3 class="modal-title">${escapeHtml(title)}</h3>
+          <p class="helper-text" style="font-size:14px; color:var(--text-sub); margin:0;">${escapeHtml(message)}</p>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline flex-1" data-modal-cancel>キャンセル</button>
+            <button type="button" class="btn ${danger ? 'btn-danger' : 'btn-primary'} flex-1" data-modal-ok>${escapeHtml(confirmLabel || '実行する')}</button>
+          </div>
+        `, (panel) => {
+          panel.querySelector('[data-modal-cancel]').addEventListener('click', closeModal);
+          panel.querySelector('[data-modal-ok]').addEventListener('click', () => {
+            closeModal();
+            onConfirm();
+          });
+        });
+      }
+
+      const ICON_AUDIO = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+      const ICON_STAR_FILLED = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+      const ICON_STAR_OUTLINE = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+      const ICON_EDIT = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
+      const ICON_TRASH = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`;
+
+      // ==========================================
+      // 4. Quiz Logic (Hidden 4-Choice + Same-POS Dummy Generation)
+      // ==========================================
+      function generateChoices(targetWord) {
+        const others = state.words.filter(w => w.id !== targetWord.id && w.meaning.trim() !== targetWord.meaning.trim());
+        const samePos = others.filter(w => w.pos && targetWord.pos && w.pos.trim() === targetWord.pos.trim());
+        const diffPos = others.filter(w => !(w.pos && targetWord.pos && w.pos.trim() === targetWord.pos.trim()));
+
+        const picked = [];
+        const seenMeanings = new Set([targetWord.meaning.trim()]);
+
+        const pullFrom = (pool) => {
+          const shuffled = shuffleArray(pool);
+          for (const item of shuffled) {
+            if (picked.length >= 3) break;
+            const m = item.meaning.trim();
+            if (!seenMeanings.has(m)) {
+              seenMeanings.add(m);
+              picked.push({ wordId: item.id, meaning: item.meaning, isCorrect: false });
+            }
+          }
+        };
+
+        // Prioritize same POS when enough candidates exist
+        pullFrom(samePos);
+        if (picked.length < 3) {
+          pullFrom(diffPos);
+        }
+
+        const allChoices = [
+          { wordId: targetWord.id, meaning: targetWord.meaning, isCorrect: true },
+          ...picked
+        ];
+        return shuffleArray(allChoices);
+      }
+
+      function getTargetPool(target, tag) {
+        if (target === 'all') return state.words.slice();
+        if (target === 'tag') return state.words.filter(w => matchesTagFilter(w, tag));
+        if (target === 'review') return getReviewWords();
+        if (target === 'unstudied') {
+          const unstudied = state.words.filter(w => getAttempts(w.id) === 0);
+          const studied = state.words.filter(w => getAttempts(w.id) > 0);
+          return [...shuffleArray(unstudied), ...shuffleArray(studied)];
+        }
+        return state.words.slice();
+      }
+
+      function startQuiz(target, tag, count, customWordIds) {
+        let queueIds = [];
+        let targetLabel = '';
+
+        if (Array.isArray(customWordIds) && customWordIds.length > 0) {
+          queueIds = shuffleArray(customWordIds);
+          targetLabel = '間違えた問題の復習';
+        } else {
+          let pool = getTargetPool(target, tag);
+          if (pool.length === 0) {
+            showToast('出題対象の単語がありません', 'error');
+            return;
+          }
+          if (target !== 'unstudied') {
+            pool = shuffleArray(pool);
+          }
+          const limit = count === 0 ? pool.length : Math.min(count, pool.length);
+          queueIds = pool.slice(0, limit).map(w => w.id);
+
+          const labelMap = {
+            all: '全単語',
+            tag: `範囲: ${tag}`,
+            unstudied: '未出題優先',
+            review: '復習リストのみ'
+          };
+          targetLabel = labelMap[target] || '全単語';
+        }
+
+        const firstWord = getWordById(queueIds[0]);
+        state.quizSession = {
+          targetLabel,
+          queue: queueIds,
+          currentIndex: 0,
+          results: [],
+          currentChoices: generateChoices(firstWord),
+          revealed: false,
+          answered: false,
+          selectedIdx: null,
+          choseDontKnow: false,
+          isCorrect: false,
+          startedAt: Date.now()
+        };
+        saveState();
+        ui.tab = 'quiz';
+        render();
+      }
+
+      function resumeQuiz() {
+        const s = state.quizSession;
+        if (!s || !Array.isArray(s.queue) || s.currentIndex >= s.queue.length) {
+          state.quizSession = null;
+          saveState();
+          render();
+          return;
+        }
+        // Ensure current word still exists (in case deleted)
+        while (s.currentIndex < s.queue.length && !getWordById(s.queue[s.currentIndex])) {
+          s.currentIndex++;
+        }
+        if (s.currentIndex >= s.queue.length) {
+          state.quizSession = null;
+          saveState();
+          showToast('前回の演習データは完了済みでした');
+          render();
+          return;
+        }
+        if (!s.currentChoices || s.currentChoices.length === 0) {
+          s.currentChoices = generateChoices(getWordById(s.queue[s.currentIndex]));
+        }
+        saveState();
+        ui.tab = 'quiz';
+        render();
+      }
+
+      function recordAnswer(wordId, isCorrect, choseDontKnow, selectedIdx) {
+        const s = state.quizSession;
+        if (!s || s.answered) return;
+
+        s.answered = true;
+        s.revealed = true;
+        s.isCorrect = isCorrect;
+        s.choseDontKnow = Boolean(choseDontKnow);
+        s.selectedIdx = selectedIdx;
+
+        // Update stats
+        if (!state.stats[wordId]) {
+          state.stats[wordId] = { attempts: 0, correct: 0, wrongCount: 0, lastStudiedAt: 0 };
+        }
+        state.stats[wordId].attempts += 1;
+        state.stats[wordId].lastStudiedAt = Date.now();
+        if (isCorrect) {
+          state.stats[wordId].correct += 1;
+        } else {
+          state.stats[wordId].wrongCount += 1;
+          addToReview(wordId); // Auto-add to review list on wrong or "Don't know"
+        }
+
+        s.results.push({
+          wordId,
+          isCorrect,
+          choseDontKnow: Boolean(choseDontKnow)
+        });
+
+        saveState();
+        render();
+      }
+
+      function nextQuizQuestion() {
+        const s = state.quizSession;
+        if (!s) return;
+        s.currentIndex += 1;
+
+        while (s.currentIndex < s.queue.length && !getWordById(s.queue[s.currentIndex])) {
+          s.currentIndex++;
+        }
+
+        if (s.currentIndex >= s.queue.length) {
+          ui.lastResult = {
+            targetLabel: s.targetLabel,
+            results: s.results.slice()
+          };
+          state.quizSession = null;
+          saveState();
+          ui.tab = 'quizResult';
+          render();
+          return;
+        }
+
+        const nextWord = getWordById(s.queue[s.currentIndex]);
+        s.currentChoices = generateChoices(nextWord);
+        s.revealed = false;
+        s.answered = false;
+        s.selectedIdx = null;
+        s.choseDontKnow = false;
+        s.isCorrect = false;
+        saveState();
+        render();
+      }
+
+      // ==========================================
+      // 5. Flashcard Logic
+      // ==========================================
+      function rebuildFlashcardDeck(resetIndex) {
+        let pool = [];
+        if (ui.fcTarget === 'all') {
+          pool = state.words.slice();
+        } else if (ui.fcTarget === 'tag') {
+          const tags = getAllTags();
+          if (!ui.fcTag || !tags.includes(ui.fcTag)) ui.fcTag = tags[0] || '';
+          pool = state.words.filter(w => matchesTagFilter(w, ui.fcTag));
+        } else if (ui.fcTarget === 'review') {
+          pool = getReviewWords();
+        }
+
+        if (ui.fcShuffle) {
+          pool = shuffleArray(pool);
+        }
+
+        ui.fcDeck = pool.map(w => w.id);
+        if (resetIndex || ui.fcIndex >= ui.fcDeck.length) {
+          ui.fcIndex = 0;
+        }
+        ui.fcFlipped = false;
+      }
+
+      function fcStep(delta) {
+        if (ui.fcDeck.length === 0) return;
+        ui.fcIndex = (ui.fcIndex + delta + ui.fcDeck.length) % ui.fcDeck.length;
+        ui.fcFlipped = false;
+        render();
+      }
+
+      // ==========================================
+      // 6. Gemini Descriptive Test Prompt Generator
+      // ==========================================
+      function buildGeminiPrompt(mode) {
+        const reviewWords = getReviewWords();
+        if (reviewWords.length === 0) return '';
+
+        let selected = reviewWords.slice();
+        if (mode === 'random20') {
+          selected = shuffleArray(selected).slice(0, 20);
+        } else if (mode === 'random10') {
+          selected = shuffleArray(selected).slice(0, 10);
+        } else if (mode === 'topWrong20') {
+          selected = selected
+            .sort((a, b) => getWrongCount(b.id) - getWrongCount(a.id))
+            .slice(0, 20);
+        }
+
+        const lines = selected.map((w, idx) => {
+          const posStr = w.pos ? ` (${w.pos})` : '';
+          return `${idx + 1}. ${w.word}${posStr} / 基準訳: ${w.meaning}`;
+        });
+
+        return [
+          '以下の復習リストの古文単語を使って、古文→現代語訳の記述テストを出題してください。',
+          '【ルール】',
+          '・最初は現代語訳を伏せて、古文単語（＋品詞）だけを番号付きで出題してください。',
+          '・私が現代語訳で回答したら、古文読解に支障がないニュアンスであれば厳しすぎず正解扱いにして採点してください。',
+          '・最後に間違えた古文単語と覚え方のポイント（現代語との違いや語源など）をまとめてください。',
+          '',
+          '【対象古文単語リスト】',
+          ...lines
+        ].join('\n');
+      }
+
+      // ==========================================
+      // 7. Bulk Import Parser (CSV/TSV & JSON)
+      // ==========================================
+      function parseDelimitedLine(line, delimiter) {
+        const fields = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (inQuotes) {
+            if (ch === '"') {
+              if (line[i + 1] === '"') {
+                cur += '"';
+                i++;
+              } else {
+                inQuotes = false;
+              }
+            } else {
+              cur += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === delimiter) {
+              fields.push(cur.trim());
+              cur = '';
+            } else {
+              cur += ch;
+            }
+          }
+        }
+        fields.push(cur.trim());
+        return fields;
+      }
+
+      function parseBulkInput(rawText, format) {
+        const trimmed = (rawText || '').trim();
+        if (!trimmed) return { items: [], error: 'テキストを入力してください。' };
+
+        if (format === 'json') {
+          try {
+            const parsed = JSON.parse(trimmed);
+            const arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.words) ? parsed.words : null);
+            if (!arr) return { items: [], error: 'JSONは単語オブジェクトの配列形式で入力してください。' };
+            const items = [];
+            for (const row of arr) {
+              if (row && typeof row.word === 'string' && row.word.trim() && typeof row.meaning === 'string' && row.meaning.trim()) {
+                items.push({
+                  word: row.word.trim(),
+                  meaning: row.meaning.trim(),
+                  pos: (row.pos || '').toString().trim(),
+                  tag: (row.tag || '').toString().trim(),
+                  note: (row.note || '').toString().trim()
+                });
+              }
+            }
+            if (items.length === 0) return { items: [], error: '有効な単語データ（word と meaning）が見つかりませんでした。' };
+            return { items, error: null };
+          } catch (e) {
+            return { items: [], error: 'JSONの構文エラーです。カンマやカッコを確認してください。' };
+          }
+        } else {
+          const lines = trimmed.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+          const items = [];
+          for (const line of lines) {
+            // Skip obvious header line
+            if (/^(古文単語|英単語|word)[\t,]/i.test(line)) continue;
+            const delimiter = line.includes('\t') ? '\t' : ',';
+            const cols = parseDelimitedLine(line, delimiter);
+            if (cols.length >= 2 && cols[0] && cols[1]) {
+              items.push({
+                word: cols[0],
+                meaning: cols[1],
+                pos: cols[2] || '',
+                tag: cols[3] || '',
+                note: cols.slice(4).join(delimiter === ',' ? ', ' : ' ')
+              });
+            }
+          }
+          if (items.length === 0) {
+            return { items: [], error: '「古文単語, 現代語訳」の形式で1行以上入力してください（タブ区切り対応）。' };
+          }
+          return { items, error: null };
+        }
+      }
+
+      function executeBulkImport(items, duplicateMode) {
+        let added = 0;
+        let updated = 0;
+        let skipped = 0;
+
+        const existingByLower = new Map();
+        state.words.forEach(w => existingByLower.set(w.word.trim().toLowerCase(), w));
+
+        for (const item of items) {
+          const key = item.word.trim().toLowerCase();
+          const existing = existingByLower.get(key);
+          if (existing) {
+            if (duplicateMode === 'overwrite') {
+              existing.word = item.word;
+              existing.meaning = item.meaning;
+              existing.pos = item.pos;
+              existing.tag = item.tag;
+              existing.note = item.note;
+              updated++;
+            } else {
+              skipped++;
+            }
+          } else {
+            const newWord = {
+              id: generateId(),
+              word: item.word,
+              meaning: item.meaning,
+              pos: item.pos,
+              tag: item.tag,
+              note: item.note
+            };
+            state.words.push(newWord);
+            existingByLower.set(key, newWord);
+            added++;
+          }
+        }
+
+        saveState();
+        return { added, updated, skipped };
+      }
+
+      // ==========================================
+      // 8. Render Views
+      // ==========================================
+      const mainEl = document.getElementById('app-main');
+      const bottomNavEl = document.getElementById('bottom-nav');
+      const headerRightEl = document.getElementById('header-right');
+      const reviewBadgeEl = document.getElementById('nav-review-badge');
+
+      function updateNavUI() {
+        const reviewCount = getReviewWords().length;
+        if (reviewCount > 0) {
+          reviewBadgeEl.textContent = reviewCount > 99 ? '99+' : String(reviewCount);
+          reviewBadgeEl.classList.remove('hidden');
+        } else {
+          reviewBadgeEl.classList.add('hidden');
+        }
+
+        const hideNav = ui.tab === 'quiz';
+        bottomNavEl.classList.toggle('hidden', hideNav);
+        mainEl.classList.toggle('quiz-active', hideNav);
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const targetTab = btn.getAttribute('data-tab');
+          const isActive = (ui.tab === targetTab) || (ui.tab === 'quizResult' && targetTab === 'home');
+          btn.classList.toggle('active', isActive);
+        });
+
+        headerRightEl.innerHTML = '';
+        if (ui.tab === 'quiz' && state.quizSession) {
+          const posOn = state.prefs.showPosInQuiz;
+          headerRightEl.innerHTML = `
+            <button type="button" class="toggle-pill ${posOn ? 'on' : ''}" id="btn-toggle-pos">品詞: ${posOn ? 'ON' : 'OFF'}</button>
+          `;
+          headerRightEl.querySelector('#btn-toggle-pos').addEventListener('click', () => {
+            state.prefs.showPosInQuiz = !state.prefs.showPosInQuiz;
+            saveState();
+            render();
+          });
+        }
+      }
+
+      function render() {
+        updateNavUI();
+        if (ui.tab === 'home') renderHome();
+        else if (ui.tab === 'quiz') renderQuiz();
+        else if (ui.tab === 'quizResult') renderQuizResult();
+        else if (ui.tab === 'flashcard') renderFlashcard();
+        else if (ui.tab === 'review') renderReview();
+        else if (ui.tab === 'manage') renderManage();
+      }
+
+      // ---------- HOME VIEW ----------
+      function renderHome() {
+        const tags = getAllTags();
+        if (!ui.homeTag || !tags.includes(ui.homeTag)) ui.homeTag = tags[0] || '';
+
+        const totalCount = state.words.length;
+        const unstudiedCount = state.words.filter(w => getAttempts(w.id) === 0).length;
+        const reviewCount = getReviewWords().length;
+
+        const hasResume = state.quizSession && Array.isArray(state.quizSession.queue) && state.quizSession.currentIndex < state.quizSession.queue.length;
+        const resumeHtml = hasResume ? `
+          <div class="resume-card">
+            <div class="resume-top">
+              <div>
+                <div class="resume-title">前回の続きから再開できます</div>
+                <div class="resume-meta">${escapeHtml(state.quizSession.targetLabel)} ・ 第 ${state.quizSession.currentIndex + 1} / ${state.quizSession.queue.length} 問目</div>
+              </div>
+              <span class="badge" style="background:rgba(255,255,255,0.2); color:#fff;">途中保存済</span>
+            </div>
+            <div class="resume-actions">
+              <button type="button" class="btn-resume-go" id="btn-resume-quiz">続きから再開する →</button>
+              <button type="button" class="btn-resume-discard" id="btn-discard-quiz">破棄</button>
+            </div>
+          </div>
+        ` : '';
+
+        const poolCount = getTargetPool(ui.homeTarget, ui.homeTag).length;
+        const actualCount = ui.homeCount === 0 ? poolCount : Math.min(ui.homeCount, poolCount);
+
+        mainEl.innerHTML = `
+          ${resumeHtml}
+
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <div class="kpi-num">${totalCount}</div>
+              <div class="kpi-label">登録単語</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num accent">${unstudiedCount}</div>
+              <div class="kpi-label">未出題</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num amber">${reviewCount}</div>
+              <div class="kpi-label">復習リスト</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-label">
+              <span>1. 出題対象を選ぶ</span>
+              <span>対象: ${poolCount}語</span>
+            </div>
+            <div class="chip-grid" id="home-target-grid">
+              <button type="button" class="chip-btn ${ui.homeTarget === 'all' ? 'selected' : ''}" data-target="all">
+                <span>全単語</span>
+                <span class="chip-sub">${totalCount}語</span>
+              </button>
+              <button type="button" class="chip-btn ${ui.homeTarget === 'unstudied' ? 'selected' : ''}" data-target="unstudied">
+                <span>未出題優先</span>
+                <span class="chip-sub">未出題 ${unstudiedCount}語</span>
+              </button>
+              <button type="button" class="chip-btn ${ui.homeTarget === 'tag' ? 'selected' : ''}" data-target="tag" ${tags.length === 0 ? 'disabled' : ''}>
+                <span>範囲・タグ別</span>
+                <span class="chip-sub">${tags.length}種類</span>
+              </button>
+              <button type="button" class="chip-btn ${ui.homeTarget === 'review' ? 'selected' : ''}" data-target="review">
+                <span>復習リストのみ</span>
+                <span class="chip-sub">${reviewCount}語</span>
+              </button>
+            </div>
+
+            ${ui.homeTarget === 'tag' && tags.length > 0 ? `
+              <div style="margin-top:12px;">
+                <label class="form-label" for="home-tag-select" style="display:block; margin-bottom:6px;">出題するタグを選択</label>
+                <select id="home-tag-select" class="select">
+                  
+                  ${tags.map(t => {
+                    const cnt = state.words.filter(w => (w.tag || '').trim() === t).length;
+                    return `<option value="${escapeHtml(t)}" ${ui.homeTag === t ? 'selected' : ''}>${escapeHtml(t)} (${cnt}語)</option>`;
+                  }).join('')}
+                </select>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="card">
+            <div class="section-label"><span>2. 出題数を選ぶ</span></div>
+            <div class="chip-grid-4" id="home-count-grid">
+              ${[10, 20, 50, 0].map(n => `
+                <button type="button" class="chip-btn ${ui.homeCount === n ? 'selected' : ''}" data-count="${n}">
+                  <span>${n === 0 ? '全問' : n + '問'}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block" id="btn-start-quiz" style="min-height:56px; font-size:16.5px; border-radius:16px;" ${poolCount === 0 ? 'disabled' : ''}>
+            ${poolCount === 0 ? '対象の単語がありません' : `隠れ4択クイズを開始（${actualCount}問）`}
+          </button>
+
+          <p class="helper-text" style="text-align:center; margin:0;">
+            最初に古文単語のみ表示され、自分で現代語訳を思い浮かべてから4択を開けます。
+          </p>
+        `;
+
+        if (hasResume) {
+          document.getElementById('btn-resume-quiz').addEventListener('click', resumeQuiz);
+          document.getElementById('btn-discard-quiz').addEventListener('click', () => {
+            openConfirmModal({
+              title: '途中経過を破棄しますか？',
+              message: '中断しているクイズの進行状況を削除します（これまでの復習リストや学習履歴は残ります）。',
+              confirmLabel: '破棄する',
+              danger: true,
+              onConfirm: () => {
+                state.quizSession = null;
+                saveState();
+                showToast('途中経過を破棄しました');
+                render();
+              }
+            });
+          });
+        }
+
+        document.querySelectorAll('#home-target-grid [data-target]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.homeTarget = btn.getAttribute('data-target');
+            render();
+          });
+        });
+
+        const tagSelect = document.getElementById('home-tag-select');
+        if (tagSelect) {
+          tagSelect.addEventListener('change', (e) => {
+            ui.homeTag = e.target.value;
+            render();
+          });
+        }
+
+        document.querySelectorAll('#home-count-grid [data-count]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.homeCount = Number(btn.getAttribute('data-count'));
+            render();
+          });
+        });
+
+        document.getElementById('btn-start-quiz').addEventListener('click', () => {
+          startQuiz(ui.homeTarget, ui.homeTag, ui.homeCount);
+        });
+      }
+
+      // ---------- QUIZ VIEW ----------
+      function renderQuiz() {
+        const s = state.quizSession;
+        if (!s || s.currentIndex >= s.queue.length) {
+          ui.tab = 'home';
+          render();
+          return;
+        }
+        const wordObj = getWordById(s.queue[s.currentIndex]);
+        if (!wordObj) {
+          nextQuizQuestion();
+          return;
+        }
+
+        const total = s.queue.length;
+        const currentNum = s.currentIndex + 1;
+        const pct = Math.round(((s.answered ? currentNum : s.currentIndex) / total) * 100);
+        const inRev = isInReview(wordObj.id);
+        const labels = ['A', 'B', 'C', 'D'];
+
+        let interactionHtml = '';
+
+        if (!s.revealed && !s.answered) {
+          interactionHtml = `
+            <div class="quiz-reveal-box">
+              <button type="button" class="btn-reveal-big" id="btn-reveal-choices">
+                <span>選択肢を表示</span>
+                <span class="btn-reveal-sub">頭の中で意味を思い浮かべてからタップ</span>
+              </button>
+              <button type="button" class="btn btn-danger-outline btn-block" id="btn-dont-know">
+                分からない（即不正解にして答えを見る）
+              </button>
+            </div>
+          `;
+        } else {
+          const choicesHtml = s.currentChoices.map((ch, idx) => {
+            let cls = 'choice-btn';
+            if (s.answered) {
+              if (ch.isCorrect) cls += ' correct';
+              else if (s.selectedIdx === idx) cls += ' wrong';
+              else cls += ' dimmed';
+            }
+            return `
+              <button type="button" class="${cls}" data-choice-idx="${idx}" ${s.answered ? 'disabled' : ''}>
+                <span class="choice-idx">${labels[idx] || idx + 1}</span>
+                <span>${escapeHtml(ch.meaning)}</span>
+              </button>
+            `;
+          }).join('');
+
+          interactionHtml = `
+            <div class="choices-list">${choicesHtml}</div>
+            ${!s.answered ? `
+              <button type="button" class="btn btn-danger-outline btn-block" id="btn-dont-know" style="margin-top:2px;">
+                分からない（即不正解にして答えを見る）
+              </button>
+            ` : ''}
+          `;
+        }
+
+        const feedbackHtml = s.answered ? `
+          <div class="feedback-card ${s.isCorrect ? 'is-correct' : 'is-wrong'}">
+            <div class="feedback-header">
+              <div class="feedback-status">
+                ${s.isCorrect ? '✓ 正解！' : (s.choseDontKnow ? '✕ 分からない（復習リストに追加済）' : '✕ 不正解（復習リストに追加済）')}
+              </div>
+              ${wordObj.tag ? `<span class="badge badge-tag">${escapeHtml(wordObj.tag)}</span>` : ''}
+            </div>
+            <div class="feedback-meaning">${escapeHtml(wordObj.meaning)}</div>
+            ${wordObj.note ? `<div class="feedback-note">${escapeHtml(wordObj.note)}</div>` : ''}
+            <button type="button" class="btn btn-sm btn-amber ${inRev ? 'active' : ''}" id="btn-quiz-toggle-review" style="align-self:flex-start;">
+              ${inRev ? ICON_STAR_FILLED + ' 復習リスト登録済（タップで解除）' : ICON_STAR_OUTLINE + ' 復習リストに入れる'}
+            </button>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="btn-next-question" style="min-height:54px; font-size:16px;">
+            ${currentNum < total ? '次の問題へ →' : '結果を見る →'}
+          </button>
+        ` : '';
+
+        mainEl.innerHTML = `
+          <div class="quiz-topbar">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-pause-home">← 中断してホームへ</button>
+            <div style="font-size:13.5px; font-weight:800; color:var(--text-sub);">${currentNum} / ${total} 問</div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+
+          <div class="quiz-word-card">
+            <div class="quiz-word-meta">
+              ${state.prefs.showPosInQuiz && wordObj.pos ? `<span class="badge badge-pos">${escapeHtml(wordObj.pos)}</span>` : ''}
+              ${inRev ? `<span class="badge badge-star">★ 復習</span>` : ''}
+            </div>
+            <div class="quiz-word-text">${escapeHtml(wordObj.word)}</div>
+            <div style="display:flex; justify-content:center;">
+              <button type="button" class="audio-btn" id="btn-quiz-audio" aria-label="発音を再生">
+                ${ICON_AUDIO}
+              </button>
+            </div>
+          </div>
+
+          ${interactionHtml}
+          ${feedbackHtml}
+        `;
+
+        document.getElementById('btn-pause-home').addEventListener('click', () => {
+          saveState();
+          ui.tab = 'home';
+          showToast('途中経過を保存しました');
+          render();
+        });
+
+        const audioBtn = document.getElementById('btn-quiz-audio');
+        audioBtn.addEventListener('click', () => speakWord(wordObj.word, audioBtn));
+
+        const revealBtn = document.getElementById('btn-reveal-choices');
+        if (revealBtn) {
+          revealBtn.addEventListener('click', () => {
+            s.revealed = true;
+            saveState();
+            render();
+          });
+        }
+
+        const dkBtn = document.getElementById('btn-dont-know');
+        if (dkBtn) {
+          dkBtn.addEventListener('click', () => {
+            recordAnswer(wordObj.id, false, true, null);
+          });
+        }
+
+        document.querySelectorAll('[data-choice-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-choice-idx'));
+            const choice = s.currentChoices[idx];
+            if (!choice) return;
+            recordAnswer(wordObj.id, Boolean(choice.isCorrect), false, idx);
+          });
+        });
+
+        const toggleRevBtn = document.getElementById('btn-quiz-toggle-review');
+        if (toggleRevBtn) {
+          toggleRevBtn.addEventListener('click', () => {
+            const added = toggleReview(wordObj.id);
+            showToast(added ? '復習リストに追加しました' : '復習リストから外しました');
+            render();
+          });
+        }
+
+        const nextBtn = document.getElementById('btn-next-question');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', nextQuizQuestion);
+        }
+      }
+
+      // ---------- QUIZ RESULT VIEW ----------
+      function renderQuizResult() {
+        const res = ui.lastResult;
+        if (!res || !Array.isArray(res.results) || res.results.length === 0) {
+          ui.tab = 'home';
+          render();
+          return;
+        }
+        const total = res.results.length;
+        const correctCount = res.results.filter(r => r.isCorrect).length;
+        const rate = Math.round((correctCount / total) * 100);
+        const wrongIds = res.results.filter(r => !r.isCorrect).map(r => r.wordId);
+        const wrongWords = wrongIds.map(id => getWordById(id)).filter(Boolean);
+
+        mainEl.innerHTML = `
+          <div class="card result-hero">
+            <div class="badge badge-tag" style="margin-bottom:8px;">${escapeHtml(res.targetLabel)}</div>
+            <div class="result-score">${correctCount} / ${total}</div>
+            <div class="result-sub">正答率 ${rate}%${wrongWords.length > 0 ? ` ・ 不正解 ${wrongWords.length}語を復習リストに追加済` : ' ・ 全問正解！'}</div>
+          </div>
+
+          <div class="row-flex" style="flex-direction:column;">
+            ${wrongWords.length > 0 ? `
+              <button type="button" class="btn btn-primary btn-block" id="btn-retry-wrong">間違えた ${wrongWords.length}語だけすぐ解き直す</button>
+            ` : ''}
+            <button type="button" class="btn btn-outline btn-block" id="btn-result-home">ホームに戻る</button>
+          </div>
+
+          ${wrongWords.length > 0 ? `
+            <div>
+              <div class="section-label"><span>間違えた単語（${wrongWords.length}語）</span></div>
+              <div class="word-list">
+                ${wrongWords.map(w => `
+                  <div class="word-row">
+                    <div class="word-row-main">
+                      <div class="word-row-head">
+                        <span class="word-row-en">${escapeHtml(w.word)}</span>
+                        ${w.pos ? `<span class="badge badge-pos">${escapeHtml(w.pos)}</span>` : ''}
+                      </div>
+                      <div class="word-row-ja">${escapeHtml(w.meaning)}</div>
+                      ${w.note ? `<div class="word-row-note">${escapeHtml(w.note)}</div>` : ''}
+                    </div>
+                    <div class="word-row-actions">
+                      <button type="button" class="audio-btn audio-btn-sm" data-speak="${escapeHtml(w.word)}" aria-label="発音">${ICON_AUDIO}</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        `;
+
+        const retryBtn = document.getElementById('btn-retry-wrong');
+        if (retryBtn) {
+          retryBtn.addEventListener('click', () => startQuiz('review', '', wrongIds.length, wrongIds));
+        }
+        document.getElementById('btn-result-home').addEventListener('click', () => {
+          ui.tab = 'home';
+          render();
+        });
+        mainEl.querySelectorAll('[data-speak]').forEach(btn => {
+          btn.addEventListener('click', () => speakWord(btn.getAttribute('data-speak'), btn));
+        });
+      }
+
+      // ---------- FLASHCARD VIEW ----------
+      function renderFlashcard() {
+        const tags = getAllTags();
+        if (ui.fcDeck.length === 0) {
+          rebuildFlashcardDeck(true);
+        } else {
+          // Filter out any deleted words
+          ui.fcDeck = ui.fcDeck.filter(id => Boolean(getWordById(id)));
+          if (ui.fcIndex >= ui.fcDeck.length) ui.fcIndex = 0;
+        }
+
+        const currentWord = ui.fcDeck.length > 0 ? getWordById(ui.fcDeck[ui.fcIndex]) : null;
+        const inRev = currentWord ? isInReview(currentWord.id) : false;
+
+        mainEl.innerHTML = `
+          <div class="card fc-controls-card">
+            <div class="seg-tabs">
+              <button type="button" class="seg-tab ${ui.fcTarget === 'all' ? 'active' : ''}" data-fc-target="all">全単語</button>
+              <button type="button" class="seg-tab ${ui.fcTarget === 'tag' ? 'active' : ''}" data-fc-target="tag" ${tags.length === 0 ? 'disabled' : ''}>タグ別</button>
+              <button type="button" class="seg-tab ${ui.fcTarget === 'review' ? 'active' : ''}" data-fc-target="review">復習のみ</button>
+            </div>
+            <div class="fc-filter-row">
+              ${ui.fcTarget === 'tag' && tags.length > 0 ? `
+                <select id="fc-tag-select" class="select flex-1" style="padding:8px 10px; font-size:13.5px;">
+                  
+                  ${tags.map(t => `<option value="${escapeHtml(t)}" ${ui.fcTag === t ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
+                </select>
+              ` : '<div class="flex-1" style="font-size:13px; font-weight:700; color:var(--text-muted);">' + (ui.fcDeck.length > 0 ? `${ui.fcIndex + 1} / ${ui.fcDeck.length} 枚目` : '0 枚') + '</div>'}
+              <button type="button" class="toggle-pill ${ui.fcShuffle ? 'on' : ''}" id="btn-fc-shuffle">シャッフル: ${ui.fcShuffle ? 'ON' : 'OFF'}</button>
+            </div>
+          </div>
+
+          ${currentWord ? `
+            <div class="fc-stage" id="fc-stage">
+              <div class="fc-card" id="fc-card">
+                <div class="fc-card-top">
+                  <div class="row-flex">
+                    ${currentWord.pos ? `<span class="badge badge-pos">${escapeHtml(currentWord.pos)}</span>` : ''}
+                    ${currentWord.tag ? `<span class="badge badge-tag">${escapeHtml(currentWord.tag)}</span>` : ''}
+                  </div>
+                  <div class="row-flex">
+                    <button type="button" class="audio-btn audio-btn-sm" id="btn-fc-audio" aria-label="発音を再生">${ICON_AUDIO}</button>
+                    <button type="button" class="icon-btn ${inRev ? 'star-on' : ''}" id="btn-fc-star" aria-label="復習リスト切替">
+                      ${inRev ? ICON_STAR_FILLED : ICON_STAR_OUTLINE}
+                    </button>
+                  </div>
+                </div>
+
+                <div class="fc-card-center">
+                  <div class="fc-word">${escapeHtml(currentWord.word)}</div>
+                  ${ui.fcFlipped ? `
+                    <div class="fc-answer-area">
+                      <div class="fc-meaning">${escapeHtml(currentWord.meaning)}</div>
+                      ${currentWord.note ? `<div class="fc-note">${escapeHtml(currentWord.note)}</div>` : ''}
+                    </div>
+                  ` : ''}
+                </div>
+
+                <div class="fc-tap-hint">
+                  ${ui.fcFlipped ? 'タップで表面に戻す ・ 左右スワイプで切替' : 'カードをタップして意味を表示 ・ 左右スワイプで切替'}
+                </div>
+              </div>
+            </div>
+
+            <div class="fc-nav-row">
+              <button type="button" class="btn btn-outline" id="btn-fc-prev">← 前へ</button>
+              <button type="button" class="btn btn-soft" id="btn-fc-flip">${ui.fcFlipped ? '隠す' : '意味を見る'}</button>
+              <button type="button" class="btn btn-primary" id="btn-fc-next">次へ →</button>
+            </div>
+          ` : `
+            <div class="empty-state">
+              <div class="empty-state-title">表示できるカードがありません</div>
+              <p class="helper-text" style="margin:0;">別の対象を選ぶか、復習リストに単語を追加してください。</p>
+            </div>
+          `}
+        `;
+
+        document.querySelectorAll('[data-fc-target]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.fcTarget = btn.getAttribute('data-fc-target');
+            rebuildFlashcardDeck(true);
+            render();
+          });
+        });
+
+        const fcTagSel = document.getElementById('fc-tag-select');
+        if (fcTagSel) {
+          fcTagSel.addEventListener('change', (e) => {
+            ui.fcTag = e.target.value;
+            rebuildFlashcardDeck(true);
+            render();
+          });
+        }
+
+        document.getElementById('btn-fc-shuffle').addEventListener('click', () => {
+          ui.fcShuffle = !ui.fcShuffle;
+          rebuildFlashcardDeck(true);
+          render();
+        });
+
+        if (currentWord) {
+          const fcCard = document.getElementById('fc-card');
+          const fcAudio = document.getElementById('btn-fc-audio');
+          const fcStar = document.getElementById('btn-fc-star');
+
+          fcAudio.addEventListener('click', (e) => {
+            e.stopPropagation();
+            speakWord(currentWord.word, fcAudio);
+          });
+
+          fcStar.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const added = toggleReview(currentWord.id);
+            showToast(added ? '復習リストに登録しました' : '復習リストから外しました');
+            render();
+          });
+
+          // Touch Swipe Handling
+          let touchStartX = 0;
+          let touchStartY = 0;
+          let deltaX = 0;
+          let swiping = false;
+
+          fcCard.addEventListener('touchstart', (e) => {
+            if (e.touches.length !== 1) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            deltaX = 0;
+            swiping = false;
+            fcCard.style.transition = 'none';
+          }, { passive: true });
+
+          fcCard.addEventListener('touchmove', (e) => {
+            if (e.touches.length !== 1) return;
+            const dx = e.touches[0].clientX - touchStartX;
+            const dy = e.touches[0].clientY - touchStartY;
+            if (!swiping && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) {
+              swiping = true;
+            }
+            if (swiping) {
+              deltaX = dx;
+              const rot = Math.max(-6, Math.min(6, dx * 0.03));
+              fcCard.style.transform = `translateX(${dx * 0.45}px) rotate(${rot}deg)`;
+            }
+          }, { passive: true });
+
+          fcCard.addEventListener('touchend', () => {
+            fcCard.style.transition = 'transform 0.16s ease';
+            fcCard.style.transform = '';
+            if (swiping && Math.abs(deltaX) > 52) {
+              if (deltaX < 0) fcStep(1);
+              else fcStep(-1);
+            }
+            setTimeout(() => { swiping = false; deltaX = 0; }, 30);
+          });
+
+          fcCard.addEventListener('click', () => {
+            if (swiping) return;
+            ui.fcFlipped = !ui.fcFlipped;
+            render();
+          });
+
+          document.getElementById('btn-fc-prev').addEventListener('click', () => fcStep(-1));
+          document.getElementById('btn-fc-next').addEventListener('click', () => fcStep(1));
+          document.getElementById('btn-fc-flip').addEventListener('click', () => {
+            ui.fcFlipped = !ui.fcFlipped;
+            render();
+          });
+        }
+      }
+
+      // ---------- REVIEW VIEW (List + Gemini Copy + Manual Add from All Words) ----------
+      function renderReview() {
+        const reviewWords = getReviewWords();
+        const tags = getAllTags();
+
+        const sortedReview = reviewWords.slice().sort((a, b) => {
+          if (ui.reviewSort === 'wrongDesc') {
+            const diff = getWrongCount(b.id) - getWrongCount(a.id);
+            if (diff !== 0) return diff;
+          } else if (ui.reviewSort === 'addedDesc') {
+            return ((state.reviewMap[b.id] && state.reviewMap[b.id].addedAt) || 0) - ((state.reviewMap[a.id] && state.reviewMap[a.id].addedAt) || 0);
+          }
+          return a.word.localeCompare(b.word);
+        });
+
+        const geminiPreviewText = ui.showGeminiPreview ? buildGeminiPrompt(ui.geminiCopyMode) : '';
+
+        let bodyHtml = '';
+        if (ui.reviewSubTab === 'list') {
+          bodyHtml = `
+            <div class="gemini-card">
+              <div class="gemini-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+                <span>Gemini記述テスト連携</span>
+              </div>
+              <div class="gemini-desc">復習リストの古文単語で「古文→現代語訳」の記述テストを始められるプロンプトをそのままコピーします。</div>
+              <div class="row-flex">
+                <select id="gemini-mode-select" class="select flex-1" style="padding:9px 10px; font-size:13.5px;">
+                  <option value="all" ${ui.geminiCopyMode === 'all' ? 'selected' : ''}>全件コピー（${reviewWords.length}語）</option>
+                  <option value="random20" ${ui.geminiCopyMode === 'random20' ? 'selected' : ''}>ランダム20語だけコピー</option>
+                  <option value="random10" ${ui.geminiCopyMode === 'random10' ? 'selected' : ''}>ランダム10語だけコピー</option>
+                  <option value="topWrong20" ${ui.geminiCopyMode === 'topWrong20' ? 'selected' : ''}>間違いが多い順 20語コピー</option>
+                </select>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-gemini-preview" ${reviewWords.length === 0 ? 'disabled' : ''}>
+                  ${ui.showGeminiPreview ? '閉じる' : '確認'}
+                </button>
+              </div>
+              <button type="button" class="btn btn-primary btn-block" id="btn-copy-gemini" ${reviewWords.length === 0 ? 'disabled' : ''}>
+                Gemini記述テスト用にコピー
+              </button>
+              ${ui.showGeminiPreview && geminiPreviewText ? `<div class="gemini-preview">${escapeHtml(geminiPreviewText)}</div>` : ''}
+            </div>
+
+            <div class="row-flex" style="justify-content:space-between; margin-top:2px;">
+              <select id="review-sort-select" class="select" style="width:auto; padding:7px 10px; font-size:13px;">
+                <option value="wrongDesc" ${ui.reviewSort === 'wrongDesc' ? 'selected' : ''}>間違い回数が多い順</option>
+                <option value="addedDesc" ${ui.reviewSort === 'addedDesc' ? 'selected' : ''}>登録が新しい順</option>
+                <option value="alpha" ${ui.reviewSort === 'alpha' ? 'selected' : ''}>アルファベット順</option>
+              </select>
+              ${reviewWords.length > 0 ? `<button type="button" class="btn btn-danger-outline btn-sm" id="btn-clear-review">一括クリア</button>` : ''}
+            </div>
+
+            ${sortedReview.length > 0 ? `
+              <div class="word-list">
+                ${sortedReview.map(w => {
+                  const wc = getWrongCount(w.id);
+                  return `
+                    <div class="word-row">
+                      <div class="word-row-main">
+                        <div class="word-row-head">
+                          <span class="word-row-en">${escapeHtml(w.word)}</span>
+                          ${w.pos ? `<span class="badge badge-pos">${escapeHtml(w.pos)}</span>` : ''}
+                          <span class="badge badge-wrong">ミス ${wc}回</span>
+                        </div>
+                        <div class="word-row-ja">${escapeHtml(w.meaning)}</div>
+                        ${w.note ? `<div class="word-row-note">${escapeHtml(w.note)}</div>` : ''}
+                      </div>
+                      <div class="word-row-actions">
+                        <button type="button" class="audio-btn audio-btn-sm" data-speak="${escapeHtml(w.word)}" aria-label="発音">${ICON_AUDIO}</button>
+                        <button type="button" class="icon-btn danger" data-remove-review="${w.id}" aria-label="復習リストから外す">${ICON_TRASH}</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : `
+              <div class="empty-state">
+                <div class="empty-state-title">復習リストは空です</div>
+                <p class="helper-text" style="margin:0;">クイズで間違えた単語が自動で入るほか、上の「全単語から追加・解除」タブからも手動で選べます。</p>
+              </div>
+            `}
+          `;
+        } else {
+          // Manual browse & check from all words
+          const q = ui.reviewBrowseQuery.trim().toLowerCase();
+          const filtered = state.words.filter(w => {
+            const matchTag = !ui.reviewBrowseTag || (w.tag || '').trim() === ui.reviewBrowseTag;
+            const matchQ = !q || w.word.toLowerCase().includes(q) || w.meaning.toLowerCase().includes(q) || (w.tag || '').toLowerCase().includes(q);
+            return matchTag && matchQ;
+          });
+
+          bodyHtml = `
+            <div class="card" style="padding:12px;">
+              <div class="row-flex">
+                <input type="search" id="review-browse-search" class="input flex-1" placeholder="古文単語・現代語訳で検索..." value="${escapeHtml(ui.reviewBrowseQuery)}" />
+                <select id="review-browse-tag" class="select" style="width:118px; padding:10px 8px; font-size:13px;">
+                  <option value="">全タグ</option>
+                  ${tags.map(t => `<option value="${escapeHtml(t)}" ${ui.reviewBrowseTag === t ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="helper-text" style="margin-top:8px;">★ボタンをタップして復習リストへ手動追加・解除できます（現在 ${reviewWords.length}語登録中）。</div>
+            </div>
+
+            <div class="helper-text">該当: ${filtered.length}語（先頭 ${Math.min(ui.reviewBrowseLimit, filtered.length)}語を表示中）</div>
+            <div class="word-list">
+              ${filtered.length > 0 ? filtered.slice(0, ui.reviewBrowseLimit).map(w => {
+                const inRev = isInReview(w.id);
+                return `
+                  <div class="word-row" style="${inRev ? 'border-color:var(--amber-border); background:#fffdf5;' : ''}">
+                    <div class="word-row-main">
+                      <div class="word-row-head">
+                        <span class="word-row-en">${escapeHtml(w.word)}</span>
+                        ${w.pos ? `<span class="badge badge-pos">${escapeHtml(w.pos)}</span>` : ''}
+                        ${w.tag ? `<span class="badge badge-tag">${escapeHtml(w.tag)}</span>` : ''}
+                      </div>
+                      <div class="word-row-ja">${escapeHtml(w.meaning)}</div>
+                    </div>
+                    <div class="word-row-actions">
+                      <button type="button" class="audio-btn audio-btn-sm" data-speak="${escapeHtml(w.word)}" aria-label="発音">${ICON_AUDIO}</button>
+                      <button type="button" class="icon-btn ${inRev ? 'star-on' : ''}" data-toggle-review="${w.id}" aria-label="復習登録トグル">
+                        ${inRev ? ICON_STAR_FILLED : ICON_STAR_OUTLINE}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('') : `<div class="empty-state"><div class="empty-state-title">該当する単語がありません</div></div>`}
+            </div>
+            ${filtered.length > ui.reviewBrowseLimit ? `<button type="button" class="btn btn-outline btn-block" id="btn-rev-load-more">さらに50件を表示（残り ${filtered.length - ui.reviewBrowseLimit}語）</button>` : ''}
+          `;
+        }
+
+        mainEl.innerHTML = `
+          <div class="seg-tabs">
+            <button type="button" class="seg-tab ${ui.reviewSubTab === 'list' ? 'active' : ''}" data-rev-tab="list">復習リスト（${reviewWords.length}）</button>
+            <button type="button" class="seg-tab ${ui.reviewSubTab === 'browse' ? 'active' : ''}" data-rev-tab="browse">全単語から追加・解除</button>
+          </div>
+          ${bodyHtml}
+        `;
+
+        document.querySelectorAll('[data-rev-tab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.reviewSubTab = btn.getAttribute('data-rev-tab');
+            render();
+          });
+        });
+
+        mainEl.querySelectorAll('[data-speak]').forEach(btn => {
+          btn.addEventListener('click', () => speakWord(btn.getAttribute('data-speak'), btn));
+        });
+
+        if (ui.reviewSubTab === 'list') {
+          const modeSel = document.getElementById('gemini-mode-select');
+          modeSel.addEventListener('change', (e) => {
+            ui.geminiCopyMode = e.target.value;
+            if (ui.showGeminiPreview) render();
+          });
+
+          document.getElementById('btn-gemini-preview').addEventListener('click', () => {
+            ui.showGeminiPreview = !ui.showGeminiPreview;
+            render();
+          });
+
+          document.getElementById('btn-copy-gemini').addEventListener('click', () => {
+            const promptText = buildGeminiPrompt(ui.geminiCopyMode);
+            if (!promptText) return;
+            copyToClipboard(promptText, 'Gemini記述テスト用プロンプトをコピーしました！');
+          });
+
+          document.getElementById('review-sort-select').addEventListener('change', (e) => {
+            ui.reviewSort = e.target.value;
+            render();
+          });
+
+          const clearBtn = document.getElementById('btn-clear-review');
+          if (clearBtn) {
+            clearBtn.addEventListener('click', () => {
+              openConfirmModal({
+                title: '復習リストをすべてクリアしますか？',
+                message: `登録中の ${reviewWords.length}語を復習リストから解除します（単語帳データ自体は消えません）。`,
+                confirmLabel: '一括クリア',
+                danger: true,
+                onConfirm: () => {
+                  state.reviewMap = {};
+                  saveState();
+                  showToast('復習リストをクリアしました');
+                  render();
+                }
+              });
+            });
+          }
+
+          mainEl.querySelectorAll('[data-remove-review]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-remove-review');
+              removeFromReview(id);
+              saveState();
+              showToast('復習リストから外しました');
+              render();
+            });
+          });
+        } else {
+          const searchInput = document.getElementById('review-browse-search');
+          searchInput.addEventListener('input', (e) => {
+            ui.reviewBrowseQuery = e.target.value;
+            render();
+            const el = document.getElementById('review-browse-search');
+            if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+          });
+
+          document.getElementById('review-browse-tag').addEventListener('change', (e) => {
+            ui.reviewBrowseTag = e.target.value;
+            ui.reviewBrowseLimit = 50;
+            render();
+          });
+          const revMoreBtn = document.getElementById('btn-rev-load-more');
+          if (revMoreBtn) {
+            revMoreBtn.addEventListener('click', () => {
+              ui.reviewBrowseLimit += 50;
+              render();
+            });
+          }
+
+          mainEl.querySelectorAll('[data-toggle-review]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-toggle-review');
+              toggleReview(id);
+              render();
+            });
+          });
+        }
+      }
+
+      // ---------- MANAGE VIEW (CRUD + Bulk Paste + Backup) ----------
+      function openWordFormModal(wordObj) {
+        const isEdit = Boolean(wordObj);
+        const w = wordObj || { word: '', meaning: '', pos: '動', tag: '', note: '' };
+
+        openModal(`
+          <h3 class="modal-title">${isEdit ? '単語を編集' : '新しい単語を追加'}</h3>
+          <form id="word-modal-form">
+            <div class="form-group">
+              <label class="form-label" for="wf-word">古文単語 *</label>
+              <input id="wf-word" class="input" required placeholder="例: あはれなり" value="${escapeHtml(w.word)}" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="wf-meaning">現代語訳 *</label>
+              <input id="wf-meaning" class="input" required placeholder="例: しみじみとした趣がある" value="${escapeHtml(w.meaning)}" />
+            </div>
+            <div class="row-flex">
+              <div class="form-group flex-1">
+                <label class="form-label" for="wf-pos">品詞</label>
+                <input id="wf-pos" class="input" list="pos-suggestions" placeholder="動 / 形 / 形動 / 名 / 副 / 連語" value="${escapeHtml(w.pos || '')}" />
+                <datalist id="pos-suggestions">
+                  <option value="動"></option>
+                  <option value="形"></option>
+                  <option value="形動"></option>
+                  <option value="名"></option>
+                  <option value="副"></option>
+                  <option value="連語"></option>
+                </datalist>
+              </div>
+              <div class="form-group flex-1">
+                <label class="form-label" for="wf-tag">範囲・タグ</label>
+                <input id="wf-tag" class="input" placeholder="例: あ行" value="${escapeHtml(w.tag || '')}" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="wf-note">補足メモ（多義語・フレーズ等）</label>
+              <textarea id="wf-note" class="textarea" style="min-height:74px; font-family:inherit; font-size:14px;" placeholder="例: 古今異義語・用例メモなど">${escapeHtml(w.note || '')}</textarea>
+            </div>
+            <div class="modal-actions">
+              <button type="button" class="btn btn-outline flex-1" data-modal-cancel>キャンセル</button>
+              <button type="submit" class="btn btn-primary flex-1">${isEdit ? '更新する' : '追加する'}</button>
+            </div>
+          </form>
+        `, (panel) => {
+          panel.querySelector('[data-modal-cancel]').addEventListener('click', closeModal);
+          panel.querySelector('#word-modal-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const word = panel.querySelector('#wf-word').value.trim();
+            const meaning = panel.querySelector('#wf-meaning').value.trim();
+            const pos = panel.querySelector('#wf-pos').value.trim();
+            const tag = panel.querySelector('#wf-tag').value.trim();
+            const note = panel.querySelector('#wf-note').value.trim();
+            if (!word || !meaning) {
+              showToast('古文単語と現代語訳は必須です', 'error');
+              return;
+            }
+            if (isEdit) {
+              wordObj.word = word;
+              wordObj.meaning = meaning;
+              wordObj.pos = pos;
+              wordObj.tag = tag;
+              wordObj.note = note;
+              showToast('単語を更新しました', 'success');
+            } else {
+              state.words.unshift({
+                id: generateId(),
+                word,
+                meaning,
+                pos,
+                tag,
+                note
+              });
+              showToast('単語を追加しました', 'success');
+            }
+            saveState();
+            closeModal();
+            render();
+          });
+        });
+      }
+
+      function renderManage() {
+        const tags = getAllTags();
+        let bodyHtml = '';
+
+        if (ui.manageSubTab === 'list') {
+          const q = ui.manageQuery.trim().toLowerCase();
+          const filtered = state.words.filter(w => {
+            const matchTag = !ui.manageTag || (w.tag || '').trim() === ui.manageTag;
+            const matchQ = !q || w.word.toLowerCase().includes(q) || w.meaning.toLowerCase().includes(q) || (w.note || '').toLowerCase().includes(q);
+            return matchTag && matchQ;
+          });
+
+          bodyHtml = `
+            <button type="button" class="btn btn-primary btn-block" id="btn-add-word">＋ 新しい単語を1語追加</button>
+
+            <div class="row-flex">
+              <input type="search" id="manage-search" class="input flex-1" placeholder="単語・意味・メモを検索..." value="${escapeHtml(ui.manageQuery)}" />
+              <select id="manage-tag-filter" class="select" style="width:118px; padding:10px 8px; font-size:13px;">
+                <option value="">全タグ</option>
+                ${tags.map(t => `<option value="${escapeHtml(t)}" ${ui.manageTag === t ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="helper-text">該当: ${filtered.length} / 全 ${state.words.length}語（先頭 ${Math.min(ui.manageLimit, filtered.length)}語を表示中）</div>
+
+            <div class="word-list">
+              ${filtered.length > 0 ? filtered.slice(0, ui.manageLimit).map(w => `
+                <div class="word-row">
+                  <div class="word-row-main">
+                    <div class="word-row-head">
+                      <span class="word-row-en">${escapeHtml(w.word)}</span>
+                      ${w.pos ? `<span class="badge badge-pos">${escapeHtml(w.pos)}</span>` : ''}
+                      ${w.tag ? `<span class="badge badge-tag">${escapeHtml(w.tag)}</span>` : ''}
+                    </div>
+                    <div class="word-row-ja">${escapeHtml(w.meaning)}</div>
+                    ${w.note ? `<div class="word-row-note">${escapeHtml(w.note)}</div>` : ''}
+                  </div>
+                  <div class="word-row-actions">
+                    <button type="button" class="audio-btn audio-btn-sm" data-speak="${escapeHtml(w.word)}" aria-label="発音">${ICON_AUDIO}</button>
+                    <button type="button" class="icon-btn" data-edit-word="${w.id}" aria-label="編集">${ICON_EDIT}</button>
+                    <button type="button" class="icon-btn danger" data-delete-word="${w.id}" aria-label="削除">${ICON_TRASH}</button>
+                  </div>
+                </div>
+              `).join('') : `<div class="empty-state"><div class="empty-state-title">該当する単語がありません</div></div>`}
+            </div>
+            ${filtered.length > ui.manageLimit ? `<button type="button" class="btn btn-outline btn-block" id="btn-manage-load-more">さらに50件を表示（残り ${filtered.length - ui.manageLimit}語）</button>` : ''}
+          `;
+        } else if (ui.manageSubTab === 'bulk') {
+          const placeholder = ui.bulkFormat === 'csv'
+            ? 'あはれなり, しみじみとした趣がある, 形動, あ行, 古今異義語\nをかし, 趣がある・風情がある, 形, わ行, 枕草子の代表語'
+            : '[\n  {\n    "word": "あはれなり",\n    "meaning": "しみじみとした趣がある",\n    "pos": "形動",\n    "tag": "あ行",\n    "note": "古今異義語"\n  }\n]';
+
+          bodyHtml = `
+            <div class="card">
+              <div class="section-label"><span>貼り付け形式</span></div>
+              <div class="seg-tabs" style="margin-bottom:12px;">
+                <button type="button" class="seg-tab ${ui.bulkFormat === 'csv' ? 'active' : ''}" data-bulk-fmt="csv">行形式（カンマ / タブ）</button>
+                <button type="button" class="seg-tab ${ui.bulkFormat === 'json' ? 'active' : ''}" data-bulk-fmt="json">JSON形式</button>
+              </div>
+
+              <p class="helper-text" style="margin:0 0 10px;">
+                ${ui.bulkFormat === 'csv'
+                  ? '1行1語：<code>古文単語, 現代語訳, 品詞, 範囲タグ, 補足メモ</code>（品詞以降は省略可。スプレッドシートからのタブ区切りコピーにも対応）'
+                  : '単語オブジェクトのJSON配列を貼り付けて既存データに追記します。'}
+              </p>
+
+              <textarea id="bulk-textarea" class="textarea" placeholder="${escapeHtml(placeholder)}">${escapeHtml(ui.bulkText)}</textarea>
+
+              <div class="section-label" style="margin-top:14px;"><span>同じ古文単語が既に存在する場合</span></div>
+              <div class="chip-grid" style="margin-bottom:14px;">
+                <button type="button" class="chip-btn ${ui.bulkDuplicate === 'skip' ? 'selected' : ''}" data-bulk-dup="skip">スキップ（既存維持）</button>
+                <button type="button" class="chip-btn ${ui.bulkDuplicate === 'overwrite' ? 'selected' : ''}" data-bulk-dup="overwrite">上書き更新する</button>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-block" id="btn-run-bulk">一括追加を実行する</button>
+            </div>
+          `;
+        } else {
+          // Backup Tab
+          bodyHtml = `
+            <div class="card">
+              <div class="section-label"><span>全データのバックアップ（エクスポート）</span></div>
+              <p class="helper-text" style="margin:0 0 12px;">単語帳・復習リスト・学習履歴・クイズ途中経過をまとめてJSON形式で保存します。</p>
+              <div class="row-flex">
+                <button type="button" class="btn btn-primary flex-1" id="btn-export-file">JSONダウンロード</button>
+                <button type="button" class="btn btn-outline" id="btn-export-copy">コピー</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-label"><span>バックアップから復元（インポート）</span></div>
+              <p class="helper-text" style="margin:0 0 12px;">エクスポートしたJSONファイルを選択すると、全データを復元します（現在のデータは上書きされます）。</p>
+              <input type="file" id="import-file-input" accept=".json,application/json" class="hidden" />
+              <button type="button" class="btn btn-soft btn-block" id="btn-import-file">JSONファイルを選択して復元</button>
+            </div>
+
+            <div class="card" style="border-color:var(--danger-border);">
+              <div class="section-label"><span style="color:var(--danger);">データの初期化</span></div>
+              <p class="helper-text" style="margin:0 0 12px;">初期データ（全384語）の状態にリセットします（復習リスト・学習履歴も初期化されます）。</p>
+              <button type="button" class="btn btn-danger-outline btn-block" id="btn-reset-sample">初期サンプルデータに戻す</button>
+            </div>
+          `;
+        }
+
+        mainEl.innerHTML = `
+          <div class="seg-tabs">
+            <button type="button" class="seg-tab ${ui.manageSubTab === 'list' ? 'active' : ''}" data-m-tab="list">一覧・編集</button>
+            <button type="button" class="seg-tab ${ui.manageSubTab === 'bulk' ? 'active' : ''}" data-m-tab="bulk">一括追加</button>
+            <button type="button" class="seg-tab ${ui.manageSubTab === 'backup' ? 'active' : ''}" data-m-tab="backup">バックアップ</button>
+          </div>
+          ${bodyHtml}
+        `;
+
+        document.querySelectorAll('[data-m-tab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.manageSubTab = btn.getAttribute('data-m-tab');
+            render();
+          });
+        });
+
+        if (ui.manageSubTab === 'list') {
+          document.getElementById('btn-add-word').addEventListener('click', () => openWordFormModal(null));
+
+          const searchEl = document.getElementById('manage-search');
+          searchEl.addEventListener('input', (e) => {
+            ui.manageQuery = e.target.value;
+            render();
+            const nextEl = document.getElementById('manage-search');
+            if (nextEl) { nextEl.focus(); nextEl.setSelectionRange(nextEl.value.length, nextEl.value.length); }
+          });
+
+          document.getElementById('manage-tag-filter').addEventListener('change', (e) => {
+            ui.manageTag = e.target.value;
+            ui.manageLimit = 50;
+            render();
+          });
+          const manageMoreBtn = document.getElementById('btn-manage-load-more');
+          if (manageMoreBtn) {
+            manageMoreBtn.addEventListener('click', () => {
+              ui.manageLimit += 50;
+              render();
+            });
+          }
+
+          mainEl.querySelectorAll('[data-speak]').forEach(btn => {
+            btn.addEventListener('click', () => speakWord(btn.getAttribute('data-speak'), btn));
+          });
+
+          mainEl.querySelectorAll('[data-edit-word]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const w = getWordById(btn.getAttribute('data-edit-word'));
+              if (w) openWordFormModal(w);
+            });
+          });
+
+          mainEl.querySelectorAll('[data-delete-word]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-delete-word');
+              const w = getWordById(id);
+              if (!w) return;
+              openConfirmModal({
+                title: `「${w.word}」を削除しますか？`,
+                message: '単語帳および復習リストから完全に削除されます。',
+                confirmLabel: '削除する',
+                danger: true,
+                onConfirm: () => {
+                  state.words = state.words.filter(item => item.id !== id);
+                  delete state.reviewMap[id];
+                  delete state.stats[id];
+                  saveState();
+                  showToast(`「${w.word}」を削除しました`);
+                  render();
+                }
+              });
+            });
+          });
+        } else if (ui.manageSubTab === 'bulk') {
+          const ta = document.getElementById('bulk-textarea');
+          ta.addEventListener('input', (e) => { ui.bulkText = e.target.value; });
+
+          document.querySelectorAll('[data-bulk-fmt]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              ui.bulkFormat = btn.getAttribute('data-bulk-fmt');
+              render();
+            });
+          });
+
+          document.querySelectorAll('[data-bulk-dup]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              ui.bulkDuplicate = btn.getAttribute('data-bulk-dup');
+              render();
+            });
+          });
+
+          document.getElementById('btn-run-bulk').addEventListener('click', () => {
+            const { items, error } = parseBulkInput(ui.bulkText, ui.bulkFormat);
+            if (error) {
+              showToast(error, 'error');
+              return;
+            }
+            const res = executeBulkImport(items, ui.bulkDuplicate);
+            ui.bulkText = '';
+            showToast(`追加 ${res.added}語 / 上書き ${res.updated}語 / スキップ ${res.skipped}語`, 'success');
+            ui.manageSubTab = 'list';
+            render();
+          });
+        } else {
+          const getExportJson = () => JSON.stringify({
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            words: state.words,
+            reviewMap: state.reviewMap,
+            stats: state.stats,
+            quizSession: state.quizSession,
+            prefs: state.prefs
+          }, null, 2);
+
+          document.getElementById('btn-export-file').addEventListener('click', () => {
+            try {
+              const blob = new Blob([getExportJson()], { type: 'application/json' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              const dateStr = new Date().toISOString().slice(0, 10);
+              a.href = url;
+              a.download = `koten_backup_${dateStr}.json`;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              URL.revokeObjectURL(url);
+              showToast('バックアップJSONをダウンロードしました', 'success');
+            } catch (e) {
+              showToast('ダウンロードに失敗しました。コピーをお試しください。', 'error');
+            }
+          });
+
+          document.getElementById('btn-export-copy').addEventListener('click', () => {
+            copyToClipboard(getExportJson(), '全データのJSONをコピーしました');
+          });
+
+          const fileInput = document.getElementById('import-file-input');
+          document.getElementById('btn-import-file').addEventListener('click', () => fileInput.click());
+          fileInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              try {
+                const parsed = JSON.parse(String(reader.result || ''));
+                if (!parsed || !Array.isArray(parsed.words)) {
+                  showToast('無効なバックアップファイルです', 'error');
+                  return;
+                }
+                openConfirmModal({
+                  title: 'バックアップを復元しますか？',
+                  message: `ファイル内の ${parsed.words.length}語と復習・履歴データで現在のデータを上書き復元します。`,
+                  confirmLabel: '復元する',
+                  danger: false,
+                  onConfirm: () => {
+                    state = {
+                      version: 1,
+                      words: parsed.words,
+                      reviewMap: parsed.reviewMap && typeof parsed.reviewMap === 'object' ? parsed.reviewMap : {},
+                      stats: parsed.stats && typeof parsed.stats === 'object' ? parsed.stats : {},
+                      quizSession: parsed.quizSession || null,
+                      prefs: parsed.prefs && typeof parsed.prefs === 'object' ? parsed.prefs : { showPosInQuiz: true }
+                    };
+                    saveState();
+                    showToast(`${state.words.length}語のデータを復元しました`, 'success');
+                    ui.tab = 'home';
+                    render();
+                  }
+                });
+              } catch (err) {
+                showToast('JSONの読み込みに失敗しました', 'error');
+              }
+              fileInput.value = '';
+            };
+            reader.readAsText(file);
+          });
+
+          document.getElementById('btn-reset-sample').addEventListener('click', () => {
+            openConfirmModal({
+              title: '初期サンプルデータに戻しますか？',
+              message: '追加した単語・復習リスト・学習履歴はすべて消去され、初期384語の状態に戻ります。',
+              confirmLabel: '初期化する',
+              danger: true,
+              onConfirm: () => {
+                state = createDefaultState();
+                saveState();
+                showToast('初期データ（384語）に戻しました');
+                ui.tab = 'home';
+                render();
+              }
+            });
+          });
+        }
+      }
+
+      // ==========================================
+      // 9. Global Navigation & Keyboard Shortcuts
+      // ==========================================
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextTab = btn.getAttribute('data-tab');
+          ui.tab = nextTab;
+          if (nextTab === 'flashcard') {
+            rebuildFlashcardDeck(false);
+          }
+          render();
+        });
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (modalBackdrop && !modalBackdrop.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeModal();
+          return;
+        }
+        if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+
+        if (ui.tab === 'flashcard') {
+          if (e.key === 'ArrowRight') fcStep(1);
+          else if (e.key === 'ArrowLeft') fcStep(-1);
+          else if (e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            ui.fcFlipped = !ui.fcFlipped;
+            render();
+          }
+        }
+      });
+
+      // Initial render
+      render();
+    })();
+  </script>
+</body>
+</html>

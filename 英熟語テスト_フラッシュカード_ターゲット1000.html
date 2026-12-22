@@ -1,0 +1,3129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>英熟語テスト＆フラッシュカード｜ターゲット1000</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #f0fdfa;
+      --primary-border: #99f6e4;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --nav-height: 68px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Layout Container */
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--bg);
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(244, 246, 251, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 12px 16px 10px;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .app-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .app-title-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .app-main {
+      flex: 1;
+      padding: 14px 16px calc(var(--nav-height) + 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .app-main.quiz-active {
+      padding-bottom: 24px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      height: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 30;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .bottom-nav.hidden {
+      display: none;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      position: relative;
+      transition: color 0.15s ease;
+      padding: 6px 4px;
+    }
+
+    .nav-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke-width: 2;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+
+    .nav-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 22%;
+      right: 22%;
+      height: 3px;
+      border-radius: 0 0 3px 3px;
+      background: var(--primary);
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 6px;
+      right: calc(50% - 22px);
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--amber);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Common Cards & Controls */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 15px;
+      transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+      text-align: center;
+      user-select: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-soft);
+    }
+
+    .btn-danger-outline {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1.5px solid var(--danger-border);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1.5px solid var(--amber-border);
+    }
+
+    .btn-amber.active {
+      background: var(--amber);
+      color: #fff;
+      border-color: var(--amber);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    /* Pills & Chips */
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .chip-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .chip-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      font-weight: 700;
+      font-size: 13.5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn .chip-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .chip-btn.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .chip-btn.selected .chip-sub {
+      color: var(--primary);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .badge-pos {
+      background: #ccfbf1;
+      color: #115e59;
+    }
+
+    .badge-tag {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .badge-wrong {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .badge-star {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    /* Audio Button */
+    .audio-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .audio-btn:active {
+      transform: scale(0.92);
+    }
+
+    .audio-btn.speaking {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .audio-btn-sm {
+      width: 34px;
+      height: 34px;
+    }
+
+    /* Form Controls */
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    /* Home KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .kpi-num.accent { color: var(--primary); }
+    .kpi-num.amber { color: var(--amber); }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Resume Banner */
+    .resume-card {
+      background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(15, 118, 110, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .resume-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .resume-title {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .resume-meta {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 2px;
+    }
+
+    .resume-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-resume-go {
+      flex: 1;
+      background: #ffffff;
+      color: var(--primary);
+      min-height: 44px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 14.5px;
+    }
+
+    .btn-resume-discard {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* Quiz View */
+    .quiz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .quiz-word-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 20px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .quiz-word-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      min-height: 24px;
+    }
+
+    .quiz-word-text {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.2;
+      word-break: break-word;
+      margin-bottom: 14px;
+    }
+
+    .quiz-reveal-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .btn-reveal-big {
+      min-height: 82px;
+      font-size: 18px;
+      font-weight: 800;
+      border-radius: 18px;
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.26);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .btn-reveal-sub {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.86;
+    }
+
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      min-height: 56px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.14s ease;
+    }
+
+    .choice-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .choice-idx {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .choice-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: #065f46;
+    }
+
+    .choice-btn.correct .choice-idx {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .choice-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+
+    .choice-btn.wrong .choice-idx {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .choice-btn.dimmed {
+      opacity: 0.55;
+    }
+
+    /* Feedback Card */
+    .feedback-card {
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: fadeUp 0.18s ease;
+    }
+
+    .feedback-card.is-correct {
+      background: var(--success-soft);
+      border: 1.5px solid var(--success-border);
+    }
+
+    .feedback-card.is-wrong {
+      background: var(--danger-soft);
+      border: 1.5px solid var(--danger-border);
+    }
+
+    .feedback-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .feedback-status {
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .feedback-card.is-correct .feedback-status { color: var(--success); }
+    .feedback-card.is-wrong .feedback-status { color: var(--danger); }
+
+    .feedback-meaning {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .feedback-note {
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: var(--text-sub);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    /* Flashcard View */
+    .fc-controls-card {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fc-filter-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .fc-stage {
+      position: relative;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .fc-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      min-height: 310px;
+      padding: 18px 20px 22px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .fc-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .fc-card-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px 4px;
+      gap: 12px;
+    }
+
+    .fc-word {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.18;
+      word-break: break-word;
+    }
+
+    .fc-answer-area {
+      width: 100%;
+      margin-top: 8px;
+      padding-top: 14px;
+      border-top: 1.5px dashed var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      animation: fadeUp 0.16s ease;
+    }
+
+    .fc-meaning {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .fc-note {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      background: var(--surface-soft);
+      padding: 10px 12px;
+      border-radius: 10px;
+      text-align: left;
+    }
+
+    .fc-tap-hint {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .fc-nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 10px;
+    }
+
+    /* Segmented Tabs */
+    .seg-tabs {
+      display: flex;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .seg-tab {
+      flex: 1;
+      min-height: 38px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+      transition: all 0.15s ease;
+      padding: 6px 8px;
+    }
+
+    .seg-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+    }
+
+    /* Word List Rows */
+    .word-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .word-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .word-row-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .word-row-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .word-row-en {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .word-row-ja {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .word-row-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .word-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn.star-on {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    .icon-btn.danger {
+      color: var(--danger);
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+    }
+
+    /* Gemini Copy Box */
+    .gemini-card {
+      background: linear-gradient(135deg, #f0fdfa 0%, #ecfeff 100%);
+      border: 1.5px solid var(--primary-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gemini-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gemini-desc {
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .gemini-preview {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+      white-space: pre-wrap;
+      max-height: 200px;
+      overflow-y: auto;
+      color: var(--text-sub);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+    }
+
+    .empty-state-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(3px);
+      z-index: 60;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+      animation: fadeUp 0.16s ease;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      width: calc(100% - 32px);
+      max-width: 460px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      animation: fadeUp 0.18s ease;
+      text-align: center;
+    }
+
+    .toast.success { background: #065f46; }
+    .toast.error { background: #991b1b; }
+
+    /* Switch */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .toggle-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }
+
+    .toggle-pill.on {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Result Score Ring */
+    .result-hero {
+      text-align: center;
+      padding: 22px 16px;
+    }
+
+    .result-score {
+      font-size: 44px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .result-sub {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-top: 6px;
+    }
+
+    .helper-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .row-flex {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .flex-1 { flex: 1; }
+
+    .hidden { display: none !important; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="app-title">
+        <span>IdiomMaster</span>
+        <span class="app-title-badge">英熟語1000</span>
+      </div>
+      <div id="header-right" class="row-flex"></div>
+    </header>
+
+    <main id="app-main" class="app-main"></main>
+
+    <nav id="bottom-nav" class="bottom-nav" aria-label="メインナビゲーション">
+      <button type="button" class="nav-btn active" data-tab="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>クイズ</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="flashcard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h10"/><path d="M7 10h6"/></svg>
+        <span>カード</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="review">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>復習</span>
+        <span id="nav-review-badge" class="nav-badge hidden">0</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="manage">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>熟語管理</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal Backdrop -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-panel" class="modal-panel"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-wrap" class="toast-wrap" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 1. Initial Dataset (1,000 University Exam Idioms: Target 1000)
+      // ==========================================
+      const COMPACT_WORDS = [["a piece of ～","１つの～","副詞・形容詞句","Part1 (1-200)",""],["a couple of ～","２つの～、２，３の～","副詞・形容詞句","Part1 (1-200)",""],["a number of ～","いくつもの～、かなり多くの～","副詞・形容詞句","Part1 (1-200)",""],["dozens of ～","数十もの～、何ダースもの～","副詞・形容詞句","Part1 (1-200)",""],["plenty of ～","たくさんの～","副詞・形容詞句","Part1 (1-200)",""],["a great/good deal (of ～)","たくさん(の～)","副詞・形容詞句","Part1 (1-200)",""],["at home","在宅して、家庭で／くつろいで／精通して","副詞・形容詞句","Part1 (1-200)",""],["in time","間に合って／やがて、そのうちに","副詞・形容詞句","Part1 (1-200)",""],["in fashion","流行して","副詞・形容詞句","Part1 (1-200)",""],["on time","時間通りに［で］","副詞・形容詞句","Part1 (1-200)",""],["on duty","当番で、勤務時間中で","副詞・形容詞句","Part1 (1-200)",""],["on schedule","予定通りで、定時に","副詞・形容詞句","Part1 (1-200)",""],["up to date","最新(式)の","副詞・形容詞句","Part1 (1-200)",""],["be aware of ～","～を知っている、～に気づいている","be動詞句","Part1 (1-200)",""],["be made of ～","～でできている","be動詞句","Part1 (1-200)",""],["be capable of ～","～ができる、～の可能性がある","be動詞句","Part1 (1-200)",""],["be afraid of ～","～を恐れる［怖がる］、～を心配している","be動詞句","Part1 (1-200)",""],["be sure of/about ～","～を確信している","be動詞句","Part1 (1-200)",""],["be composed of ～","～から構成されている","be動詞句","Part1 (1-200)",""],["be based on/upon ～","～に基づいている","be動詞句","Part1 (1-200)",""],["be different from ～","～とは違っている","be動詞句","Part1 (1-200)",""],["be absent from ～","～を欠席する","be動詞句","Part1 (1-200)",""],["be engaged in ～","～に従事している、忙しく～をしている","be動詞句","Part1 (1-200)",""],["be responsible for ～","～に責任がある","be動詞句","Part1 (1-200)",""],["be married (to ～)","(～と)結婚している","be動詞句","Part1 (1-200)",""],["be satisfied with ～","～に満足している","be動詞句","Part1 (1-200)",""],["be curious about ～","～を知りたがる、～に好奇心の強い","be動詞句","Part1 (1-200)",""],["be well off","裕福である","be動詞句","Part1 (1-200)",""],["be likely to do","…しそうである","be動詞句","Part1 (1-200)",""],["be willing to do","…してもかまわない","be動詞句","Part1 (1-200)",""],["be about to do","今にも…しようとしている","be動詞句","Part1 (1-200)",""],["lead to ～","～(という結果)を引き起こす、～へと通じる","動詞句","Part1 (1-200)",""],["refer to ～","～に言及する／～を参照する、～に問い合わせる","動詞句","Part1 (1-200)",""],["contribute to ～","～の一因となる、～に貢献する、～に寄付［寄稿］する","動詞句","Part1 (1-200)",""],["amount to ～","総計～になる","動詞句","Part1 (1-200)",""],["depend on/upon ～","～に頼る、～しだいである","動詞句","Part1 (1-200)",""],["focus on ～","～に集中する、～に焦点を合わせる","動詞句","Part1 (1-200)",""],["rely on/upon ～","～に頼る","動詞句","Part1 (1-200)",""],["get on (～)","(公共の乗り物など)に乗る／仲良くやっていく、(なんとか)やっていく","動詞句","Part1 (1-200)",""],["insist on/upon ～","～を主張する","動詞句","Part1 (1-200)",""],["concentrate on ～","～に集中する","動詞句","Part1 (1-200)",""],["look for ～","～を探す［捜す］","動詞句","Part1 (1-200)",""],["search for ～","～を探す［捜す］","動詞句","Part1 (1-200)",""],["prepare for ～","～の準備をする、～に備える","動詞句","Part1 (1-200)",""],["think of ～","～をしようかなと思う、～のことを考える／～を思いつく／～を思い出す","動詞句","Part1 (1-200)",""],["consist of ～","～から成り立っている","動詞句","Part1 (1-200)",""],["complain about/of ～","(苦痛など)を訴える、～について不平を言う","動詞句","Part1 (1-200)",""],["die of/from ～","～で死ぬ","動詞句","Part1 (1-200)",""],["suffer from ～","(病気など)で苦しむ［悩む］","動詞句","Part1 (1-200)",""],["result from ～","～から起こる","動詞句","Part1 (1-200)",""],["graduate from ～","～を卒業する","動詞句","Part1 (1-200)",""],["differ from ～","～と異なる","動詞句","Part1 (1-200)",""],["recover from ～","～から立ち直る［回復する］","動詞句","Part1 (1-200)",""],["hear from ～","～から便り［電話・伝言］がある","動詞句","Part1 (1-200)",""],["believe in ～","～の価値［存在］を信じる、～を信用する","動詞句","Part1 (1-200)",""],["succeed in ～","～に成功する","動詞句","Part1 (1-200)",""],["major in ～","(大学生が)～を専攻する","動詞句","Part1 (1-200)",""],["abound in/with ～","(場所が)～に富む","動詞句","Part1 (1-200)",""],["care about ～","～に気にかける、～に関心を持つ","動詞句","Part1 (1-200)",""],["bring about ～","～を引き起こす","動詞句","Part1 (1-200)",""],["deal with ～","～を扱う、処理する","動詞句","Part1 (1-200)",""],["go through ～","～を通過する／(苦しみなど)を経験する","動詞句","Part1 (1-200)",""],["give up ～","～をあきらめる、～を捨てる［やめる］","動詞句","Part1 (1-200)",""],["grow up","大人になる、(事態などが)生じる","動詞句","Part1 (1-200)",""],["pick up ～","～を(車などに)乗せる、～を拾う","動詞句","Part1 (1-200)",""],["set up ～","～を立てる［建てる］、～を創設する［始める］","動詞句","Part1 (1-200)",""],["wake up (～)","目が覚める、(人)の目を覚まさせる","動詞句","Part1 (1-200)",""],["brush up (on) ～","(語学など)をやり直して磨きをかける","動詞句","Part1 (1-200)",""],["find out ～","(調査などの結果)を見つけ出す、(真相)を知る","動詞句","Part1 (1-200)",""],["carry out ～","～を実行する","動詞句","Part1 (1-200)",""],["point out ～","～を指摘する","動詞句","Part1 (1-200)",""],["figure out (～)","～を理解する、～を計算する、～を解く","動詞句","Part1 (1-200)",""],["turn out (～)","～であることが分かる、(結果的に)～になる／～を産出する／(催しなどに)繰り出す","動詞句","Part1 (1-200)",""],["fill out ～","(書類など)に書き込む","動詞句","Part1 (1-200)",""],["pick out ～","～を選ぶ","動詞句","Part1 (1-200)",""],["put on ～","～を(身に)つける、(電気器具・ガスなど)をつける","動詞句","Part1 (1-200)",""],["work on (～)","働き続ける／～に取り組む、～を手がける、～に影響を与える、(薬などが)～に効く","動詞句","Part1 (1-200)",""],["try on ～","～を試着する","動詞句","Part1 (1-200)",""],["turn on (～)","(スイッチなど)をつける、(水・ガスなど)を出す、(明かりなどが)つく","動詞句","Part1 (1-200)",""],["turn off (～)","(スイッチなど)を消す、(水・ガスなど)を止める、(明かりなどが)消える","動詞句","Part1 (1-200)",""],["take off (～)","～を脱ぐ、取り除く／離陸する、(流行・売り上げなどが)急増する／～を休暇としてとる","動詞句","Part1 (1-200)",""],["get along","暮らす、(なんとか)やっていく／仲良くやっていく、進む","動詞句","Part1 (1-200)",""],["get together (～)","集まる、～を集める","動詞句","Part1 (1-200)",""],["calm down (～)","～を落ち着かせる［静める］、落ち着く［静まる］","動詞句","Part1 (1-200)",""],["think over ～","～をよく考える","動詞句","Part1 (1-200)",""],["keep doing","…し続ける","動詞句","Part1 (1-200)",""],["take place","催される、起こる","動詞句","Part1 (1-200)",""],["play a role/part (in ～)","(～で)役割を演じる［果たす］","動詞句","Part1 (1-200)",""],["make sure (～)","(～を)確かめる、確実に～をする","動詞句","Part1 (1-200)",""],["make sense","意味をなす、道理にかなう","動詞句","Part1 (1-200)",""],["make a difference","違いが生じる、重要である","動詞句","Part1 (1-200)",""],["make a mistake","間違いをする","動詞句","Part1 (1-200)",""],["make progress","進歩する","動詞句","Part1 (1-200)",""],["make up one's mind","決心する","動詞句","Part1 (1-200)",""],["do one's best","最善を尽くす","動詞句","Part1 (1-200)",""],["keep one's promise/word","約束を守る","動詞句","Part1 (1-200)",""],["get lost","道に迷う","動詞句","Part1 (1-200)",""],["enjoy oneself","楽しい時を過ごす","動詞句","Part1 (1-200)",""],["have/take ～ off","～を休みとしてとる","動詞句","Part1 (1-200)",""],["pay attention to ～","～に注意を払う","動詞句","Part1 (1-200)",""],["take care of ～","～に気をつける、～の世話をする","動詞句","Part1 (1-200)",""],["look forward to ～","～を楽しみに待つ","動詞句","Part1 (1-200)",""],["ask for ～","～を求める","動詞句","Part1 (1-200)",""],["get rid of ～","(厄介なもの)を取り除く","動詞句","Part1 (1-200)",""],["fall in love with ～","(事・物)を大好きになる、(人)と恋に落ちる","動詞句","Part1 (1-200)",""],["used to do/be","～したものだった、昔は～あった","動詞句","Part1 (1-200)",""],["had better do","…したほうがいい、…すべきだ","動詞句","Part1 (1-200)",""],["help A with B","AのBを手伝う、AをBで助ける","動詞句","Part1 (1-200)",""],["prefer A to B","BよりAを好む","動詞句","Part1 (1-200)",""],["turn A into B","AをBに(質的に)変える","動詞句","Part1 (1-200)",""],["prevent A from B","AがBするのを妨げる、AをBから防ぐ","動詞句","Part1 (1-200)",""],["remind A of/about B","AにBを思い出させる","動詞句","Part1 (1-200)",""],["regard A as B","AをBとみなす","動詞句","Part1 (1-200)",""],["associate A with B","AをBと結びつけて考える","動詞句","Part1 (1-200)",""],["inform A of/about B","AにBを知らせる","動詞句","Part1 (1-200)",""],["after all","結局(は)、やっぱり","副詞・形容詞句","Part1 (1-200)",""],["all the time","いつも、常に","副詞・形容詞句","Part1 (1-200)",""],["all the way","ずっと、はるばる","副詞・形容詞句","Part1 (1-200)",""],["～ and so on/forth","～など","副詞・形容詞句","Part1 (1-200)",""],["and yet","それにも関わらず","副詞・形容詞句","Part1 (1-200)",""],["as ～ as possible/one can","できる限り～","副詞・形容詞句","Part1 (1-200)",""],["as a result (of ～)","(～の)結果として","副詞・形容詞句","Part1 (1-200)",""],["as a whole","全体として(の)","副詞・形容詞句","Part1 (1-200)",""],["as usual","いつものように","副詞・形容詞句","Part1 (1-200)",""],["at best","よくても、せいぜい","副詞・形容詞句","Part1 (1-200)",""],["at least","少なくとも","副詞・形容詞句","Part1 (1-200)",""],["at (the) most","せいぜい、多くても","副詞・形容詞句","Part1 (1-200)",""],["at a time","一度に","副詞・形容詞句","Part1 (1-200)",""],["at once","すぐに／同時に","副詞・形容詞句","Part1 (1-200)",""],["at all","(否定文で)まったく／(疑問文で)一体、そもそも／(肯定文で)そもそも、ともかく","副詞・形容詞句","Part1 (1-200)",""],["at any rate","とにかく、いずれにしても","副詞・形容詞句","Part1 (1-200)",""],["at random","無作為に、手当たり次第に","副詞・形容詞句","Part1 (1-200)",""],["more or less","多かれ少なかれ、程度の差はあれ／ほぼ、おおよそ","副詞・形容詞句","Part1 (1-200)",""],["at times","ときどき","副詞・形容詞句","Part1 (1-200)",""],["between you and me","ここだけの話だが、内緒だが","副詞・形容詞句","Part1 (1-200)",""],["by hand","手で","副詞・形容詞句","Part1 (1-200)",""],["by mistake","間違って","副詞・形容詞句","Part1 (1-200)",""],["by no means","全然～ない","副詞・形容詞句","Part1 (1-200)",""],["by the way","ところで","副詞・形容詞句","Part1 (1-200)",""],["far from ～","～からほど遠い、～どころではない","副詞・形容詞句","Part1 (1-200)",""],["for a while","しばらくの間","副詞・形容詞句","Part1 (1-200)",""],["for example/instance","例えば","副詞・形容詞句","Part1 (1-200)",""],["for one thing","一つには","副詞・形容詞句","Part1 (1-200)",""],["in a hurry","急いで、あせって","副詞・形容詞句","Part1 (1-200)",""],["in addition (to ～)","(～に)加えて、さらに","副詞・形容詞句","Part1 (1-200)",""],["in any case/event","とにかく、いずれにしても","副詞・形容詞句","Part1 (1-200)",""],["in detail","詳細に","副詞・形容詞句","Part1 (1-200)",""],["in fact","実際に／(前言と対照して)(ところが)実際は","副詞・形容詞句","Part1 (1-200)",""],["in general","一般に／(名詞の後に置いて)一般の","副詞・形容詞句","Part1 (1-200)",""],["in other words","言い換えれば、つまり","副詞・形容詞句","Part1 (1-200)",""],["in public","人前で、公然と","副詞・形容詞句","Part1 (1-200)",""],["in reality","(ところが)実際には、(想像などではなく)現実に","副詞・形容詞句","Part1 (1-200)",""],["in the end","結局は、ついには","副詞・形容詞句","Part1 (1-200)",""],["in the future","将来は、今後は","副詞・形容詞句","Part1 (1-200)",""],["in the long run","長い目で見れば、結局は","副詞・形容詞句","Part1 (1-200)",""],["no doubt","おそらく、たぶん","副詞・形容詞句","Part1 (1-200)",""],["no longer ～","もはや～ない","副詞・形容詞句","Part1 (1-200)",""],["not always ～","必ずしも～ではない","副詞・形容詞句","Part1 (1-200)",""],["on earth","(疑問詞を強めて)一体全体／(最上級を強めて)世界中で","副詞・形容詞句","Part1 (1-200)",""],["on the other hand","他方では、これに反して","副詞・形容詞句","Part1 (1-200)",""],["so far","今までの所","副詞・形容詞句","Part1 (1-200)",""],["sooner or later","遅かれ早かれ","副詞・形容詞句","Part1 (1-200)",""],["these days","近頃は、この頃は","副詞・形容詞句","Part1 (1-200)",""],["according to ～","～によれば／～に従って、～に応じて","前置詞句","Part1 (1-200)",""],["owing/due to ～","～のために","前置詞句","Part1 (1-200)",""],["thanks to ～","～のおかげで","前置詞句","Part1 (1-200)",""],["in spite of ～","～にもかかわらず","前置詞句","Part1 (1-200)",""],["all over (～)","(～の)至る所に［で］、一面に","前置詞句","Part1 (1-200)",""],["apart from ～","～のほかに／～を除いては","前置詞句","Part1 (1-200)",""],["aside from ～","～を除いては、～のほかに","前置詞句","Part1 (1-200)",""],["ahead of ～","(時間的に)～より先に、(位置的に)～の前に、～より進歩して","前置詞句","Part1 (1-200)",""],["in search of ～","～を求めて［探して］","前置詞句","Part1 (1-200)",""],["in preparation","～の準備中で","前置詞句","Part1 (1-200)",""],["each other","お互い","副詞・形容詞句","Part1 (1-200)",""],["so ～ that …","(結果を表して)非常に～なので…する","副詞・形容詞句","Part1 (1-200)",""],["A as well as B","BだけでなくAも","副詞・形容詞句","Part1 (1-200)",""],["not only A but (also) B","AだけでなくBも","副詞・形容詞句","Part1 (1-200)",""],["as if/though …","まるで…するように","副詞・形容詞句","Part1 (1-200)",""],["as soon as …","…するやいなや","副詞・形容詞句","Part1 (1-200)",""],["Something is wrong with ～.","～はどこか調子がおかしい［故障している］","副詞・形容詞句","Part1 (1-200)",""],["bring up ～","～を育てる／(問題・話題など)を持ち出す","動詞句","Part1 (1-200)","言い換え: raise"],["call off ～","～を中止する［取り消す］","動詞句","Part1 (1-200)","言い換え: cancel"],["carry on (～)","(～を)続ける","動詞句","Part1 (1-200)","言い換え: continue"],["come about","起こる","動詞句","Part1 (1-200)","言い換え: happen, occur"],["come by ～","～を手に入れる","動詞句","Part1 (1-200)","言い換え: get, obtain"],["come up with ～","(解決策など)を思いつく","動詞句","Part1 (1-200)","言い換え: devise, invent, conceive"],["do away with ～","～を取り除く、～を廃止する","動詞句","Part1 (1-200)","言い換え: eliminate, abolish"],["find fault with ～","～にけちをつける、～を非難する","動詞句","Part1 (1-200)","言い換え: criticize"],["get over ～","～を克服する、(病気など)から回復する","動詞句","Part1 (1-200)","言い換え: overcome"],["hand in ～","(手渡しで)～を提出する［届ける］","動詞句","Part1 (1-200)","言い換え: submit"],["learn ～ by heart","～を暗記する","動詞句","Part1 (1-200)","言い換え: memorize"],["look into ～","～を調べる","動詞句","Part1 (1-200)","言い換え: investigate"],["look over ～","～を(ざっと)調べる","動詞句","Part1 (1-200)","言い換え: examine"],["pass away","死ぬ","動詞句","Part1 (1-200)","言い換え: die"],["put off ～","～を延期する","動詞句","Part1 (1-200)","言い換え: postpone"],["put together ～","(部品など)を組み立てる、(考えなど)をまとめる","動詞句","Part1 (1-200)","言い換え: assemble, build"],["put up ～","～を掲げる、～を上げる、～を建てる／～を泊める","動詞句","Part1 (1-200)","言い換え: raise, lift, erect, construct / accommodate"],["put up with ～","～を我慢する","動詞句","Part1 (1-200)","言い換え: tolerate, endure, stand"],["set about ～","～を始める","動詞句","Part1 (1-200)","言い換え: begin, start"],["set in","始まる","動詞句","Part1 (1-200)","言い換え: begin, start"],["take after ～","～に似ている","動詞句","Part2 (201-400)","言い換え: resemble"],["of importance","重要な","副詞・形容詞句","Part2 (201-400)","言い換え: important"],["along with ～","～と一緒に、～に加えて","前置詞句","Part2 (201-400)","言い換え: besides"],["in connection with ～","～に関連して","前置詞句","Part2 (201-400)","言い換え: concerning, about"],["on board (～)","(乗り物)に乗って、乗って(た)","前置詞句","Part2 (201-400)","言い換え: aboard"],["prior to ～","～より前で","前置詞句","Part2 (201-400)","言い換え: before"],["(every) once in a while","ときどき","副詞・形容詞句","Part2 (201-400)","言い換え: sometimes, occasionally"],["above all (else)","とりわけ、特に","副詞・形容詞句","Part2 (201-400)","言い換え: especially, particularly"],["all of a sudden","突然に、不意に","副詞・形容詞句","Part2 (201-400)","言い換え: suddenly, abruptly"],["(all/just) the same","それでもやはり","副詞・形容詞句","Part2 (201-400)","言い換え: nevertheless"],["as a (general) rule","普通は、概して","副詞・形容詞句","Part2 (201-400)","言い換え: generally, usually"],["as well","～もまた","副詞・形容詞句","Part2 (201-400)","言い換え: too, also"],["before long","間もなく","副詞・形容詞句","Part2 (201-400)","言い換え: soon"],["by degrees","徐々に","副詞・形容詞句","Part2 (201-400)","言い換え: gradually"],["for good","永久に","副詞・形容詞句","Part2 (201-400)","言い換え: forever, permanently"],["for the most part","大体は、大部分は","副詞・形容詞句","Part2 (201-400)","言い換え: mostly, generally"],["from time to time","ときどき","副詞・形容詞句","Part2 (201-400)","言い換え: sometimes, occasionally"],["in advance","前もって","副詞・形容詞句","Part2 (201-400)","言い換え: beforehand"],["in all","全部で","副詞・形容詞句","Part2 (201-400)","言い換え: altogether"],["in particular","特に","副詞・形容詞句","Part2 (201-400)","言い換え: especially, particularly"],["on occasion(s)","ときどき","副詞・形容詞句","Part2 (201-400)","言い換え: sometimes, occasionally"],["on purpose","わざと、故意に","副詞・形容詞句","Part2 (201-400)","言い換え: intentionally, purposely"],["over and over (again)","何度も繰り返し","副詞・形容詞句","Part2 (201-400)","言い換え: repeatedly"],["right away","今すぐ、直ちに","副詞・形容詞句","Part2 (201-400)","言い換え: immediately"],["agree to ～","(提案・計画・条件など)に同意する","動詞句","Part2 (201-400)",""],["agree with ～","(人が)(人・考えなど)に同意する、(気候・食物などが)～に合う、～に一致［適合］する","動詞句","Part2 (201-400)",""],["apply for ～","(仕事・許可など)を申し込む［志願する］","動詞句","Part2 (201-400)",""],["apply to ～","～に当てはまる／(人・場所・組織)に申し込む","動詞句","Part2 (201-400)",""],["remember doing","…したのを覚えている","動詞句","Part2 (201-400)",""],["remember to do","忘れずに…する","動詞句","Part2 (201-400)",""],["catch up with/to ～","(遅れた状態から)～に追いつく","動詞句","Part2 (201-400)",""],["keep pace with ～","～に遅れずについていく","動詞句","Part2 (201-400)",""],["keep up with ～","～に遅れずについていく","動詞句","Part2 (201-400)",""],["leave ～ alone","～をそのままにしておく、～に干渉しない","動詞句","Part2 (201-400)",""],["let alone ～","～は言うまでもなく","動詞句","Part2 (201-400)",""],["correspond to ～","～に一致する、～に相当する","動詞句","Part2 (201-400)",""],["correspond with ～","～とやりとりを交わす、～と文通する","動詞句","Part2 (201-400)",""],["hit on/upon ～","～を思いつく、～に出くわす","動詞句","Part2 (201-400)",""],["occur to ～","ふと(人)の心に浮かぶ","動詞句","Part2 (201-400)",""],["dawn on ～","(考えなどが)(人)にわかり始める［思い浮かぶ］","動詞句","Part2 (201-400)",""],["make the best of ～","(不利な状況で)～を最大限に利用する［善処する］","動詞句","Part2 (201-400)",""],["make the most of ～","～を最大限に利用する","動詞句","Part2 (201-400)",""],["lay off ～","～を一時解雇する","動詞句","Part2 (201-400)",""],["lay out ～","～を並べる、～を設計する","動詞句","Part2 (201-400)",""],["be concerned about/for ～","～を心配している","be動詞句","Part2 (201-400)",""],["be concerned with/in ～","～に関係している","be動詞句","Part2 (201-400)",""],["be free from/of ～","～がない","be動詞句","Part2 (201-400)",""],["be free to do","自由に…できる","be動詞句","Part2 (201-400)",""],["be familiar to ～","(人)によく知られている","be動詞句","Part2 (201-400)",""],["be familiar with ～","(物事)をよく知っている","be動詞句","Part2 (201-400)",""],["be true of ～","～に当てはまる","be動詞句","Part2 (201-400)",""],["be true to ～","～に忠実である","be動詞句","Part2 (201-400)",""],["be tired from/with ～","～で疲れる","be動詞句","Part2 (201-400)",""],["be tired of ～","～に飽きる［うんざりしている］","be動詞句","Part2 (201-400)",""],["be bound for ～","～行きである","be動詞句","Part2 (201-400)",""],["be bound to do","きっと…する、…する責任がある","be動詞句","Part2 (201-400)",""],["be anxious about ～","～を心配している","be動詞句","Part2 (201-400)",""],["be anxious to do","…したがる","be動詞句","Part2 (201-400)",""],["～ to come","(名詞の後に置いて)将来の～、来たるべき～","副詞・形容詞句","Part2 (201-400)",""],["～ to go","(名詞の後に置いて)あと～、残りの～、持ち帰り用の～","副詞・形容詞句","Part2 (201-400)",""],["anything but ～","全然～ではない、～どころではない","副詞・形容詞句","Part2 (201-400)",""],["nothing but ～","ただ～だけ、～にすぎない","副詞・形容詞句","Part2 (201-400)",""],["at first","最初は","副詞・形容詞句","Part2 (201-400)",""],["for the first time","初めて","副詞・形容詞句","Part2 (201-400)",""],["in the way (of ～)","(～の)邪魔になって","副詞・形容詞句","Part2 (201-400)",""],["on the way (to ～)","(～への)途中で","副詞・形容詞句","Part2 (201-400)",""],["by now","今はもう、今頃は","副詞・形容詞句","Part2 (201-400)",""],["for now","今のところは、当分は","副詞・形容詞句","Part2 (201-400)",""],["on the contrary","それどころか、それに反して","副詞・形容詞句","Part2 (201-400)",""],["to the contrary","それと反対の［に］","副詞・形容詞句","Part2 (201-400)",""],["in the air","未決定で、空中で［の］、(雰囲気などが)感じられて","副詞・形容詞句","Part2 (201-400)",""],["on the air","放送中の［で］","副詞・形容詞句","Part2 (201-400)",""],["by chance","偶然に","副詞・形容詞句","Part2 (201-400)",""],["by any chance","(疑問文で)もしかして","副詞・形容詞句","Part2 (201-400)",""],["as a matter of course","当然のこととして","副詞・形容詞句","Part2 (201-400)",""],["as a matter of fact","実を言うと、実際は","副詞・形容詞句","Part2 (201-400)",""],["at a distance","ある距離を置いて","副詞・形容詞句","Part2 (201-400)",""],["in the distance","遠方に［で］","副詞・形容詞句","Part2 (201-400)",""],["inside out","裏返して、ひっくり返して","副詞・形容詞句","Part2 (201-400)",""],["upside down","逆さまに、ひっくり返って","副詞・形容詞句","Part2 (201-400)",""],["provide A with B","AにBを供給する","動詞句","Part2 (201-400)",""],["supply A with B","AにBを供給する","動詞句","Part2 (201-400)",""],["mistake A for B","AをBと間違える","動詞句","Part2 (201-400)",""],["take A for B","AをBだと(誤って)思う［間違える］","動詞句","Part2 (201-400)",""],["look on/upon A as B","AをBと見なす","動詞句","Part2 (201-400)",""],["think of A as B","AをBと見なす","動詞句","Part2 (201-400)",""],["distinguish A from B","AをBと区別する","動詞句","Part2 (201-400)",""],["tell A from B","AとBを区別する","動詞句","Part2 (201-400)",""],["participate in ～","～に参加する","動詞句","Part2 (201-400)",""],["take part in ～","～に参加する","動詞句","Part2 (201-400)",""],["compensate for ～","～の埋め合わせをする、～を補償する","動詞句","Part2 (201-400)",""],["make up (～)","～を構成する、～を作り上げる／仲直りをする／～の埋め合わせをする","動詞句","Part2 (201-400)",""],["care for ～","～の世話をする／～を好む、～を望む","動詞句","Part2 (201-400)",""],["look after ～","～の世話をする","動詞句","Part2 (201-400)",""],["show up (～)","(予定の所に)現れる／目立つ、～を目立たせる","動詞句","Part2 (201-400)",""],["turn up (～)","現れる、起こる／(ガス・音量など)を大きくする、～を探し出す","動詞句","Part2 (201-400)",""],["consist in ～","～にある","動詞句","Part2 (201-400)",""],["lie in ～","～にある","動詞句","Part2 (201-400)",""],["give in (～)","屈服する／～を提出する","動詞句","Part2 (201-400)",""],["give way (to ～)","(～に)屈服する、(～に)道を譲る","動詞句","Part2 (201-400)",""],["stand out","際立つ、目立つ","動詞句","Part2 (201-400)",""],["stick out","突き出る、目立つ","動詞句","Part2 (201-400)",""],["cling to ～","～にくっつく、～に固執［執着］する","動詞句","Part2 (201-400)",""],["stick to ～","(主義・決定など)を堅持する、～にくっつく","動詞句","Part2 (201-400)",""],["count on/upon ～","～に頼る、～を当てにする","動詞句","Part2 (201-400)",""],["rest on/upon ～","～に基づく、～に頼る","動詞句","Part2 (201-400)",""],["look out for ～","～に気をつける","動詞句","Part2 (201-400)",""],["watch out for ～","～に気をつける","動詞句","Part2 (201-400)",""],["hand over ～","～を引き渡す、～を手渡す","動詞句","Part2 (201-400)",""],["turn over ～","～を引き渡す、～を譲る／～をひっくり返す、(ページなど)をめくる、ひっくり返る","動詞句","Part2 (201-400)",""],["date back to ～","～にさかのぼる、～に始まる","動詞句","Part2 (201-400)",""],["date from ～","～から始まる、～にさかのぼる","動詞句","Part2 (201-400)",""],["put aside ～","～を蓄える、～をわきに置く、～を取っておく","動詞句","Part2 (201-400)",""],["set aside ～","～を蓄える、～を取っておく、～をわきに置く","動詞句","Part2 (201-400)",""],["sit up","(寝ないで)起きている／(寝た状態から)上半身を起こす／きちんと座る","動詞句","Part2 (201-400)",""],["stay up","(寝ないで)起きている","動詞句","Part2 (201-400)",""],["hold back ～","～を制止する、(真相など)を隠す","動詞句","Part2 (201-400)",""],["keep back ～","(真相など)を隠す、～を制止する","動詞句","Part2 (201-400)",""],["feel sorry for ～","～を気の毒に思う、～に同情する","動詞句","Part2 (201-400)",""],["take/have pity on ～","～に同情する","動詞句","Part2 (201-400)",""],["sympathize with ～","～に同情する","動詞句","Part2 (201-400)",""],["take pride in ～","～を誇り［自慢］に思う","動詞句","Part2 (201-400)",""],["pride oneself on ～","～を誇り［自慢］に思う","動詞句","Part2 (201-400)",""],["surrender to ～","～に屈する","動詞句","Part2 (201-400)",""],["yield to ～","～に屈する、～に道を譲る","動詞句","Part2 (201-400)",""],["be essential to ～","～にとって不可欠である","be動詞句","Part2 (201-400)",""],["be indispensable to/for ～","～にとって不可欠である","be動詞句","Part2 (201-400)",""],["be equal to ～","～に等しい","be動詞句","Part2 (201-400)",""],["be equivalent to ～","～に等しい","be動詞句","Part2 (201-400)",""],["be apt to do","～しがちである","be動詞句","Part2 (201-400)",""],["be inclined to do","～する傾向がある、～したい気がする","be動詞句","Part2 (201-400)",""],["in a sense","ある意味では、ある点で","副詞・形容詞句","Part2 (201-400)",""],["in a way","ある意味では、ある点で","副詞・形容詞句","Part2 (201-400)",""],["first of all","まず第一に","副詞・形容詞句","Part2 (201-400)",""],["in the first place","まず第一に","副詞・形容詞句","Part2 (201-400)",""],["back and forth","行ったり来たり、前後［左右］に","副詞・形容詞句","Part2 (201-400)",""],["up and down","行ったり来たり、上下に","副詞・形容詞句","Part2 (201-400)",""],["at present","現在は、目下","副詞・形容詞句","Part2 (201-400)",""],["at the moment","(現在時制で)現在は、(過去時制で)ちょうどその時","副詞・形容詞句","Part2 (201-400)",""],["in a word","要するに、つまり","副詞・形容詞句","Part2 (201-400)",""],["in short","つまり、手短に言えば","副詞・形容詞句","Part2 (201-400)",""],["generally speaking","一般的に言えば","副詞・形容詞句","Part2 (201-400)",""],["on the whole","全体的には、概して","副詞・形容詞句","Part2 (201-400)",""],["all in all","全体的には、概して","副詞・形容詞句","Part2 (201-400)",""],["in principle","理論的に(は)、原則的に(は)","副詞・形容詞句","Part2 (201-400)",""],["in theory","理論上は","副詞・形容詞句","Part2 (201-400)",""],["at all cost(s)/any cost","ぜひとも","副詞・形容詞句","Part2 (201-400)",""],["by all means","ぜひとも、必ず／(承諾の返事として)ぜひどうぞ","副詞・形容詞句","Part2 (201-400)",""],["as it were","いわば","副詞・形容詞句","Part2 (201-400)",""],["so to speak","いわば","副詞・形容詞句","Part2 (201-400)",""],["for one's (own) part","～としては、～に関する限りは","副詞・形容詞句","Part2 (201-400)",""],["on one's part","～の側での、～としては","副詞・形容詞句","Part2 (201-400)",""],["for the present","当分の間(は)、差し当たり","副詞・形容詞句","Part2 (201-400)",""],["for the time being","当分の間(は)、差し当たり","副詞・形容詞句","Part2 (201-400)",""],["close/near at hand","(距離・時間的に)すぐ近くに","副詞・形容詞句","Part2 (201-400)",""],["(just) around the corner","(距離・時間的に)すぐ近くに","副詞・形容詞句","Part2 (201-400)",""],["for all ～","～にもかかわらず","前置詞句","Part2 (201-400)",""],["with all ～","～にもかかわらず","前置詞句","Part2 (201-400)",""],["as for ～","(人・物)～について言えば、～に関する限り","前置詞句","Part2 (201-400)",""],["as to ～","(物)～に関しては","前置詞句","Part2 (201-400)",""],["not to mention ～","～は言うまでもなく","前置詞句","Part2 (201-400)",""],["to say nothing of ～","～は言うまでもなく","前置詞句","Part2 (201-400)",""],["be dependent on/upon ～","～に依存している","be動詞句","Part2 (201-400)",""],["be independent of ～","～から独立している","be動詞句","Part2 (201-400)",""],["in order","整頓されて、順調で、適切で","副詞・形容詞句","Part2 (201-400)",""],["out of order","故障して、順序が狂って","副詞・形容詞句","Part2 (201-400)",""],["look down on/upon ～","～を見下す","動詞句","Part2 (201-400)",""],["look up to ～","～を尊敬する","動詞句","Part2 (201-400)",""],["do with ～","(couldを伴って)～があればありがたい／(受動態で)～をすませた、縁を切った／(whatの疑問・否定文で)～を処理する","動詞句","Part2 (201-400)",""],["do without ～","～なしですます","動詞句","Part2 (201-400)",""],["in/within sight","見えて、視界に入って","副詞・形容詞句","Part2 (201-400)",""],["out of sight","見えなくて、視界から消えて","副詞・形容詞句","Part2 (201-400)",""],["at one's ease","くつろいで","副詞・形容詞句","Part2 (201-400)",""],["ill at ease","不安で、落ち着かないで","副詞・形容詞句","Part2 (201-400)",""],["act on/upon ～","～に取り組む、～に作用する／(命令・信念など)に従って行動する","動詞句","Part2 (201-400)",""],["break in ～","押し入る、口を挟む／～を慣らす","動詞句","Part2 (201-400)",""],["break out","(火事・戦争などが)起こる／(汗・吹き出物などが)出る、急にしだす","動詞句","Part2 (201-400)",""],["break up ～","ばらばらになる、～をばらばらにする／(人が)別れる、(関係などが)終わる、～を終わらせる","動詞句","Part2 (201-400)",""],["call for ～","～を必要とする、～を求める／(人)を誘い［迎え］に行く、(物)を取りに行く","動詞句","Part2 (201-400)",""],["call on/upon ～","(人)を訪問する／～に要求する","動詞句","Part2 (201-400)",""],["come across ～","～を偶然見つける、～に偶然出会う／(考えなどが)(相手に)伝わる［理解される］","動詞句","Part2 (201-400)",""],["come to ～","～に達する、～に来る／(～to do)…するようになる／意識を回復する、正気に戻る","動詞句","Part2 (201-400)",""],["give out ～","～を配る、～を発する／(供給物・力などが)尽きる［なくなる］","動詞句","Part2 (201-400)",""],["go by ～","(時などが)たつ、通り過ぎる／～の名で通る［知られる］、～によって行動［判断］する","動詞句","Part2 (201-400)",""],["go off","出かける、去る、(電灯などが)消える／(仕掛けが)作動する、(爆薬が)爆発する、(銃などが)発射される","動詞句","Part2 (201-400)",""],["go on ～","(状況などが)続く、(時間が)過ぎる／(進行形で)起こる、行われる／(旅行など)に出かける","動詞句","Part2 (201-400)",""],["go out","出かける／(灯火などが)消える、気絶する、死ぬ","動詞句","Part2 (201-400)",""],["go over ～","～に詳細に目を通す、～を調べる／～を復習する、～を繰り返す","動詞句","Part2 (201-400)",""],["go with ～","～と付き合う、～と一緒に行く／～に似合う","動詞句","Part2 (201-400)",""],["hold out ～","(手など)を差し出す／(希望など)を抱かせる、持ちこたえる［耐える］","動詞句","Part2 (201-400)",""],["hold up ～","～を持ち上げる、～を支える、持ちこたえる／～を遅らせる／～に強盗に入る","動詞句","Part2 (201-400)",""],["live on ～","～を常食にする／(～の収入・金額)で生活する／生き続ける","動詞句","Part2 (201-400)",""],["look to ～","～の方を見る、～に気をつける／～に頼る、～を当てにする","動詞句","Part2 (201-400)",""],["look up ～","(辞書などで)～を調べる／(人)を訪ねる／(景気などが)上向く［好転する］","動詞句","Part2 (201-400)",""],["put out ～","(火・明かりなど)を消す／～を出す","動詞句","Part2 (201-400)",""],["settle down","定住する、落ち着く／(腰を据えて)始める","動詞句","Part2 (201-400)",""],["stand by ～","傍観する、待機する／～を支持［擁護］する、(約束など)を守る","動詞句","Part2 (201-400)",""],["stand for ～","～を意味する、～の略である／(否定文・疑問文で)～を許容する、を我慢する","動詞句","Part2 (201-400)",""],["take in ～","～を取り入れる、～を理解する／～をだます／～を見物する","動詞句","Part2 (201-400)",""],["take on ～","～を引き受ける、～を雇う／(様相・色・性質など)を呈する［帯びる］","動詞句","Part2 (201-400)",""],["take to ～","(習慣的に)～を始める、～にふける","動詞句","Part3 (401-600)",""],["take up ～","(場所・時間)を取る、～を取り上げる／(仕事・趣味など)を始める","動詞句","Part3 (401-600)",""],["turn down ～","～を却下［拒絶］する／(音量・火力など)を小さくする","動詞句","Part3 (401-600)",""],["turn in ～","～を提出する／～を引き渡す、～を返却する","動詞句","Part3 (401-600)",""],["make for ～","～のほうへ進む／～に寄与する［役立つ］","動詞句","Part3 (401-600)",""],["make out ～","(通例canを伴い、否定・疑問文で)～を理解する／(通例canを伴って)～を見分ける／(書類など)を作成する","動詞句","Part3 (401-600)",""],["meet with ～","～を受ける、～を経験する／～と(約束して)会う、～と会見する","動詞句","Part3 (401-600)",""],["provide for ～","～を扶養する／～に備える、(法律が)～を規定する","動詞句","Part3 (401-600)",""],["put down ～","～を置く／～を鎮める［抑える］","動詞句","Part3 (401-600)",""],["run over ～","(車が)～をひく／(～から)あふれる","動詞句","Part3 (401-600)",""],["set out ～","出発する／～し始める／～を並べる、～を設計する","動詞句","Part3 (401-600)",""],["be due to do","～のため［結果］である／～する予定である","be動詞句","Part3 (401-600)",""],["up to ～","～まで／～次第である、～の責任である／(悪いこと)をしようとしている","副詞・形容詞句","Part3 (401-600)",""],["at large","(名詞の前に置いて)一般の、全体としての／逃走中で、逮捕されないで","副詞・形容詞句","Part3 (401-600)",""],["in effect","事実上、実際は／(法律などが)実施されて","副詞・形容詞句","Part3 (401-600)",""],["all but ～","～も同然、ほとんど～／～以外すべて","副詞・形容詞句","Part3 (401-600)",""],["at length","詳細に、長々と／とうとう、ついに","副詞・形容詞句","Part3 (401-600)",""],["next to ～","(場所・位置)～の次の［に］／(否定を表す語の前に置いて)ほとんど～","副詞・形容詞句","Part3 (401-600)",""],["on end","連続して／直立して、垂直にして","副詞・形容詞句","Part3 (401-600)",""],["by way of ～","～経由で／～として、～のつもりで(の)","副詞・形容詞句","Part3 (401-600)",""],["add to ～","～を増やす","動詞句","Part3 (401-600)",""],["adapt to ～","(環境など)に順応する［慣れる］","動詞句","Part3 (401-600)",""],["object to ～","～に反対する","動詞句","Part3 (401-600)",""],["admit to ～","～を認める［告白する］","動詞句","Part3 (401-600)",""],["conform to/with ～","～と一致する、～に従う［合わせる］","動詞句","Part3 (401-600)",""],["resort to ～","(手段など)に訴える［頼る］","動詞句","Part3 (401-600)",""],["keep to ～","～に沿って進む、～から離れない、～に従う","動詞句","Part3 (401-600)",""],["get to ～","～に到着する／～できる、～するようになる","動詞句","Part3 (401-600)",""],["adhere to ～","(主義・規則など)に忠実に従う、～にくっつく","動詞句","Part3 (401-600)",""],["reflect on/upon ～","～を熟考［反省］する","動詞句","Part3 (401-600)",""],["decide on/upon ～","～を(どれにするか)決める、(複数の選択肢から)～に決める","動詞句","Part3 (401-600)",""],["fall on/upon ～","(責任・仕事などが)～に降りかかる、(休日などが)～に当たる","動詞句","Part3 (401-600)",""],["feed on ～","～を常食［餌］にする","動詞句","Part3 (401-600)",""],["run into ～","～に偶然出会う、～を偶然見つける、～にぶつかる","動詞句","Part3 (401-600)",""],["break into ～","～に侵入する／急に～をしだす","動詞句","Part3 (401-600)",""],["enter into ～","(契約など)を取り結ぶ、(議論など)を始める","動詞句","Part3 (401-600)",""],["burst into ～","急に～をしだす、突然～に入る","動詞句","Part3 (401-600)",""],["dispose of ～","～を処分する、～を平らげる","動詞句","Part3 (401-600)",""],["approve of ～","～に賛成する、～を承認する","動詞句","Part3 (401-600)",""],["boast of/about ～","～を自慢する、～を誇らしげに話す","動詞句","Part3 (401-600)",""],["become of ～","(通例whatを主語に)～はどうなるか","動詞句","Part3 (401-600)",""],["derive from ～","～に由来する、～から出ている","動詞句","Part3 (401-600)",""],["aim at ～","～を目指す、～を狙う","動詞句","Part3 (401-600)",""],["interfere with ～","～の邪魔をする、～を妨げる","動詞句","Part3 (401-600)",""],["part with ～","(物)を(しぶしぶ)手放す","動詞句","Part3 (401-600)",""],["long for ～","～を切望する","動詞句","Part3 (401-600)",""],["send for ～","(人)を呼ぶ、(物)を取り寄せる","動詞句","Part3 (401-600)",""],["go about ～","～に取りかかる、～に精を出す","動詞句","Part3 (401-600)",""],["run across ～","～を偶然見つける、～に偶然出会う／～を走って横切る","動詞句","Part3 (401-600)",""],["end up","最後には～になる","動詞句","Part3 (401-600)",""],["use up ～","～を使い果たす","動詞句","Part3 (401-600)",""],["sum up ～","(～を)要約する、～を合計する","動詞句","Part3 (401-600)",""],["clear up ～","(天候が)晴れる、(疑念・不明点など)を明らかにする","動詞句","Part3 (401-600)",""],["tie up ～","(人)を拘束する、～を固く縛る、提携する","動詞句","Part3 (401-600)",""],["cheer up ～","元気づく、～を元気づける［応援する］","動詞句","Part3 (401-600)",""],["blow up ～","爆発する、かっとなる、～を爆破する","動詞句","Part3 (401-600)",""],["call up ～","(～に)電話をかける、(記憶・勇気など)を呼び起こす","動詞句","Part3 (401-600)",""],["shut up ～","話をやめる、～を黙らせる","動詞句","Part3 (401-600)",""],["step up ～","近づく、(壇上などに)上がる／(量・速度など)を増す、(活動など)を促進する","動詞句","Part3 (401-600)",""],["cut down/back (on) ～","～(の量)を減らす、～を切り詰める","動詞句","Part3 (401-600)",""],["slow down ～","(～の)速度を落とす、ペースが落ちる","動詞句","Part3 (401-600)",""],["break down ～","～を分離する、～を壊す／故障する、取り乱す、肉体的［精神的］に参る","動詞句","Part3 (401-600)",""],["hand down ～","～を(子孫［後世］に)伝える","動詞句","Part3 (401-600)",""],["take down ～","～を書き留める、(建築など)を取り壊す","動詞句","Part3 (401-600)",""],["burn down ～","～を全焼させる、(建物が)全焼する","動詞句","Part3 (401-600)",""],["come out","現れる、ばれる、出版される","動詞句","Part3 (401-600)",""],["run out","使い果たす、尽きる","動詞句","Part3 (401-600)",""],["speak out/up","はっきり［思い切って］話す","動詞句","Part3 (401-600)",""],["drop out","脱落する、中途退学する","動詞句","Part3 (401-600)",""],["sort out ～","～を整理する、～を処理する","動詞句","Part3 (401-600)",""],["wear out ～","～をすり減らす［疲れ果てさせる］、すり減る","動詞句","Part3 (401-600)",""],["roll out ～","(新製品)を製造［発売］する、～を転がして出す、転がり出る","動詞句","Part3 (401-600)",""],["iron out ～","(問題など)を解決［調節］する","動詞句","Part3 (401-600)",""],["set off ～","出発する、～を引き起こす","動詞句","Part3 (401-600)",""],["show off ～","(～を)見せびらかす","動詞句","Part3 (401-600)",""],["keep off ～","～を近づけない、～に近づかない、～を慎む","動詞句","Part3 (401-600)",""],["give off ～","(光・音・においなど)を発する","動詞句","Part3 (401-600)",""],["break off ～","(～を)急にやめる、～を切り離す","動詞句","Part3 (401-600)",""],["take over ～","(～を)引き継ぐ、～を支配する","動詞句","Part3 (401-600)",""],["put in ～","(物・言葉など)を差し入れる［加える］、(設備など)を取り付ける／(労力・時間・金など)を注ぎ込む","動詞句","Part3 (401-600)",""],["drop in","(口語で)ちょっと立ち寄る","動詞句","Part3 (401-600)",""],["cut in","(人・車が)割り込む","動詞句","Part3 (401-600)",""],["pass on ～","(物・情報など)を次に回す［伝える］","動詞句","Part3 (401-600)",""],["give away ～","(秘密など)を漏らす、～をただでやる、～を配る","動詞句","Part3 (401-600)",""],["adjust (A) to B","(Aを)Bに合わせて調節する","動詞句","Part3 (401-600)",""],["compare A with/to B","AとBを比較する、AをBにたとえる","動詞句","Part3 (401-600)",""],["expose A to B","AをBにさらす","動詞句","Part3 (401-600)",""],["leave A (up) to B","AをBに任せる、AをBに残す","動詞句","Part3 (401-600)",""],["attach A to B","AをBに取りつける［付与する］","動詞句","Part3 (401-600)",""],["attribute A to B","AをBのせい［結果］と考える","動詞句","Part3 (401-600)",""],["owe A to B","A(恩・義務など)をBに負っている、A(金)をBに借りている","動詞句","Part3 (401-600)",""],["confine A to B","AをBに限定する、AをBに閉じ込める","動詞句","Part3 (401-600)",""],["liken A to B","AをBにたとえる","動詞句","Part3 (401-600)",""],["keep A from B","AにBをさせない、AをBから守る","動詞句","Part3 (401-600)",""],["discourage A from B","A(人)にBを思いとどまらせる","動詞句","Part3 (401-600)",""],["forbid A from B","A(人)にBを禁止する","動詞句","Part3 (401-600)",""],["prohibit A from B","A(人)にBを禁止する","動詞句","Part3 (401-600)",""],["order A from B","BにAを注文する","動詞句","Part3 (401-600)",""],["substitute A for B","Bの代わりにAを使う","動詞句","Part3 (401-600)",""],["exchange A for B","AをBと交換する","動詞句","Part3 (401-600)",""],["blame A for B","BのことでAを非難する、BをAのせいにする","動詞句","Part3 (401-600)",""],["punish A for B","BのことでAを罰する","動詞句","Part3 (401-600)",""],["forgive A for B","BのことでAを許す","動詞句","Part3 (401-600)",""],["deprive A of B","AからBを奪う","動詞句","Part3 (401-600)",""],["rob A of B","(暴力・脅迫などで)AからBを奪う","動詞句","Part3 (401-600)",""],["cure A of B","AのBを治す、A(人)のB(悪癖など)を取り除く","動詞句","Part3 (401-600)",""],["accuse A of B","BのことでAを非難［告訴］する","動詞句","Part3 (401-600)",""],["suspect A of B","BについてAを疑う","動詞句","Part3 (401-600)",""],["assure A of B","A(人)にB(物・事)を請け合う［保証する］","動詞句","Part3 (401-600)",""],["transform A into/to B","AをBに変える［変質させる］","動詞句","Part3 (401-600)",""],["talk A into B","A(人)を説得してBをさせる","動詞句","Part3 (401-600)",""],["present A with B","AにBを贈る［与える］","動詞句","Part3 (401-600)",""],["diagnose A as B","AをBと診断する","動詞句","Part3 (401-600)",""],["strike A as B","A(人)にBの印象を与える","動詞句","Part3 (401-600)",""],["congratulate A on/for B","BのことでAを祝う","動詞句","Part3 (401-600)",""],["name A after B","AをBにちなんで名づける","動詞句","Part3 (401-600)",""],["make an effort/efforts","努力する","動詞句","Part3 (401-600)",""],["make way","道をあける","動詞句","Part3 (401-600)",""],["live/lead a ～ life","［～］の生活をする","動詞句","Part3 (401-600)",""],["make/earn a/one's living","生計を立てる","動詞句","Part3 (401-600)",""],["take one's place","いつもの席に着く、特定の地位を占める／～に取って代わる","動詞句","Part3 (401-600)",""],["take turns","交代でする","動詞句","Part3 (401-600)",""],["take a chance/chances","思い切ってやってみる、賭ける","動詞句","Part3 (401-600)",""],["take shape","(はっきりした)形をとる","動詞句","Part3 (401-600)",""],["take/have a seat","着席する","動詞句","Part3 (401-600)",""],["take a risk/risks","(あえて)危険を冒す、賭ける","動詞句","Part3 (401-600)",""],["shake hands","握手する","動詞句","Part3 (401-600)",""],["change hands","持ち主が変わる","動詞句","Part3 (401-600)",""],["have a say (in ～)","(～に)発言権［発言力］を持つ","動詞句","Part3 (401-600)",""],["have/get one's (own) way","思い通りにする","動詞句","Part3 (401-600)",""],["keep/hold one's temper","冷静さを保つ","動詞句","Part3 (401-600)",""],["take advantage of ～","～を利用する、～につけ込む","動詞句","Part3 (401-600)",""],["take control of ～","～を制御［管理・支配］する","動詞句","Part3 (401-600)",""],["make use of ～","～を利用する","動詞句","Part3 (401-600)",""],["make fun of ～","～をからかう","動詞句","Part3 (401-600)",""],["make friends with ～","～と親しくなる","動詞句","Part3 (401-600)",""],["make much of ～","～を重要視する、(否定文で)～を理解する","動詞句","Part3 (401-600)",""],["have difficulty (in) doing","～するのが困難である、苦労しながら～する","動詞句","Part3 (401-600)",""],["have access to ～","～を利用できる、～に近づける","動詞句","Part3 (401-600)",""],["have an influence/effect on ～","～に影響を与える","動詞句","Part3 (401-600)",""],["have a liking for ～","～を好む","動詞句","Part3 (401-600)",""],["give rise to ～","～を引き起こす［生む］","動詞句","Part3 (401-600)",""],["give birth to ～","～を産む、～の原因になる","動詞句","Part3 (401-600)",""],["find one's way to ～","～へたどり着く、～まで道を探しながら進む","動詞句","Part3 (401-600)",""],["keep an eye on ～","～に気を付けている、～から目を離さない","動詞句","Part3 (401-600)",""],["fall victim to ～","～の犠牲［餌食］になる","動詞句","Part3 (401-600)",""],["catch sight of ～","～を見つける［見かける］","動詞句","Part3 (401-600)",""],["put emphasis/stress on/upon ～","～を強調［重視］する","動詞句","Part3 (401-600)",""],["be related to ～","～と関係がある、～と婚姻関係がある","be動詞句","Part3 (401-600)",""],["be similar to ～","～に似ている","be動詞句","Part3 (401-600)",""],["be subject to ～","～を受けやすい、～に服従している","be動詞句","Part3 (401-600)",""],["be superior to ～","～より優れている","be動詞句","Part3 (401-600)",""],["be sensitive to ～","～に敏感である","be動詞句","Part3 (401-600)",""],["be accustomed to ～","～に慣れている","be動詞句","Part3 (401-600)",""],["be contrary to ～","～に反している","be動詞句","Part3 (401-600)",""],["be indifferent to/toward(s) ～","～に無関心［無頓着］である","be動詞句","Part3 (401-600)",""],["be preferable to ～","～より好ましい［優れている］","be動詞句","Part3 (401-600)",""],["be dedicated to ～","(仕事・目的など)に打ち込んでいる","be動詞句","Part3 (401-600)",""],["be peculiar to ～","～に特有である","be動詞句","Part3 (401-600)",""],["be prone to ～","～になりやすい","be動詞句","Part3 (401-600)",""],["be identical to/with ～","～と同じ［同一］である","be動詞句","Part3 (401-600)",""],["be involved in ～","～に携わっている［関係している］、～に熱中している","be動詞句","Part3 (401-600)",""],["be absorbed in ～","～に熱中している","be動詞句","Part3 (401-600)",""],["be lacking in ～","～に欠けている","be動詞句","Part3 (401-600)",""],["be versed in ～","～に精通［熟達］している","be動詞句","Part3 (401-600)",""],["be abundant in ～","～が豊富である","be動詞句","Part3 (401-600)",""],["be busy with ～","～で忙しい","be動詞句","Part3 (401-600)",""],["be popular with/among ～","～に人気がある","be動詞句","Part3 (401-600)",""],["be equipped with ～","～を備えている","be動詞句","Part3 (401-600)",""],["be content/contented with ～","～に満足している","be動詞句","Part3 (401-600)",""],["be confronted with/by ～","(困難・問題など)に直面している","be動詞句","Part3 (401-600)",""],["be acquainted with ～","～に精通している、～と知り合いである","be動詞句","Part3 (401-600)",""],["be characteristic of ～","～に特有である、いかにも～らしい","be動詞句","Part3 (401-600)",""],["be worthy of ～","～に値する［ふさわしい］","be動詞句","Part3 (401-600)",""],["be ignorant of ～","～を知らない","be動詞句","Part3 (401-600)",""],["be confident of/about ～","～を確信している","be動詞句","Part3 (401-600)",""],["be considerate of/to ～","～に対して思いやりのある","be動詞句","Part3 (401-600)",""],["be guilty of ～","～について有罪である、～を犯している","be動詞句","Part3 (401-600)",""],["be convinced of ～","～を確信している","be動詞句","Part3 (401-600)",""],["be tolerant of ～","～に対して寛大である","be動詞句","Part3 (401-600)",""],["be wary of ～","～に用心深い","be動詞句","Part3 (401-600)",""],["be suitable for/to ～","～に適している、(目的など)に合っている","be動詞句","Part3 (401-600)",""],["be grateful (to A) for B","Bのことで(Aに)感謝している","be動詞句","Part3 (401-600)",""],["be particular about/over ～","～についてやかましい［気難しい］","be動詞句","Part3 (401-600)",""],["come down with ～","(病気)にかかる","動詞句","Part3 (401-600)",""],["come into being/existence","出現する、生まれ出る","動詞句","Part3 (401-600)",""],["come true","(夢・予言などが)実現する","動詞句","Part3 (401-600)",""],["do ～ good","(人)のためになる［役に立つ］","動詞句","Part3 (401-600)",""],["get in touch (with ～)","(～と)連絡を取る","動詞句","Part3 (401-600)",""],["go blind","失明する","動詞句","Part3 (401-600)",""],["have A in common (with B)","(Bと)共通にAを持っている","動詞句","Part3 (401-600)",""],["keep/bear ～ in mind","～を心に留めておく［忘れない］","動詞句","Part3 (401-600)",""],["look back on/upon/to ～","～を回顧［回想］する","動詞句","Part3 (401-600)",""],["make it","成功する、うまくやる、間に合う、出席する","動詞句","Part3 (401-600)",""],["put into practice/operation","～を実行［実施］する","動詞句","Part3 (401-600)",""],["sign up for ～","(受講など)の届け出をする、～に加わる","動詞句","Part3 (401-600)",""],["take ～ by surprise","～を驚かす、～の不意を打つ","動詞句","Part3 (401-600)",""],["in terms of ～","～の観点から、～に換算して","前置詞句","Part3 (401-600)",""],["in contrast to/with ～","～と著しく違って、～と対照をなして","前置詞句","Part3 (401-600)",""],["in danger of ～","～の危険があって","前置詞句","Part3 (401-600)",""],["in need of ～","～を必要として","前置詞句","Part4 (601-800)",""],["in response to ～","～に応じて［答えて］","前置詞句","Part4 (601-800)",""],["in favor of ～","～に賛成して、～のほうを選んで","前置詞句","Part4 (601-800)",""],["in (the) face of ～","～に直面して、～にもかかわらず","前置詞句","Part4 (601-800)",""],["in charge of ～","～を預かって［管理して］","前置詞句","Part4 (601-800)",""],["in relation to ～","～と比べて、～に関連して","前置詞句","Part4 (601-800)",""],["in place of ～","～の代わりに","前置詞句","Part4 (601-800)",""],["in the presence of ～","～のいるところ［面前］で","前置詞句","Part4 (601-800)",""],["in honor of ～","～に敬意を表して、～のために","前置詞句","Part4 (601-800)",""],["in (the) light of ～","～から見て、～を考慮して","前置詞句","Part4 (601-800)",""],["in harmony with ～","～と調和［一致］して","前置詞句","Part4 (601-800)",""],["in exchange for ～","～と交換に","前置詞句","Part4 (601-800)",""],["for the sake of ～","～のために","前置詞句","Part4 (601-800)",""],["for fear of ～","～を恐れて","前置詞句","Part4 (601-800)",""],["for lack/want of ～","～がない［不足している］ために","前置詞句","Part4 (601-800)",""],["at the expense of ～","～を犠牲にして","前置詞句","Part4 (601-800)",""],["at (the) sight of ～","～を見て","前置詞句","Part4 (601-800)",""],["at the mercy of ～","～のなすがままになって","前置詞句","Part4 (601-800)",""],["as opposed to ～","～ではなく、～とは対照的に","前置詞句","Part4 (601-800)",""],["by means of ～","～を用いて、～によって","前置詞句","Part4 (601-800)",""],["by/in virtue of ～","～のおかげで、～によって","前置詞句","Part4 (601-800)",""],["on/in behalf of ～","～を代表して、～のために","前置詞句","Part4 (601-800)",""],["on a/the charge of ～","～の容疑［罪］で","前置詞句","Part4 (601-800)",""],["with/in regard to ～","～に関して(は)","前置詞句","Part4 (601-800)",""],["in part","一部には、幾分(かは)","副詞・形容詞句","Part4 (601-800)",""],["in turn","順々に、(立ち代わって)次に(は)","副詞・形容詞句","Part4 (601-800)",""],["in place","あるべき場所に、きちんと整って、用意ができて","副詞・形容詞句","Part4 (601-800)",""],["in practice","実際には","副詞・形容詞句","Part4 (601-800)",""],["in demand","需要があって、必要とされて","副詞・形容詞句","Part4 (601-800)",""],["in the meantime/meanwhile","その間(に)、一方で、話は変わって","副詞・形容詞句","Part4 (601-800)",""],["in all likelihood","十中八九、おおかた","副詞・形容詞句","Part4 (601-800)",""],["at work","職業で、仕事中で［の］／作用して、運転［作動］中で［の］","副詞・形容詞句","Part4 (601-800)",""],["at risk","危険な状態で","副詞・形容詞句","Part4 (601-800)",""],["at a loss","途方に暮れて、困って、損をして","副詞・形容詞句","Part4 (601-800)",""],["at first sight","一見したところでは、ひと目で［の］","副詞・形容詞句","Part4 (601-800)",""],["at heart","心の底では、本当は","副詞・形容詞句","Part4 (601-800)",""],["at intervals","時折、あちこちに","副詞・形容詞句","Part4 (601-800)",""],["on the/an average","平均して","副詞・形容詞句","Part4 (601-800)",""],["on a ～ basis","～の基準［原則］で","副詞・形容詞句","Part4 (601-800)",""],["on a ～ scale","～な規模で［の］","副詞・形容詞句","Part4 (601-800)",""],["on display","陳列中で［の］、展示して","副詞・形容詞句","Part4 (601-800)",""],["on the increase","増加中で","副詞・形容詞句","Part4 (601-800)",""],["on (one's) guard","警戒して","副詞・形容詞句","Part4 (601-800)",""],["to ～ extent/degree","～の程度に","副詞・形容詞句","Part4 (601-800)",""],["to one's surprise","～が驚いたことには","副詞・形容詞句","Part4 (601-800)",""],["to the point","要を得た、適切な","副詞・形容詞句","Part4 (601-800)",""],["to make matters/things worse","さらに悪いことに","副詞・形容詞句","Part4 (601-800)",""],["to one's advantage","(人)に都合がよい［よく］、(人)に有利な［に］","副詞・形容詞句","Part4 (601-800)",""],["from ～ on/onward(s)","～から以後は","副詞・形容詞句","Part4 (601-800)",""],["from ～ point of view","～の視点から(は)","副詞・形容詞句","Part4 (601-800)",""],["for sure/certain","確かに","副詞・形容詞句","Part4 (601-800)",""],["under way","(計画などが)進行中で","副詞・形容詞句","Part4 (601-800)",""],["under construction","建築［工事］中で","副詞・形容詞句","Part4 (601-800)",""],["of late","最近、近ごろ","副詞・形容詞句","Part4 (601-800)",""],["of one's own accord/free will","自分の意志で、自発的に","副詞・形容詞句","Part4 (601-800)",""],["without fail","必ず、間違いなく","副詞・形容詞句","Part4 (601-800)",""],["behind the times","時代遅れの［で］","副詞・形容詞句","Part4 (601-800)",""],["beyond description","言葉では表現できないほどの［に］","副詞・形容詞句","Part4 (601-800)",""],["out of breath","息切れして","副詞・形容詞句","Part4 (601-800)",""],["out of character","(その人の)性格に合わない［調和しない］、役に不向きな","副詞・形容詞句","Part4 (601-800)",""],["no matter how/what/when, etc. …","どんなに［何が・いつなど］…でも","構文","Part4 (601-800)",""],["what we call ～","いわゆる～","構文","Part4 (601-800)",""],["what ～ is","現在の～","構文","Part4 (601-800)",""],["～ will do","～は役に立つ［用が足りる］","構文","Part4 (601-800)",""],["may well do","おそらく…するだろう、…するのはもっともだ","構文","Part4 (601-800)",""],["might (just) as well do","…するのも同じだ、(気は進まないが)～してもよい、(どうせなら)…するほうがいい","構文","Part4 (601-800)",""],["cannot ～ too …","いくら～してもしすぎることはない","構文","Part4 (601-800)",""],["the last ～ to do","最も…しそうにない～","構文","Part4 (601-800)",""],["have A to do with B","BとAの関係がある","構文","Part4 (601-800)",""],["to tell (you) the truth","実を言えば","構文","Part4 (601-800)",""],["needless to say","言うまでもなく","構文","Part4 (601-800)",""],["feel like doing","…したい気がする","構文","Part4 (601-800)",""],["be used to doing","…することに慣れている","be動詞句","Part4 (601-800)",""],["cannot help doing","…せずにはいられない、…せざるを得ない","構文","Part4 (601-800)",""],["come close/near to doing","もう少しで…しそうになる","構文","Part4 (601-800)",""],["with a view to doing","…する目的で","構文","Part4 (601-800)",""],["joking/kidding aside","冗談はさておき","構文","Part4 (601-800)",""],["catch ～ doing","(人)が…しているところを見つける［捕らえる］","構文","Part4 (601-800)",""],["speaking/talking of ～","～と言えば","構文","Part4 (601-800)",""],["judging from/by ～","～から判断すると","構文","Part4 (601-800)",""],["that is (to say)","すなわち、つまり","構文","Part4 (601-800)",""],["in itself","それ自体では、本来は","構文","Part4 (601-800)",""],["to oneself","自分だけ(が使うの)に／自分自身に、心の中に［で］","構文","Part4 (601-800)",""],["one after another","次々に","構文","Part4 (601-800)",""],["none other than ～","ほかならぬ～、まさに～","構文","Part4 (601-800)",""],["would/had rather do (than ～)","(～するよりも)むしろ…したい","構文","Part4 (601-800)",""],["as many/much as ～","～もの数［量］の、～と同数［量］の","構文","Part4 (601-800)",""],["as good as ～","～も同然、ほとんど～","構文","Part4 (601-800)",""],["as ～ as any","誰［どれ］にも劣らず～","構文","Part4 (601-800)",""],["all the + 比較級","ますます～、それだけいっそう～","構文","Part4 (601-800)",""],["that much + 比較級","(口語で)それだけいっそう～","構文","Part4 (601-800)",""],["much/still less ～","(否定文中で)まして～はない","構文","Part4 (601-800)",""],["what is more","さらに、おまけに","構文","Part4 (601-800)",""],["know better (than to do)","(…しないだけの)分別がある、(…するほど)ばかではない","構文","Part4 (601-800)",""],["Couldn't be better.","最高です、これ以上良い状態はあり得ない","構文","Part4 (601-800)",""],["worse still/yet","いっそう悪いことに","構文","Part4 (601-800)",""],["to the best of one's knowledge","(人)の知る限り(では)","構文","Part4 (601-800)",""],["not ～ (in) the least","まったく～ない","構文","Part4 (601-800)",""],["to the full/fullest","心ゆくまで、十分に","構文","Part4 (601-800)",""],["by far","はるかに、ずっと","構文","Part4 (601-800)",""],["provided (that) …","もし…ならば","構文","Part4 (601-800)",""],["every/each time …","…するたびに","構文","Part4 (601-800)",""],["the moment/minute …","…するとすぐに","構文","Part4 (601-800)",""],["when it comes to ～","～のこととなると、～をする段になると","構文","Part4 (601-800)",""],["as it is","(通例、仮定法的な表現の直後で)実際のところは／(事物が)あるがままの(に)","構文","Part4 (601-800)",""],["as/so far as ～ be concerned","～に関する限り","構文","Part4 (601-800)",""],["as follows","次のとおり","構文","Part4 (601-800)",""],["as is often the case (with ～)","(～に関して)よくあることだが","構文","Part4 (601-800)",""],["as ～ go","一般の～と比べると、～としては","構文","Part4 (601-800)",""],["if only …","…でありさえすれば／(現在・未来の願望を表して)…でさえあればなあ","構文","Part4 (601-800)",""],["if it were not for ～","もし～がなければ","構文","Part4 (601-800)",""],["(in) the way …","…から判断すると、…のように、…のやり方で","構文","Part4 (601-800)",""],["～ to death","死ぬまで～、ひどく～","構文","Part4 (601-800)",""],["with ease","容易に","構文","Part4 (601-800)",""],["believe it or not","まさかと思うような話だが","構文","Part4 (601-800)",""],["not all that ～","それほど～ではない","構文","Part4 (601-800)",""],["the 比較級 ～, the 比較級 …","～であればあるほど、いっそう…だ","構文","Part4 (601-800)",""],["(Just) As ～, so …","ちょうど～であるように…だ","構文","Part4 (601-800)",""],["(It is) No wonder (that) …","…なのは当然だ","構文","Part4 (601-800)",""],["It happens that …","たまたま…だ、折良く［運悪く］…だ","構文","Part4 (601-800)",""],["(The) Chances are (that) …","ひょっとしたら［たぶん］…だろう","構文","Part4 (601-800)",""],["There is no doing","…することはできない","構文","Part4 (601-800)",""],["not so much A as B","AというよりむしろB","構文","Part4 (601-800)",""],["hardly ～ when/before …","～するかしないかのうちに…する","構文","Part4 (601-800)",""],["never do without ～","…すれば必ず～する","構文","Part4 (601-800)",""],["It goes without saying that …","…なのは言うまでもない","構文","Part4 (601-800)",""],["(It is) True ～, but …","確かに～だが、…だ","構文","Part4 (601-800)",""],["It is not long before …","…するのに長くはかからない、間もなく…する","構文","Part4 (601-800)",""],["It is (high) time (that) …","(とっくに)…してよいころだ","構文","Part4 (601-800)",""],["no sooner ～ than …","～するやいなや…する","構文","Part4 (601-800)",""],["It is no use doing","…しても無駄である","構文","Part4 (601-800)",""],["It is not until ～ that …","～になって初めて…する","構文","Part4 (601-800)",""],["A is to B what C is to D","AのBに対する関係はCのDに対する関係に等しい","構文","Part4 (601-800)",""],["not so much as do","…さえしない","構文","Part4 (601-800)",""],["Nothing is more A than B.","BほどAなものはない","構文","Part4 (601-800)",""],["the former A, the latter B","前者はA、後者はB","構文","Part4 (601-800)",""],["A is one thing, and B is another","AとBとは別の物である","構文","Part4 (601-800)",""],["All one has to do is (to) do","(人は)ただ…すればよい","構文","Part4 (601-800)",""],["Suffice (it) to say that …","…と言えば十分である","構文","Part4 (601-800)",""],["be to do","(予定・運命)…することになっている／(義務)…すべきだ／(意図・目的)…するつもりだ／(可能)…できる","be動詞句","Part4 (601-800)",""],["be forced to do","やむなく…する","be動詞句","Part4 (601-800)",""],["be supposed to do","…することになっている、(世間で)…と考えられている","be動詞句","Part4 (601-800)",""],["be to blame (for ～)","(～に対して)責めを負うべきである［責任がある］","be動詞句","Part4 (601-800)",""],["be entitled to ～","～の資格がある","be動詞句","Part4 (601-800)",""],["tend to do","…する傾向がある、…しがちである","構文","Part4 (601-800)",""],["happen to do","偶然…する","構文","Part4 (601-800)",""],["manage to do","なんとか…する［やり遂げる］","構文","Part4 (601-800)",""],["can afford to do","(経済的・時間的に)…する余裕がある","構文","Part4 (601-800)",""],["bother to do","わざわざ…する","構文","Part4 (601-800)",""],["come to an end/a close","終わる","構文","Part4 (601-800)",""],["go so far as to do","…しさえする","構文","Part4 (601-800)",""],["have no (other) choice but to do","…するよりほかに仕方がない","構文","Part4 (601-800)",""],["spend ～ (in) doing","…して(時間・期間)を過ごす","構文","Part4 (601-800)",""],["make a point of doing","必ず…するよう努力する、…することを重視する","構文","Part4 (601-800)",""],["remain to be seen","(結果などは)未定である","構文","Part4 (601-800)",""],["bring oneself to do","…する気持ちになる","構文","Part4 (601-800)",""],["take the trouble to do","わざわざ［労を惜しまず］…する","構文","Part4 (601-800)",""],["leave nothing to be desired","申し分ない","構文","Part4 (601-800)",""],["in order/so as to do","…するために","構文","Part4 (601-800)",""],["in that …","…の点で、…のゆえに","構文","Part4 (601-800)",""],["as/so long as …","(条件・時間的限度)…である限り","構文","Part4 (601-800)",""],["see (to it) that …","…するように取り計らう［気をつける］","構文","Part4 (601-800)",""],["so that ～ can do","～が…できるように","構文","Part4 (601-800)",""],["by the time …","…までに(は)","構文","Part4 (601-800)",""],["～, so (that) …","～だ、その結果…だ","構文","Part4 (601-800)",""],["now that …","…である以上、今はもう…なので","構文","Part4 (601-800)",""],["in case …","［主に米］もし…ならば／［主に英］…するといけないから、…に備えて","構文","Part4 (601-800)",""],["given (that) …","…を考慮すれば、…なので","構文","Part4 (601-800)",""],["even as …","まさに…するときに","構文","Part4 (601-800)",""],["if any","もしあるとしても、もしあれば","構文","Part4 (601-800)",""],["on (the) condition (that) …","…という条件で、…ならば","構文","Part4 (601-800)",""],["lest ～ (should) …","～が…しないように、～が…するといけないから","構文","Part4 (601-800)",""],["what with A and B","AやらBやらで","構文","Part4 (601-800)",""],["A, and B at that","Aだ、その上Bでもある","構文","Part4 (601-800)",""],["inasmuch/in as much as …","…だから","構文","Part4 (601-800)",""],["just about","ほぼ、かろうじて","会話・口語","Part4 (601-800)",""],["go ahead","先に行く、(ためらわず)進む","会話・口語","Part4 (601-800)",""],["check out ～","(魅力的なので)～を見てみる、～を調査［点検］する／(図書館などから)～を借り出す","会話・口語","Part4 (601-800)",""],["hold on","持ちこたえる、頑張る／待つ、電話を切らずにいる／しっかりつかむ","会話・口語","Part4 (601-800)",""],["hang up ～","(電話を)切る、(衣服など)を掛ける、～を中断する","会話・口語","Part4 (601-800)",""],["give ～ a try","～を試してみる","会話・口語","Part4 (601-800)",""],["give ～ a hand","～に手を貸す","会話・口語","Part4 (601-800)",""],["call back ～","～に折り返し電話する、～に電話をかけ直す、～を呼び戻す","会話・口語","Part4 (601-800)",""],["from scratch","最初から","会話・口語","Part4 (601-800)",""],["see ～ off","～を見送る","会話・口語","Part4 (601-800)",""],["hold one's breath","息を止める、(期待して)息をひそめて待つ","会話・口語","Part4 (601-800)",""],["at/behind the wheel","(車・船などを)運転して","会話・口語","Part4 (601-800)",""],["having said that","そうは言ったものの","会話・口語","Part4 (601-800)",""],["on the dot","(口語で)時間ちょうどに、きっかりに","会話・口語","Part4 (601-800)",""],["ask ～ a favor","～にお願いをする［頼む］","会話・口語","Part4 (601-800)",""],["drive at ～","(whatを目的語に)～のつもりである","会話・口語","Part4 (601-800)",""],["lose (one's) face","面目を失う","会話・口語","Part4 (601-800)",""],["before one knows it","あっという間に","会話・口語","Part4 (601-800)",""],["stick around/about","(口語で)(帰らずに)そこらで待つ","会話・口語","Part4 (601-800)",""],["call it a day","その日の仕事を終える","会話・口語","Part4 (601-800)",""],["have (a) good command of ～","(外国語など)を自由に使いこなす力がある","会話・口語","Part4 (601-800)",""],["keep one's fingers crossed","(幸運［成功］を)祈る","会話・口語","Part4 (601-800)",""],["pay a visit (to ～)","(～を)訪問する","会話・口語","Part4 (601-800)",""],["serve ～ right","～にとって当然の報いである","会話・口語","Part4 (601-800)",""],["go to the polls","投票に行く","会話・口語","Part4 (601-800)",""],["take office","(公職に)就任する","会話・口語","Part5 (801-1000)",""],["turn a blind eye to ～","～を見て見ぬふりをする","会話・口語","Part5 (801-1000)",""],["last but not least","最後になったが","会話・口語","Part5 (801-1000)",""],["know ～ by sight","～の顔を(見て)知っている","会話・口語","Part5 (801-1000)",""],["pull ～'s leg","(口語で)～をからかう［かつぐ］","会話・口語","Part5 (801-1000)",""],["the bottom line","(口語で)要点、(決算書の最下行の)数字、最終結果","会話・口語","Part5 (801-1000)",""],["have/take a look (at ～)","(～を)見る","会話・口語","Part5 (801-1000)",""],["What ～ like?","～はどんなものか","会話・口語","Part5 (801-1000)",""],["What ～ for?","どうして～か、何の目的で～か","会話・口語","Part5 (801-1000)",""],["have no idea","見当がつかない","会話・口語","Part5 (801-1000)",""],["could use ～","(口語で)～があればありがたい、～が欲しい","会話・口語","Part5 (801-1000)",""],["How come SV?","どうして…か","会話・口語","Part5 (801-1000)","言い換え: Why (...)?"],["take one's time","(時間をかけて)ゆっくりやる、自分のペースでやる","会話・口語","Part5 (801-1000)",""],["take it easy","のんびり構える","会話・口語","Part5 (801-1000)",""],["My pleasure.","(お礼の言葉に対して)どういたしまして","会話・口語","Part5 (801-1000)",""],["make oneself understood","自分の言うことを相手に分からせる","会話・口語","Part5 (801-1000)",""],["see much of ～","～によく会う","会話・口語","Part5 (801-1000)",""],["think again","考え直す、考えを変える","会話・口語","Part5 (801-1000)",""],["help oneself to ～","～を自由に取る","会話・口語","Part5 (801-1000)",""],["I'm afraid not.","残念ながらそうではないようです","会話・口語","Part5 (801-1000)",""],["treat A to B","A(人)にB(食事など)をおごる","会話・口語","Part5 (801-1000)",""],["be fed up with ～","～にうんざりしている","be動詞句","Part5 (801-1000)",""],["come to think of it","考えてみると、そういえば","会話・口語","Part5 (801-1000)",""],["think much/highly of ～","～を高く評価する、～を尊敬［尊重］する","会話・口語","Part5 (801-1000)",""],["Legend has it (that) …","伝説によると…ということだ","会話・口語","Part5 (801-1000)",""],["Here we are.","さあ着いた","会話・口語","Part5 (801-1000)",""],["hit it off (with ～)","(人と)仲良くなる［意気投合する］","会話・口語","Part5 (801-1000)",""],["watch one's step","足元［言動］に注意する","会話・口語","Part5 (801-1000)",""],["give one's regards to ～","(伝言・手紙などで)～によろしくと伝える","会話・口語","Part5 (801-1000)",""],["You're kidding (me).","冗談でしょう、まさか","会話・口語","Part5 (801-1000)",""],["be susceptible to ～","～の影響を受けやすい、～に感染しやすい","be動詞句","Part5 (801-1000)",""],["be at odds (with ～)","(～と)食い違っている、(～と)反目し合っている","be動詞句","Part5 (801-1000)",""],["be committed to ～","～に献身する、～と固く約束する［誓う］","be動詞句","Part5 (801-1000)",""],["be here to stay","定着している","be動詞句","Part5 (801-1000)",""],["be liable to do/to ～","…しがちである／～にかかりやすい","be動詞句","Part5 (801-1000)",""],["be intent on/upon ～","～に懸命［熱心］である","be動詞句","Part5 (801-1000)",""],["be no match for ～","とても～にはかなわない","be動詞句","Part5 (801-1000)",""],["be vulnerable to ～","(病気・誘惑など)に弱い、(非難・攻撃など)を受けやすい","be動詞句","Part5 (801-1000)",""],["be eligible for ～","～の資格がある","be動詞句","Part5 (801-1000)",""],["be worth doing","…する価値がある","be動詞句","Part5 (801-1000)",""],["be out to do","…しようと狙っている","be動詞句","Part5 (801-1000)",""],["be all ears","一心に耳を傾けている","be動詞句","Part5 (801-1000)",""],["be beside oneself (with ～)","(～で)我を忘れる、(～に)夢中である","be動詞句","Part5 (801-1000)",""],["be cut out to be ～","～に向いている［適している］","be動詞句","Part5 (801-1000)",""],["be (all) the rage","(大)流行している","be動詞句","Part5 (801-1000)",""],["account for ～","～の説明となる、～の理由を説明する／(割合など)を占める","動詞句","Part5 (801-1000)",""],["allow for ～","～を可能にする、～を考慮に入れる","動詞句","Part5 (801-1000)",""],["settle for ～","(不十分ながら)～で我慢する","動詞句","Part5 (801-1000)",""],["yearn for ～","～を恋しがる、～にあこがれる","動詞句","Part5 (801-1000)",""],["count for ～","～の価値［重要性］を持つ","動詞句","Part5 (801-1000)",""],["cope with ～","～をうまく処理する、～に対処する","動詞句","Part5 (801-1000)",""],["coincide with ～","～と一致する、～と同時に起こる","動詞句","Part5 (801-1000)",""],["comply with ～","(規則・命令など)に従う［応じる］","動詞句","Part5 (801-1000)",""],["dispense with ～","～なしですます","動詞句","Part5 (801-1000)",""],["attend to ～","～を処理する、～に注意を払う、～の世話をする","動詞句","Part5 (801-1000)",""],["aspire to ～","～を熱望する","動詞句","Part5 (801-1000)",""],["submit to ～","～に屈する［服従する］","動詞句","Part5 (801-1000)",""],["consent to ～","～に同意する","動詞句","Part5 (801-1000)",""],["deal in ～","(商品)を取り扱う、(仕事など)に従事する","動詞句","Part5 (801-1000)",""],["persist in ～","～に固執する、～をやり通す","動詞句","Part5 (801-1000)",""],["indulge in ～","思う存分～をする、(快楽など)にふける","動詞句","Part5 (801-1000)",""],["embark on/upon ～","(事業・計画など)に乗り出す、～を始める","動詞句","Part5 (801-1000)",""],["dwell on/upon ～","～を詳しく述べる［書く］／～をくよくよ［つくづく］考える、～にこだわる","動詞句","Part5 (801-1000)",""],["tell on/upon ～","～に(悪く)影響する、～にこたえる","動詞句","Part5 (801-1000)",""],["refrain from ～","～を慎む","動詞句","Part5 (801-1000)",""],["discriminate against ～","～を差別する","動詞句","Part5 (801-1000)",""],["abide by ～","(法など)に従う、(約束など)を守る","動詞句","Part5 (801-1000)",""],["work out ～","(問題などが)うまくいく、～を計画する、～を解決する、～の答えを出す／運動する","動詞句","Part5 (801-1000)",""],["rule out ～","(可能性など)を排除する、～を認めない","動詞句","Part5 (801-1000)",""],["single out ～","～を(1つだけ)選び出す","動詞句","Part5 (801-1000)",""],["pass out","気絶する、酔いつぶれる","動詞句","Part5 (801-1000)",""],["miss out on ～","(好機など)を逃す、～を取り逃す","動詞句","Part5 (801-1000)",""],["wind up ～","～を終わりにする、終わる","動詞句","Part5 (801-1000)",""],["pull up ～","～を引き抜く［引き上げる］、(いすなど)を引き寄せる／(車などが)止まる、(車など)を止める","動詞句","Part5 (801-1000)",""],["throw up ～","～をさっと上げる、～を投げ上げる／(食べた物を)吐く、～を吐く","動詞句","Part5 (801-1000)",""],["round up ～","～を寄せ集める、～を検挙［逮捕］する","動詞句","Part5 (801-1000)",""],["catch on","(ファッション・考えなどが)人気が出る［流行する］／理解する、気づく","動詞句","Part5 (801-1000)",""],["get away with ～","(罰を受けずに)～をうまくやる／～を持ち逃げする","動詞句","Part5 (801-1000)",""],["shy away (from ～)","(～を)避ける［敬遠する］","動詞句","Part5 (801-1000)",""],["hang around/about/round","ぶらつく、付き合う","動詞句","Part5 (801-1000)",""],["get down to ～","(仕事・問題など)に本気で取り掛かる","動詞句","Part5 (801-1000)",""],["let down ～","～を失望させる","動詞句","Part5 (801-1000)",""],["pull off ～","［口語で］(困難なこと)をやってのける","動詞句","Part5 (801-1000)",""],["follow through (on/with ～)","(～を)やり遂げる","動詞句","Part5 (801-1000)",""],["find oneself ～","(気がつくと)～にいる［～である］","動詞句","Part5 (801-1000)",""],["make do (with ～)","(代用品などで)間に合わせる","動詞句","Part5 (801-1000)",""],["make good ～","成功する／(約束など)を果たす、(損害など)を償う","動詞句","Part5 (801-1000)",""],["make (both) ends meet","収入内でやりくりする","動詞句","Part5 (801-1000)",""],["make believe (that …)","(…という)ふりをする","動詞句","Part5 (801-1000)",""],["take ～ for granted","～を当然のことと思う","動詞句","Part5 (801-1000)",""],["take ～ into account","～を考慮に入れる","動詞句","Part5 (801-1000)",""],["take hold of ～","～をつかむ、～を捕まえる","動詞句","Part5 (801-1000)",""],["take notice (of ～)","(～に)注目する、(～に)気づく","動詞句","Part5 (801-1000)",""],["take effect","(法律などが)施行［実施］される／(薬などが)効く","動詞句","Part5 (801-1000)",""],["take pains","骨を折る、努力する","動詞句","Part5 (801-1000)",""],["keep track of ～","(記録するなどして)～を把握する、～の跡をたどる","動詞句","Part5 (801-1000)",""],["keep ～ company","(人)と一緒にいる、(人)の相手をする、(話など)に付き合う","動詞句","Part5 (801-1000)",""],["keep abreast of/with ～","(時勢など)に遅れずついて行く","動詞句","Part5 (801-1000)",""],["let go of ～","～を手放す","動詞句","Part5 (801-1000)",""],["live up to ～","(期待など)に添う［恥じない行動をする］、(義務など)を果たす","動詞句","Part5 (801-1000)",""],["look ～ in the eye(s)","～の目を正視する","動詞句","Part5 (801-1000)",""],["hold true","当てはまる、有効である","動詞句","Part5 (801-1000)",""],["come to terms with ～","～と折り合いがつく、(あきらめて)～を受け入れる","動詞句","Part5 (801-1000)",""],["come to light","明るみに出る、現れる","動詞句","Part5 (801-1000)",""],["come of age","(法律的に)成人になる","動詞句","Part5 (801-1000)",""],["come in handy","役に立つ","動詞句","Part5 (801-1000)",""],["fall short of ～","(目標・基準など)に達しない","動詞句","Part5 (801-1000)",""],["go a long way to do","…するのに大いに役立つ","動詞句","Part5 (801-1000)",""],["pave the way for/to ～","～への準備をする［道を開く］","動詞句","Part5 (801-1000)",""],["put ～ to use","～を利用する","動詞句","Part5 (801-1000)",""],["stand to reason","もっともである、理屈に合う","動詞句","Part5 (801-1000)",""],["see/do the sights (of ～)","(～の)観光をする","動詞句","Part5 (801-1000)",""],["read between the lines","行間を読む、真意をつかむ","動詞句","Part5 (801-1000)",""],["follow suit","人のまねをする、先例にならう","動詞句","Part5 (801-1000)",""],["play a joke on ～","～に(悪意のない)いたずらをする","動詞句","Part5 (801-1000)",""],["get on ～'s nerves","～の神経にさわる","動詞句","Part5 (801-1000)",""],["get/have the better of ～","～に勝つ、～を出し抜く","動詞句","Part5 (801-1000)",""],["get/be even with ～","(人)に仕返しをする［恨みを晴らす］","動詞句","Part5 (801-1000)",""],["hold/keep ～ in check","～を抑える［食い止める］","動詞句","Part5 (801-1000)",""],["have an eye for ～","～に対する眼識［鑑識力］がある","動詞句","Part5 (801-1000)",""],["have ～ on one's mind","～を気にしている［心配している］","動詞句","Part5 (801-1000)",""],["have yet to do","まだ…していない、これから…しなければならない","動詞句","Part5 (801-1000)",""],["dare to do","思い切って［あえて］…する","動詞句","Part5 (801-1000)",""],["impose A on/upon B","AをBに課す［押しつける］","動詞句","Part5 (801-1000)",""],["ascribe A to B","AをBのせいにする","動詞句","Part5 (801-1000)",""],["bring A home to B","A(ある事柄)をB(人)に痛感させる","動詞句","Part5 (801-1000)",""],["a variety of ～","(同一種類のもので)いろいろ［さまざま］な～／～の種［1つの型］","副詞・形容詞句","Part5 (801-1000)",""],["a handful of ～","一握りの～、少数［量］の～","副詞・形容詞句","Part5 (801-1000)",""],["a host of ～","多数の～","副詞・形容詞句","Part5 (801-1000)",""],["scores of ～","多数の～","副詞・形容詞句","Part5 (801-1000)",""],["many a/an ～","多くの～、あまたの～","副詞・形容詞句","Part5 (801-1000)",""],["quite a few ～","かなりの数の～","副詞・形容詞句","Part5 (801-1000)",""],["all manner of ～","あらゆる種類の～","副詞・形容詞句","Part5 (801-1000)",""],["(all) on one's own","(すべて)自分1人で、(すべて)独力で","副詞・形容詞句","Part5 (801-1000)",""],["at issue","問題の、論争中の［で］","副詞・形容詞句","Part5 (801-1000)",""],["at ～'s disposal","(人)の自由になって［使えて］","副詞・形容詞句","Part5 (801-1000)",""],["at stake","危うくなった［て］、賭けられた［て］","副詞・形容詞句","Part5 (801-1000)",""],["(enough) ～ to go around","全員に行き渡るだけの～","副詞・形容詞句","Part5 (801-1000)",""],["every other ～","1つおきの～、～おきに／残りのすべての～","副詞・形容詞句","Part5 (801-1000)",""],["for a rainy day","(将来)まさかの時［緊急時］に備えて","副詞・形容詞句","Part5 (801-1000)",""],["in earnest","本格的に、熱心に","副詞・形容詞句","Part5 (801-1000)",""],["in (good) shape","調子が良くて","副詞・形容詞句","Part5 (801-1000)",""],["in store (for ～)","(～のために)用意して、(～の身に)降りかかろうとして","副詞・形容詞句","Part5 (801-1000)",""],["in the works","準備［計画・進行］中で","副詞・形容詞句","Part5 (801-1000)",""],["nothing short of ～","まさしく～(の)","副詞・形容詞句","Part5 (801-1000)",""],["～ of one's own","自分自身の～","副詞・形容詞句","Part5 (801-1000)",""],["of one's (own) doing","(人)が…した","副詞・形容詞句","Part5 (801-1000)",""],["on the move","(忙しく)移動中の［で］、活躍中の［で］","副詞・形容詞句","Part5 (801-1000)",""],["on the ～ side","～気味で［の］","副詞・形容詞句","Part5 (801-1000)",""],["out of hand","手に負えない／即座に","副詞・形容詞句","Part5 (801-1000)",""],["out of the question","あり得ない、不可能で","副詞・形容詞句","Part5 (801-1000)",""],["per capita","一人当たりの［で］","副詞・形容詞句","Part5 (801-1000)",""],["right as rain","すっかり健康［正常］で","副詞・形容詞句","Part5 (801-1000)",""],["second to none","誰［何］にも劣らない","副詞・形容詞句","Part5 (801-1000)",""],["something of a ～","ちょっとした～、ある程度の～","副詞・形容詞句","Part5 (801-1000)",""],["upward(s) of ～","～以上(の)","副詞・形容詞句","Part5 (801-1000)",""],["regardless of ～","～に(も)かかわらず、～に関係なく","前置詞句","Part5 (801-1000)",""],["in accordance with ～","～に従って、～に応じて","前置詞句","Part5 (801-1000)",""],["in proportion to ～","～に比例して","前置詞句","Part5 (801-1000)",""],["in the wake of ～","～の通過後［跡］に、～の結果として","前置詞句","Part5 (801-1000)",""],["as of ～","～現在で、～の時点で","前置詞句","Part5 (801-1000)",""],["but for ～","～がないならば","前置詞句","Part5 (801-1000)",""],["on ～ terms with …","…と～の関係［間柄］で","前置詞句","Part5 (801-1000)",""],["on the verge of ～","～をしそうで、～の瀬戸際で","前置詞句","Part5 (801-1000)",""],["within walking distance of ～","～から歩いて行けるところに","前置詞句","Part5 (801-1000)",""],["to the effect that …","…という趣旨の［で］","前置詞句","Part5 (801-1000)",""],["a case in point","好例、適例","副詞・形容詞句","Part5 (801-1000)",""],["the pros and cons","賛否両論","副詞・形容詞句","Part5 (801-1000)",""],["a white elephant","無用の長物","副詞・形容詞句","Part5 (801-1000)",""],["the elephant in the room","誰も触れたがらない話題","副詞・形容詞句","Part5 (801-1000)",""],["part and parcel (of ～)","(～の)不可分の要素、(～の)最重要部分","副詞・形容詞句","Part5 (801-1000)",""],["all along","最初からずっと","副詞・形容詞句","Part5 (801-1000)",""],["all too","とても、非常に","副詞・形容詞句","Part5 (801-1000)",""],["as such","そういうものとして、それ自体では","副詞・形容詞句","Part5 (801-1000)",""],["(at) first hand","直接に、じかに","副詞・形容詞句","Part5 (801-1000)",""],["at ～'s convenience","～の都合の良いときに","副詞・形容詞句","Part5 (801-1000)",""],["at/on short notice","急に、即座に","副詞・形容詞句","Part5 (801-1000)",""],["at will","思いのままに、随意に","副詞・形容詞句","Part5 (801-1000)",""],["by and large","概して","副詞・形容詞句","Part5 (801-1000)",""],["down the road","(口語で)やがては、将来は","副詞・形容詞句","Part5 (801-1000)",""],["early on","早い時期に、早くから","副詞・形容詞句","Part5 (801-1000)",""],["for a change","気分転換に、たまには","副詞・形容詞句","Part5 (801-1000)",""],["for all I know","よくは知らないが、たぶん","副詞・形容詞句","Part5 (801-1000)",""],["for nothing","無料で／無駄に","副詞・形容詞句","Part5 (801-1000)",""],["if anything","どちらかと言えば、もしあるとしても","副詞・形容詞句","Part5 (801-1000)",""],["in a row","連続して","副詞・形容詞句","Part5 (801-1000)",""],["in person","(代理人でなく)じかに、自ら","副詞・形容詞句","Part5 (801-1000)",""],["in retrospect","(過去を)振り返って(みて)","副詞・形容詞句","Part5 (801-1000)",""],["more often than not","普通は、たいてい","副詞・形容詞句","Part5 (801-1000)",""],["on second thought","考え直してみると","副詞・形容詞句","Part5 (801-1000)",""],["on the face of it","見たところは、表面上は","副詞・形容詞句","Part5 (801-1000)",""],["on the spot","その場で、即座に／(口語で)窮地に立って、困って","副詞・形容詞句","Part5 (801-1000)",""],["once (and) for all","きっぱりと、これを最後に","副詞・形容詞句","Part5 (801-1000)",""],["one of these days","そのうちに","副詞・形容詞句","Part5 (801-1000)",""],["once upon a time","昔々","副詞・形容詞句","Part5 (801-1000)",""],["only too","(glad, happy, pleasedなどの前で)とても、大いに／遺憾［残念］ながら","副詞・形容詞句","Part5 (801-1000)",""],["sort/kind of ～","ちょっと、なんとなく","副詞・形容詞句","Part5 (801-1000)",""],["such as it is","大したものではないが、こんな程度のものだが","副詞・形容詞句","Part5 (801-1000)",""],["the other way around/round/about","逆に、あべこべに","副詞・形容詞句","Part5 (801-1000)",""],["to date","現在まで(のところ)","副詞・形容詞句","Part5 (801-1000)",""]];
+      const DEFAULT_WORDS = COMPACT_WORDS.map((row, idx) => ({
+        id: 'i_' + String(idx + 1).padStart(4, '0'),
+        word: row[0],
+        meaning: row[1],
+        pos: row[2],
+        tag: row[3],
+        note: row[4] || ''
+      }));
+
+      const STORAGE_KEY = 'idiom_master_target1000_v1';
+
+      // ==========================================
+      // 2. State & Persistence (Safe localStorage)
+      // ==========================================
+      function createDefaultState() {
+        return {
+          version: 1,
+          words: DEFAULT_WORDS.map(w => ({ ...w })),
+          reviewMap: {}, // { [wordId]: { addedAt: number } }
+          stats: {},     // { [wordId]: { attempts: number, correct: number, wrongCount: number, lastStudiedAt: number } }
+          quizSession: null, // active quiz progress
+          prefs: {
+            showPosInQuiz: true
+          }
+        };
+      }
+
+      let state = loadState();
+
+      // Ephemeral UI State
+      const ui = {
+        tab: 'home', // 'home' | 'quiz' | 'quizResult' | 'flashcard' | 'review' | 'manage'
+        homeTarget: 'all', // 'all' | 'tag' | 'unstudied' | 'review'
+        homeTag: '',
+        homeCount: 10, // 10 | 20 | 50 | 0 (0 = all)
+        lastResult: null,
+
+        // Flashcard UI state
+        fcTarget: 'all',
+        fcTag: '',
+        fcShuffle: false,
+        fcDeck: [],
+        fcIndex: 0,
+        fcFlipped: false,
+
+        // Review UI state
+        reviewSubTab: 'list', // 'list' | 'browse'
+        reviewSort: 'wrongDesc', // 'wrongDesc' | 'addedDesc' | 'alpha'
+        reviewBrowseQuery: '',
+        reviewBrowseTag: '',
+        reviewBrowseLimit: 50,
+        geminiCopyMode: 'all', // 'all' | 'random20' | 'random10' | 'topWrong20'
+        showGeminiPreview: false,
+
+        // Manage UI state
+        manageSubTab: 'list', // 'list' | 'bulk' | 'backup'
+        manageQuery: '',
+        manageTag: '',
+        manageLimit: 50,
+        bulkFormat: 'csv', // 'csv' | 'json'
+        bulkDuplicate: 'skip', // 'skip' | 'overwrite'
+        bulkText: ''
+      };
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.words)) return createDefaultState();
+          return {
+            version: 1,
+            words: parsed.words,
+            reviewMap: parsed.reviewMap && typeof parsed.reviewMap === 'object' ? parsed.reviewMap : {},
+            stats: parsed.stats && typeof parsed.stats === 'object' ? parsed.stats : {},
+            quizSession: parsed.quizSession || null,
+            prefs: {
+              showPosInQuiz: parsed.prefs && typeof parsed.prefs.showPosInQuiz === 'boolean' ? parsed.prefs.showPosInQuiz : true
+            }
+          };
+        } catch (e) {
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Storage blocked or quota exceeded; keep running in memory
+        }
+      }
+
+      // ==========================================
+      // 3. Utilities (Audio, Toast, Clipboard, Modal, Helpers)
+      // ==========================================
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function generateId() {
+        return 'w_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function getWordById(id) {
+        return state.words.find(w => w.id === id) || null;
+      }
+
+      function getAllTags() {
+        const list = [];
+        const seen = new Set();
+        state.words.forEach(w => {
+          const t = (w.tag || '').trim();
+          if (t && !seen.has(t)) {
+            seen.add(t);
+            list.push(t);
+          }
+        });
+        return list;
+      }
+
+      function matchesTagFilter(wordObj, tagFilter) {
+        if (!tagFilter) return true;
+        const t = (wordObj.tag || '').trim();
+        if (tagFilter === '__PART1_3__') {
+          return t.startsWith('Part1') || t.startsWith('Part2') || t.startsWith('Part3');
+        }
+        return t === tagFilter;
+      }
+
+      function isInReview(wordId) {
+        return Boolean(state.reviewMap[wordId]);
+      }
+
+      function getWrongCount(wordId) {
+        return (state.stats[wordId] && state.stats[wordId].wrongCount) || 0;
+      }
+
+      function getAttempts(wordId) {
+        return (state.stats[wordId] && state.stats[wordId].attempts) || 0;
+      }
+
+      function getReviewWords() {
+        return state.words.filter(w => Boolean(state.reviewMap[w.id]));
+      }
+
+      function addToReview(wordId) {
+        if (!state.reviewMap[wordId]) {
+          state.reviewMap[wordId] = { addedAt: Date.now() };
+        }
+      }
+
+      function removeFromReview(wordId) {
+        delete state.reviewMap[wordId];
+      }
+
+      function toggleReview(wordId) {
+        if (isInReview(wordId)) {
+          removeFromReview(wordId);
+          saveState();
+          return false;
+        } else {
+          addToReview(wordId);
+          saveState();
+          return true;
+        }
+      }
+
+      function showToast(msg, type) {
+        const wrap = document.getElementById('toast-wrap');
+        const el = document.createElement('div');
+        el.className = 'toast' + (type ? ' ' + type : '');
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.2s ease';
+          setTimeout(() => el.remove(), 220);
+        }, 2300);
+      }
+
+      function speakWord(text, btnEl) {
+        if (!text) return;
+        try {
+          if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+            showToast('このブラウザでは音声再生に対応していません', 'error');
+            return;
+          }
+          window.speechSynthesis.cancel();
+          const cleanedText = String(text)
+            .replace(/[～〜…]/g, ' ')
+            .replace(/\([^)]*\)/g, ' ')
+            .replace(/\s*\/\s*/g, ' or ')
+            .replace(/\s+/g, ' ')
+            .trim() || text;
+          const utter = new SpeechSynthesisUtterance(cleanedText);
+          utter.lang = 'en-US';
+          utter.rate = 0.95;
+          if (btnEl) {
+            btnEl.classList.add('speaking');
+            utter.onend = () => btnEl.classList.remove('speaking');
+            utter.onerror = () => btnEl.classList.remove('speaking');
+          }
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          if (btnEl) btnEl.classList.remove('speaking');
+          showToast('音声再生を開始できませんでした', 'error');
+        }
+      }
+
+      function copyToClipboard(text, successMsg) {
+        const fallback = () => {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (ok) {
+              showToast(successMsg || 'クリップボードにコピーしました', 'success');
+            } else {
+              showToast('コピーに失敗しました', 'error');
+            }
+          } catch (err) {
+            showToast('コピーに失敗しました', 'error');
+          }
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(successMsg || 'クリップボードにコピーしました', 'success'))
+            .catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      // In-page Modal
+      const modalBackdrop = document.getElementById('modal-backdrop');
+      const modalPanel = document.getElementById('modal-panel');
+
+      function openModal(html, onBind) {
+        modalPanel.innerHTML = html;
+        modalBackdrop.classList.remove('hidden');
+        if (onBind) onBind(modalPanel);
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.add('hidden');
+        modalPanel.innerHTML = '';
+      }
+
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      function openConfirmModal({ title, message, confirmLabel, danger, onConfirm }) {
+        openModal(`
+          <h3 class="modal-title">${escapeHtml(title)}</h3>
+          <p class="helper-text" style="font-size:14px; color:var(--text-sub); margin:0;">${escapeHtml(message)}</p>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline flex-1" data-modal-cancel>キャンセル</button>
+            <button type="button" class="btn ${danger ? 'btn-danger' : 'btn-primary'} flex-1" data-modal-ok>${escapeHtml(confirmLabel || '実行する')}</button>
+          </div>
+        `, (panel) => {
+          panel.querySelector('[data-modal-cancel]').addEventListener('click', closeModal);
+          panel.querySelector('[data-modal-ok]').addEventListener('click', () => {
+            closeModal();
+            onConfirm();
+          });
+        });
+      }
+
+      const ICON_AUDIO = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+      const ICON_STAR_FILLED = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+      const ICON_STAR_OUTLINE = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+      const ICON_EDIT = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
+      const ICON_TRASH = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`;
+
+      // ==========================================
+      // 4. Quiz Logic (Hidden 4-Choice + Same-POS Dummy Generation)
+      // ==========================================
+      function generateChoices(targetWord) {
+        const others = state.words.filter(w => w.id !== targetWord.id && w.meaning.trim() !== targetWord.meaning.trim());
+        const samePos = others.filter(w => w.pos && targetWord.pos && w.pos.trim() === targetWord.pos.trim());
+        const diffPos = others.filter(w => !(w.pos && targetWord.pos && w.pos.trim() === targetWord.pos.trim()));
+
+        const picked = [];
+        const seenMeanings = new Set([targetWord.meaning.trim()]);
+
+        const pullFrom = (pool) => {
+          const shuffled = shuffleArray(pool);
+          for (const item of shuffled) {
+            if (picked.length >= 3) break;
+            const m = item.meaning.trim();
+            if (!seenMeanings.has(m)) {
+              seenMeanings.add(m);
+              picked.push({ wordId: item.id, meaning: item.meaning, isCorrect: false });
+            }
+          }
+        };
+
+        // Prioritize same POS when enough candidates exist
+        pullFrom(samePos);
+        if (picked.length < 3) {
+          pullFrom(diffPos);
+        }
+
+        const allChoices = [
+          { wordId: targetWord.id, meaning: targetWord.meaning, isCorrect: true },
+          ...picked
+        ];
+        return shuffleArray(allChoices);
+      }
+
+      function getTargetPool(target, tag) {
+        if (target === 'all') return state.words.slice();
+        if (target === 'tag') return state.words.filter(w => matchesTagFilter(w, tag));
+        if (target === 'review') return getReviewWords();
+        if (target === 'unstudied') {
+          const unstudied = state.words.filter(w => getAttempts(w.id) === 0);
+          const studied = state.words.filter(w => getAttempts(w.id) > 0);
+          return [...shuffleArray(unstudied), ...shuffleArray(studied)];
+        }
+        return state.words.slice();
+      }
+
+      function startQuiz(target, tag, count, customWordIds) {
+        let queueIds = [];
+        let targetLabel = '';
+
+        if (Array.isArray(customWordIds) && customWordIds.length > 0) {
+          queueIds = shuffleArray(customWordIds);
+          targetLabel = '間違えた問題の復習';
+        } else {
+          let pool = getTargetPool(target, tag);
+          if (pool.length === 0) {
+            showToast('出題対象の単語がありません', 'error');
+            return;
+          }
+          if (target !== 'unstudied') {
+            pool = shuffleArray(pool);
+          }
+          const limit = count === 0 ? pool.length : Math.min(count, pool.length);
+          queueIds = pool.slice(0, limit).map(w => w.id);
+
+          const labelMap = {
+            all: '全単語',
+            tag: tag === '__PART1_3__' ? 'Part1-3 (1-600)' : `タグ: ${tag}`,
+            unstudied: '未出題優先',
+            review: '復習リストのみ'
+          };
+          targetLabel = labelMap[target] || '全単語';
+        }
+
+        const firstWord = getWordById(queueIds[0]);
+        state.quizSession = {
+          targetLabel,
+          queue: queueIds,
+          currentIndex: 0,
+          results: [],
+          currentChoices: generateChoices(firstWord),
+          revealed: false,
+          answered: false,
+          selectedIdx: null,
+          choseDontKnow: false,
+          isCorrect: false,
+          startedAt: Date.now()
+        };
+        saveState();
+        ui.tab = 'quiz';
+        render();
+      }
+
+      function resumeQuiz() {
+        const s = state.quizSession;
+        if (!s || !Array.isArray(s.queue) || s.currentIndex >= s.queue.length) {
+          state.quizSession = null;
+          saveState();
+          render();
+          return;
+        }
+        // Ensure current word still exists (in case deleted)
+        while (s.currentIndex < s.queue.length && !getWordById(s.queue[s.currentIndex])) {
+          s.currentIndex++;
+        }
+        if (s.currentIndex >= s.queue.length) {
+          state.quizSession = null;
+          saveState();
+          showToast('前回の演習データは完了済みでした');
+          render();
+          return;
+        }
+        if (!s.currentChoices || s.currentChoices.length === 0) {
+          s.currentChoices = generateChoices(getWordById(s.queue[s.currentIndex]));
+        }
+        saveState();
+        ui.tab = 'quiz';
+        render();
+      }
+
+      function recordAnswer(wordId, isCorrect, choseDontKnow, selectedIdx) {
+        const s = state.quizSession;
+        if (!s || s.answered) return;
+
+        s.answered = true;
+        s.revealed = true;
+        s.isCorrect = isCorrect;
+        s.choseDontKnow = Boolean(choseDontKnow);
+        s.selectedIdx = selectedIdx;
+
+        // Update stats
+        if (!state.stats[wordId]) {
+          state.stats[wordId] = { attempts: 0, correct: 0, wrongCount: 0, lastStudiedAt: 0 };
+        }
+        state.stats[wordId].attempts += 1;
+        state.stats[wordId].lastStudiedAt = Date.now();
+        if (isCorrect) {
+          state.stats[wordId].correct += 1;
+        } else {
+          state.stats[wordId].wrongCount += 1;
+          addToReview(wordId); // Auto-add to review list on wrong or "Don't know"
+        }
+
+        s.results.push({
+          wordId,
+          isCorrect,
+          choseDontKnow: Boolean(choseDontKnow)
+        });
+
+        saveState();
+        render();
+      }
+
+      function nextQuizQuestion() {
+        const s = state.quizSession;
+        if (!s) return;
+        s.currentIndex += 1;
+
+        while (s.currentIndex < s.queue.length && !getWordById(s.queue[s.currentIndex])) {
+          s.currentIndex++;
+        }
+
+        if (s.currentIndex >= s.queue.length) {
+          ui.lastResult = {
+            targetLabel: s.targetLabel,
+            results: s.results.slice()
+          };
+          state.quizSession = null;
+          saveState();
+          ui.tab = 'quizResult';
+          render();
+          return;
+        }
+
+        const nextWord = getWordById(s.queue[s.currentIndex]);
+        s.currentChoices = generateChoices(nextWord);
+        s.revealed = false;
+        s.answered = false;
+        s.selectedIdx = null;
+        s.choseDontKnow = false;
+        s.isCorrect = false;
+        saveState();
+        render();
+      }
+
+      // ==========================================
+      // 5. Flashcard Logic
+      // ==========================================
+      function rebuildFlashcardDeck(resetIndex) {
+        let pool = [];
+        if (ui.fcTarget === 'all') {
+          pool = state.words.slice();
+        } else if (ui.fcTarget === 'tag') {
+          const tags = getAllTags();
+          if (!ui.fcTag || (ui.fcTag !== '__PART1_3__' && !tags.includes(ui.fcTag))) ui.fcTag = tags[0] || '';
+          pool = state.words.filter(w => matchesTagFilter(w, ui.fcTag));
+        } else if (ui.fcTarget === 'review') {
+          pool = getReviewWords();
+        }
+
+        if (ui.fcShuffle) {
+          pool = shuffleArray(pool);
+        }
+
+        ui.fcDeck = pool.map(w => w.id);
+        if (resetIndex || ui.fcIndex >= ui.fcDeck.length) {
+          ui.fcIndex = 0;
+        }
+        ui.fcFlipped = false;
+      }
+
+      function fcStep(delta) {
+        if (ui.fcDeck.length === 0) return;
+        ui.fcIndex = (ui.fcIndex + delta + ui.fcDeck.length) % ui.fcDeck.length;
+        ui.fcFlipped = false;
+        render();
+      }
+
+      // ==========================================
+      // 6. Gemini Descriptive Test Prompt Generator
+      // ==========================================
+      function buildGeminiPrompt(mode) {
+        const reviewWords = getReviewWords();
+        if (reviewWords.length === 0) return '';
+
+        let selected = reviewWords.slice();
+        if (mode === 'random20') {
+          selected = shuffleArray(selected).slice(0, 20);
+        } else if (mode === 'random10') {
+          selected = shuffleArray(selected).slice(0, 10);
+        } else if (mode === 'topWrong20') {
+          selected = selected
+            .sort((a, b) => getWrongCount(b.id) - getWrongCount(a.id))
+            .slice(0, 20);
+        }
+
+        const lines = selected.map((w, idx) => {
+          const posStr = w.pos ? ` (${w.pos})` : '';
+          return `${idx + 1}. ${w.word}${posStr} / 基準訳: ${w.meaning}`;
+        });
+
+        return [
+          '以下の復習リストの英熟語を使って、英→日の記述テストを出題してください。',
+          '【ルール】',
+          '・最初は日本語訳を伏せて、英熟語だけを番号付きで出題してください。',
+          '・私が日本語で回答したら、長文読解に支障がないニュアンスであれば厳しすぎず正解扱いにして採点してください。',
+          '・最後に間違えた熟語と覚え方のポイントをまとめてください。',
+          '',
+          '【対象熟語リスト】',
+          ...lines
+        ].join('\n');
+      }
+
+      // ==========================================
+      // 7. Bulk Import Parser (CSV/TSV & JSON)
+      // ==========================================
+      function parseDelimitedLine(line, delimiter) {
+        const fields = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (inQuotes) {
+            if (ch === '"') {
+              if (line[i + 1] === '"') {
+                cur += '"';
+                i++;
+              } else {
+                inQuotes = false;
+              }
+            } else {
+              cur += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === delimiter) {
+              fields.push(cur.trim());
+              cur = '';
+            } else {
+              cur += ch;
+            }
+          }
+        }
+        fields.push(cur.trim());
+        return fields;
+      }
+
+      function parseBulkInput(rawText, format) {
+        const trimmed = (rawText || '').trim();
+        if (!trimmed) return { items: [], error: 'テキストを入力してください。' };
+
+        if (format === 'json') {
+          try {
+            const parsed = JSON.parse(trimmed);
+            const arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.words) ? parsed.words : null);
+            if (!arr) return { items: [], error: 'JSONは単語オブジェクトの配列形式で入力してください。' };
+            const items = [];
+            for (const row of arr) {
+              if (row && typeof row.word === 'string' && row.word.trim() && typeof row.meaning === 'string' && row.meaning.trim()) {
+                items.push({
+                  word: row.word.trim(),
+                  meaning: row.meaning.trim(),
+                  pos: (row.pos || '').toString().trim(),
+                  tag: (row.tag || '').toString().trim(),
+                  note: (row.note || '').toString().trim()
+                });
+              }
+            }
+            if (items.length === 0) return { items: [], error: '有効な単語データ（word と meaning）が見つかりませんでした。' };
+            return { items, error: null };
+          } catch (e) {
+            return { items: [], error: 'JSONの構文エラーです。カンマやカッコを確認してください。' };
+          }
+        } else {
+          const lines = trimmed.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+          const items = [];
+          for (const line of lines) {
+            // Skip obvious header line
+            if (/^(英単語|word)[\t,]/i.test(line)) continue;
+            const delimiter = line.includes('\t') ? '\t' : ',';
+            const cols = parseDelimitedLine(line, delimiter);
+            if (cols.length >= 2 && cols[0] && cols[1]) {
+              items.push({
+                word: cols[0],
+                meaning: cols[1],
+                pos: cols[2] || '',
+                tag: cols[3] || '',
+                note: cols.slice(4).join(delimiter === ',' ? ', ' : ' ')
+              });
+            }
+          }
+          if (items.length === 0) {
+            return { items: [], error: '「英単語, 意味」の形式で1行以上入力してください（タブ区切り対応）。' };
+          }
+          return { items, error: null };
+        }
+      }
+
+      function executeBulkImport(items, duplicateMode) {
+        let added = 0;
+        let updated = 0;
+        let skipped = 0;
+
+        const existingByLower = new Map();
+        state.words.forEach(w => existingByLower.set(w.word.trim().toLowerCase(), w));
+
+        for (const item of items) {
+          const key = item.word.trim().toLowerCase();
+          const existing = existingByLower.get(key);
+          if (existing) {
+            if (duplicateMode === 'overwrite') {
+              existing.word = item.word;
+              existing.meaning = item.meaning;
+              existing.pos = item.pos;
+              existing.tag = item.tag;
+              existing.note = item.note;
+              updated++;
+            } else {
+              skipped++;
+            }
+          } else {
+            const newWord = {
+              id: generateId(),
+              word: item.word,
+              meaning: item.meaning,
+              pos: item.pos,
+              tag: item.tag,
+              note: item.note
+            };
+            state.words.push(newWord);
+            existingByLower.set(key, newWord);
+            added++;
+          }
+        }
+
+        saveState();
+        return { added, updated, skipped };
+      }
+
+      // ==========================================
+      // 8. Render Views
+      // ==========================================
+      const mainEl = document.getElementById('app-main');
+      const bottomNavEl = document.getElementById('bottom-nav');
+      const headerRightEl = document.getElementById('header-right');
+      const reviewBadgeEl = document.getElementById('nav-review-badge');
+
+      function updateNavUI() {
+        const reviewCount = getReviewWords().length;
+        if (reviewCount > 0) {
+          reviewBadgeEl.textContent = reviewCount > 99 ? '99+' : String(reviewCount);
+          reviewBadgeEl.classList.remove('hidden');
+        } else {
+          reviewBadgeEl.classList.add('hidden');
+        }
+
+        const hideNav = ui.tab === 'quiz';
+        bottomNavEl.classList.toggle('hidden', hideNav);
+        mainEl.classList.toggle('quiz-active', hideNav);
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const targetTab = btn.getAttribute('data-tab');
+          const isActive = (ui.tab === targetTab) || (ui.tab === 'quizResult' && targetTab === 'home');
+          btn.classList.toggle('active', isActive);
+        });
+
+        headerRightEl.innerHTML = '';
+        if (ui.tab === 'quiz' && state.quizSession) {
+          const posOn = state.prefs.showPosInQuiz;
+          headerRightEl.innerHTML = `
+            <button type="button" class="toggle-pill ${posOn ? 'on' : ''}" id="btn-toggle-pos">品詞: ${posOn ? 'ON' : 'OFF'}</button>
+          `;
+          headerRightEl.querySelector('#btn-toggle-pos').addEventListener('click', () => {
+            state.prefs.showPosInQuiz = !state.prefs.showPosInQuiz;
+            saveState();
+            render();
+          });
+        }
+      }
+
+      function render() {
+        updateNavUI();
+        if (ui.tab === 'home') renderHome();
+        else if (ui.tab === 'quiz') renderQuiz();
+        else if (ui.tab === 'quizResult') renderQuizResult();
+        else if (ui.tab === 'flashcard') renderFlashcard();
+        else if (ui.tab === 'review') renderReview();
+        else if (ui.tab === 'manage') renderManage();
+      }
+
+      // ---------- HOME VIEW ----------
+      function renderHome() {
+        const tags = getAllTags();
+        if (!ui.homeTag || (ui.homeTag !== '__PART1_3__' && !tags.includes(ui.homeTag))) ui.homeTag = tags.some(t => t.startsWith('Part1')) && tags.some(t => t.startsWith('Part3')) ? '__PART1_3__' : (tags[0] || '');
+
+        const totalCount = state.words.length;
+        const unstudiedCount = state.words.filter(w => getAttempts(w.id) === 0).length;
+        const reviewCount = getReviewWords().length;
+
+        const hasResume = state.quizSession && Array.isArray(state.quizSession.queue) && state.quizSession.currentIndex < state.quizSession.queue.length;
+        const resumeHtml = hasResume ? `
+          <div class="resume-card">
+            <div class="resume-top">
+              <div>
+                <div class="resume-title">前回の続きから再開できます</div>
+                <div class="resume-meta">${escapeHtml(state.quizSession.targetLabel)} ・ 第 ${state.quizSession.currentIndex + 1} / ${state.quizSession.queue.length} 問目</div>
+              </div>
+              <span class="badge" style="background:rgba(255,255,255,0.2); color:#fff;">途中保存済</span>
+            </div>
+            <div class="resume-actions">
+              <button type="button" class="btn-resume-go" id="btn-resume-quiz">続きから再開する →</button>
+              <button type="button" class="btn-resume-discard" id="btn-discard-quiz">破棄</button>
+            </div>
+          </div>
+        ` : '';
+
+        const poolCount = getTargetPool(ui.homeTarget, ui.homeTag).length;
+        const actualCount = ui.homeCount === 0 ? poolCount : Math.min(ui.homeCount, poolCount);
+
+        mainEl.innerHTML = `
+          ${resumeHtml}
+
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <div class="kpi-num">${totalCount}</div>
+              <div class="kpi-label">登録熟語</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num accent">${unstudiedCount}</div>
+              <div class="kpi-label">未出題</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num amber">${reviewCount}</div>
+              <div class="kpi-label">復習リスト</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-label">
+              <span>1. 出題対象を選ぶ</span>
+              <span>対象: ${poolCount}語</span>
+            </div>
+            <div class="chip-grid" id="home-target-grid">
+              <button type="button" class="chip-btn ${ui.homeTarget === 'all' ? 'selected' : ''}" data-target="all">
+                <span>全熟語</span>
+                <span class="chip-sub">${totalCount}語</span>
+              </button>
+              <button type="button" class="chip-btn ${ui.homeTarget === 'unstudied' ? 'selected' : ''}" data-target="unstudied">
+                <span>未出題優先</span>
+                <span class="chip-sub">未出題 ${unstudiedCount}語</span>
+              </button>
+              <button type="button" class="chip-btn ${ui.homeTarget === 'tag' ? 'selected' : ''}" data-target="tag" ${tags.length === 0 ? 'disabled' : ''}>
+                <span>範囲・タグ別</span>
+                <span class="chip-sub">${tags.length}種類</span>
+              </button>
+              <button type="button" class="chip-btn ${ui.homeTarget === 'review' ? 'selected' : ''}" data-target="review">
+                <span>復習リストのみ</span>
+                <span class="chip-sub">${reviewCount}語</span>
+              </button>
+            </div>
+
+            ${ui.homeTarget === 'tag' && tags.length > 0 ? `
+              <div style="margin-top:12px;">
+                <label class="form-label" for="home-tag-select" style="display:block; margin-bottom:6px;">出題するタグを選択</label>
+                <select id="home-tag-select" class="select">
+                  ${tags.some(t => t.startsWith('Part1')) && tags.some(t => t.startsWith('Part3')) ? `<option value="__PART1_3__" ${ui.homeTag === '__PART1_3__' ? 'selected' : ''}>Part1-3 全体 (1-600) (${state.words.filter(w => matchesTagFilter(w, '__PART1_3__')).length}語)</option>` : ''}
+                  ${tags.map(t => {
+                    const cnt = state.words.filter(w => (w.tag || '').trim() === t).length;
+                    return `<option value="${escapeHtml(t)}" ${ui.homeTag === t ? 'selected' : ''}>${escapeHtml(t)} (${cnt}語)</option>`;
+                  }).join('')}
+                </select>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="card">
+            <div class="section-label"><span>2. 出題数を選ぶ</span></div>
+            <div class="chip-grid-4" id="home-count-grid">
+              ${[10, 20, 50, 0].map(n => `
+                <button type="button" class="chip-btn ${ui.homeCount === n ? 'selected' : ''}" data-count="${n}">
+                  <span>${n === 0 ? '全問' : n + '問'}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block" id="btn-start-quiz" style="min-height:56px; font-size:16.5px; border-radius:16px;" ${poolCount === 0 ? 'disabled' : ''}>
+            ${poolCount === 0 ? '対象の単語がありません' : `隠れ4択クイズを開始（${actualCount}問）`}
+          </button>
+
+          <p class="helper-text" style="text-align:center; margin:0;">
+            最初に英単語のみ表示され、自分で意味を思い浮かべてから4択を開けます。
+          </p>
+        `;
+
+        if (hasResume) {
+          document.getElementById('btn-resume-quiz').addEventListener('click', resumeQuiz);
+          document.getElementById('btn-discard-quiz').addEventListener('click', () => {
+            openConfirmModal({
+              title: '途中経過を破棄しますか？',
+              message: '中断しているクイズの進行状況を削除します（これまでの復習リストや学習履歴は残ります）。',
+              confirmLabel: '破棄する',
+              danger: true,
+              onConfirm: () => {
+                state.quizSession = null;
+                saveState();
+                showToast('途中経過を破棄しました');
+                render();
+              }
+            });
+          });
+        }
+
+        document.querySelectorAll('#home-target-grid [data-target]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.homeTarget = btn.getAttribute('data-target');
+            render();
+          });
+        });
+
+        const tagSelect = document.getElementById('home-tag-select');
+        if (tagSelect) {
+          tagSelect.addEventListener('change', (e) => {
+            ui.homeTag = e.target.value;
+            render();
+          });
+        }
+
+        document.querySelectorAll('#home-count-grid [data-count]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.homeCount = Number(btn.getAttribute('data-count'));
+            render();
+          });
+        });
+
+        document.getElementById('btn-start-quiz').addEventListener('click', () => {
+          startQuiz(ui.homeTarget, ui.homeTag, ui.homeCount);
+        });
+      }
+
+      // ---------- QUIZ VIEW ----------
+      function renderQuiz() {
+        const s = state.quizSession;
+        if (!s || s.currentIndex >= s.queue.length) {
+          ui.tab = 'home';
+          render();
+          return;
+        }
+        const wordObj = getWordById(s.queue[s.currentIndex]);
+        if (!wordObj) {
+          nextQuizQuestion();
+          return;
+        }
+
+        const total = s.queue.length;
+        const currentNum = s.currentIndex + 1;
+        const pct = Math.round(((s.answered ? currentNum : s.currentIndex) / total) * 100);
+        const inRev = isInReview(wordObj.id);
+        const labels = ['A', 'B', 'C', 'D'];
+
+        let interactionHtml = '';
+
+        if (!s.revealed && !s.answered) {
+          interactionHtml = `
+            <div class="quiz-reveal-box">
+              <button type="button" class="btn-reveal-big" id="btn-reveal-choices">
+                <span>選択肢を表示</span>
+                <span class="btn-reveal-sub">頭の中で意味を思い浮かべてからタップ</span>
+              </button>
+              <button type="button" class="btn btn-danger-outline btn-block" id="btn-dont-know">
+                分からない（即不正解にして答えを見る）
+              </button>
+            </div>
+          `;
+        } else {
+          const choicesHtml = s.currentChoices.map((ch, idx) => {
+            let cls = 'choice-btn';
+            if (s.answered) {
+              if (ch.isCorrect) cls += ' correct';
+              else if (s.selectedIdx === idx) cls += ' wrong';
+              else cls += ' dimmed';
+            }
+            return `
+              <button type="button" class="${cls}" data-choice-idx="${idx}" ${s.answered ? 'disabled' : ''}>
+                <span class="choice-idx">${labels[idx] || idx + 1}</span>
+                <span>${escapeHtml(ch.meaning)}</span>
+              </button>
+            `;
+          }).join('');
+
+          interactionHtml = `
+            <div class="choices-list">${choicesHtml}</div>
+            ${!s.answered ? `
+              <button type="button" class="btn btn-danger-outline btn-block" id="btn-dont-know" style="margin-top:2px;">
+                分からない（即不正解にして答えを見る）
+              </button>
+            ` : ''}
+          `;
+        }
+
+        const feedbackHtml = s.answered ? `
+          <div class="feedback-card ${s.isCorrect ? 'is-correct' : 'is-wrong'}">
+            <div class="feedback-header">
+              <div class="feedback-status">
+                ${s.isCorrect ? '✓ 正解！' : (s.choseDontKnow ? '✕ 分からない（復習リストに追加済）' : '✕ 不正解（復習リストに追加済）')}
+              </div>
+              ${wordObj.tag ? `<span class="badge badge-tag">${escapeHtml(wordObj.tag)}</span>` : ''}
+            </div>
+            <div class="feedback-meaning">${escapeHtml(wordObj.meaning)}</div>
+            ${wordObj.note ? `<div class="feedback-note">${escapeHtml(wordObj.note)}</div>` : ''}
+            <button type="button" class="btn btn-sm btn-amber ${inRev ? 'active' : ''}" id="btn-quiz-toggle-review" style="align-self:flex-start;">
+              ${inRev ? ICON_STAR_FILLED + ' 復習リスト登録済（タップで解除）' : ICON_STAR_OUTLINE + ' 復習リストに入れる'}
+            </button>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="btn-next-question" style="min-height:54px; font-size:16px;">
+            ${currentNum < total ? '次の問題へ →' : '結果を見る →'}
+          </button>
+        ` : '';
+
+        mainEl.innerHTML = `
+          <div class="quiz-topbar">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-pause-home">← 中断してホームへ</button>
+            <div style="font-size:13.5px; font-weight:800; color:var(--text-sub);">${currentNum} / ${total} 問</div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+
+          <div class="quiz-word-card">
+            <div class="quiz-word-meta">
+              ${state.prefs.showPosInQuiz && wordObj.pos ? `<span class="badge badge-pos">${escapeHtml(wordObj.pos)}</span>` : ''}
+              ${inRev ? `<span class="badge badge-star">★ 復習</span>` : ''}
+            </div>
+            <div class="quiz-word-text">${escapeHtml(wordObj.word)}</div>
+            <div style="display:flex; justify-content:center;">
+              <button type="button" class="audio-btn" id="btn-quiz-audio" aria-label="発音を再生">
+                ${ICON_AUDIO}
+              </button>
+            </div>
+          </div>
+
+          ${interactionHtml}
+          ${feedbackHtml}
+        `;
+
+        document.getElementById('btn-pause-home').addEventListener('click', () => {
+          saveState();
+          ui.tab = 'home';
+          showToast('途中経過を保存しました');
+          render();
+        });
+
+        const audioBtn = document.getElementById('btn-quiz-audio');
+        audioBtn.addEventListener('click', () => speakWord(wordObj.word, audioBtn));
+
+        const revealBtn = document.getElementById('btn-reveal-choices');
+        if (revealBtn) {
+          revealBtn.addEventListener('click', () => {
+            s.revealed = true;
+            saveState();
+            render();
+          });
+        }
+
+        const dkBtn = document.getElementById('btn-dont-know');
+        if (dkBtn) {
+          dkBtn.addEventListener('click', () => {
+            recordAnswer(wordObj.id, false, true, null);
+          });
+        }
+
+        document.querySelectorAll('[data-choice-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-choice-idx'));
+            const choice = s.currentChoices[idx];
+            if (!choice) return;
+            recordAnswer(wordObj.id, Boolean(choice.isCorrect), false, idx);
+          });
+        });
+
+        const toggleRevBtn = document.getElementById('btn-quiz-toggle-review');
+        if (toggleRevBtn) {
+          toggleRevBtn.addEventListener('click', () => {
+            const added = toggleReview(wordObj.id);
+            showToast(added ? '復習リストに追加しました' : '復習リストから外しました');
+            render();
+          });
+        }
+
+        const nextBtn = document.getElementById('btn-next-question');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', nextQuizQuestion);
+        }
+      }
+
+      // ---------- QUIZ RESULT VIEW ----------
+      function renderQuizResult() {
+        const res = ui.lastResult;
+        if (!res || !Array.isArray(res.results) || res.results.length === 0) {
+          ui.tab = 'home';
+          render();
+          return;
+        }
+        const total = res.results.length;
+        const correctCount = res.results.filter(r => r.isCorrect).length;
+        const rate = Math.round((correctCount / total) * 100);
+        const wrongIds = res.results.filter(r => !r.isCorrect).map(r => r.wordId);
+        const wrongWords = wrongIds.map(id => getWordById(id)).filter(Boolean);
+
+        mainEl.innerHTML = `
+          <div class="card result-hero">
+            <div class="badge badge-tag" style="margin-bottom:8px;">${escapeHtml(res.targetLabel)}</div>
+            <div class="result-score">${correctCount} / ${total}</div>
+            <div class="result-sub">正答率 ${rate}%${wrongWords.length > 0 ? ` ・ 不正解 ${wrongWords.length}語を復習リストに追加済` : ' ・ 全問正解！'}</div>
+          </div>
+
+          <div class="row-flex" style="flex-direction:column;">
+            ${wrongWords.length > 0 ? `
+              <button type="button" class="btn btn-primary btn-block" id="btn-retry-wrong">間違えた ${wrongWords.length}語だけすぐ解き直す</button>
+            ` : ''}
+            <button type="button" class="btn btn-outline btn-block" id="btn-result-home">ホームに戻る</button>
+          </div>
+
+          ${wrongWords.length > 0 ? `
+            <div>
+              <div class="section-label"><span>間違えた単語（${wrongWords.length}語）</span></div>
+              <div class="word-list">
+                ${wrongWords.map(w => `
+                  <div class="word-row">
+                    <div class="word-row-main">
+                      <div class="word-row-head">
+                        <span class="word-row-en">${escapeHtml(w.word)}</span>
+                        ${w.pos ? `<span class="badge badge-pos">${escapeHtml(w.pos)}</span>` : ''}
+                      </div>
+                      <div class="word-row-ja">${escapeHtml(w.meaning)}</div>
+                      ${w.note ? `<div class="word-row-note">${escapeHtml(w.note)}</div>` : ''}
+                    </div>
+                    <div class="word-row-actions">
+                      <button type="button" class="audio-btn audio-btn-sm" data-speak="${escapeHtml(w.word)}" aria-label="発音">${ICON_AUDIO}</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        `;
+
+        const retryBtn = document.getElementById('btn-retry-wrong');
+        if (retryBtn) {
+          retryBtn.addEventListener('click', () => startQuiz('review', '', wrongIds.length, wrongIds));
+        }
+        document.getElementById('btn-result-home').addEventListener('click', () => {
+          ui.tab = 'home';
+          render();
+        });
+        mainEl.querySelectorAll('[data-speak]').forEach(btn => {
+          btn.addEventListener('click', () => speakWord(btn.getAttribute('data-speak'), btn));
+        });
+      }
+
+      // ---------- FLASHCARD VIEW ----------
+      function renderFlashcard() {
+        const tags = getAllTags();
+        if (ui.fcDeck.length === 0) {
+          rebuildFlashcardDeck(true);
+        } else {
+          // Filter out any deleted words
+          ui.fcDeck = ui.fcDeck.filter(id => Boolean(getWordById(id)));
+          if (ui.fcIndex >= ui.fcDeck.length) ui.fcIndex = 0;
+        }
+
+        const currentWord = ui.fcDeck.length > 0 ? getWordById(ui.fcDeck[ui.fcIndex]) : null;
+        const inRev = currentWord ? isInReview(currentWord.id) : false;
+
+        mainEl.innerHTML = `
+          <div class="card fc-controls-card">
+            <div class="seg-tabs">
+              <button type="button" class="seg-tab ${ui.fcTarget === 'all' ? 'active' : ''}" data-fc-target="all">全単語</button>
+              <button type="button" class="seg-tab ${ui.fcTarget === 'tag' ? 'active' : ''}" data-fc-target="tag" ${tags.length === 0 ? 'disabled' : ''}>タグ別</button>
+              <button type="button" class="seg-tab ${ui.fcTarget === 'review' ? 'active' : ''}" data-fc-target="review">復習のみ</button>
+            </div>
+            <div class="fc-filter-row">
+              ${ui.fcTarget === 'tag' && tags.length > 0 ? `
+                <select id="fc-tag-select" class="select flex-1" style="padding:8px 10px; font-size:13.5px;">
+                  ${tags.some(t => t.startsWith('Part1')) && tags.some(t => t.startsWith('Part3')) ? `<option value="__PART1_3__" ${ui.fcTag === '__PART1_3__' ? 'selected' : ''}>Part1-3 全体 (1-600)</option>` : ''}
+                  ${tags.map(t => `<option value="${escapeHtml(t)}" ${ui.fcTag === t ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
+                </select>
+              ` : '<div class="flex-1" style="font-size:13px; font-weight:700; color:var(--text-muted);">' + (ui.fcDeck.length > 0 ? `${ui.fcIndex + 1} / ${ui.fcDeck.length} 枚目` : '0 枚') + '</div>'}
+              <button type="button" class="toggle-pill ${ui.fcShuffle ? 'on' : ''}" id="btn-fc-shuffle">シャッフル: ${ui.fcShuffle ? 'ON' : 'OFF'}</button>
+            </div>
+          </div>
+
+          ${currentWord ? `
+            <div class="fc-stage" id="fc-stage">
+              <div class="fc-card" id="fc-card">
+                <div class="fc-card-top">
+                  <div class="row-flex">
+                    ${currentWord.pos ? `<span class="badge badge-pos">${escapeHtml(currentWord.pos)}</span>` : ''}
+                    ${currentWord.tag ? `<span class="badge badge-tag">${escapeHtml(currentWord.tag)}</span>` : ''}
+                  </div>
+                  <div class="row-flex">
+                    <button type="button" class="audio-btn audio-btn-sm" id="btn-fc-audio" aria-label="発音を再生">${ICON_AUDIO}</button>
+                    <button type="button" class="icon-btn ${inRev ? 'star-on' : ''}" id="btn-fc-star" aria-label="復習リスト切替">
+                      ${inRev ? ICON_STAR_FILLED : ICON_STAR_OUTLINE}
+                    </button>
+                  </div>
+                </div>
+
+                <div class="fc-card-center">
+                  <div class="fc-word">${escapeHtml(currentWord.word)}</div>
+                  ${ui.fcFlipped ? `
+                    <div class="fc-answer-area">
+                      <div class="fc-meaning">${escapeHtml(currentWord.meaning)}</div>
+                      ${currentWord.note ? `<div class="fc-note">${escapeHtml(currentWord.note)}</div>` : ''}
+                    </div>
+                  ` : ''}
+                </div>
+
+                <div class="fc-tap-hint">
+                  ${ui.fcFlipped ? 'タップで表面に戻す ・ 左右スワイプで切替' : 'カードをタップして意味を表示 ・ 左右スワイプで切替'}
+                </div>
+              </div>
+            </div>
+
+            <div class="fc-nav-row">
+              <button type="button" class="btn btn-outline" id="btn-fc-prev">← 前へ</button>
+              <button type="button" class="btn btn-soft" id="btn-fc-flip">${ui.fcFlipped ? '隠す' : '意味を見る'}</button>
+              <button type="button" class="btn btn-primary" id="btn-fc-next">次へ →</button>
+            </div>
+          ` : `
+            <div class="empty-state">
+              <div class="empty-state-title">表示できるカードがありません</div>
+              <p class="helper-text" style="margin:0;">別の対象を選ぶか、復習リストに単語を追加してください。</p>
+            </div>
+          `}
+        `;
+
+        document.querySelectorAll('[data-fc-target]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.fcTarget = btn.getAttribute('data-fc-target');
+            rebuildFlashcardDeck(true);
+            render();
+          });
+        });
+
+        const fcTagSel = document.getElementById('fc-tag-select');
+        if (fcTagSel) {
+          fcTagSel.addEventListener('change', (e) => {
+            ui.fcTag = e.target.value;
+            rebuildFlashcardDeck(true);
+            render();
+          });
+        }
+
+        document.getElementById('btn-fc-shuffle').addEventListener('click', () => {
+          ui.fcShuffle = !ui.fcShuffle;
+          rebuildFlashcardDeck(true);
+          render();
+        });
+
+        if (currentWord) {
+          const fcCard = document.getElementById('fc-card');
+          const fcAudio = document.getElementById('btn-fc-audio');
+          const fcStar = document.getElementById('btn-fc-star');
+
+          fcAudio.addEventListener('click', (e) => {
+            e.stopPropagation();
+            speakWord(currentWord.word, fcAudio);
+          });
+
+          fcStar.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const added = toggleReview(currentWord.id);
+            showToast(added ? '復習リストに登録しました' : '復習リストから外しました');
+            render();
+          });
+
+          // Touch Swipe Handling
+          let touchStartX = 0;
+          let touchStartY = 0;
+          let deltaX = 0;
+          let swiping = false;
+
+          fcCard.addEventListener('touchstart', (e) => {
+            if (e.touches.length !== 1) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            deltaX = 0;
+            swiping = false;
+            fcCard.style.transition = 'none';
+          }, { passive: true });
+
+          fcCard.addEventListener('touchmove', (e) => {
+            if (e.touches.length !== 1) return;
+            const dx = e.touches[0].clientX - touchStartX;
+            const dy = e.touches[0].clientY - touchStartY;
+            if (!swiping && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) {
+              swiping = true;
+            }
+            if (swiping) {
+              deltaX = dx;
+              const rot = Math.max(-6, Math.min(6, dx * 0.03));
+              fcCard.style.transform = `translateX(${dx * 0.45}px) rotate(${rot}deg)`;
+            }
+          }, { passive: true });
+
+          fcCard.addEventListener('touchend', () => {
+            fcCard.style.transition = 'transform 0.16s ease';
+            fcCard.style.transform = '';
+            if (swiping && Math.abs(deltaX) > 52) {
+              if (deltaX < 0) fcStep(1);
+              else fcStep(-1);
+            }
+            setTimeout(() => { swiping = false; deltaX = 0; }, 30);
+          });
+
+          fcCard.addEventListener('click', () => {
+            if (swiping) return;
+            ui.fcFlipped = !ui.fcFlipped;
+            render();
+          });
+
+          document.getElementById('btn-fc-prev').addEventListener('click', () => fcStep(-1));
+          document.getElementById('btn-fc-next').addEventListener('click', () => fcStep(1));
+          document.getElementById('btn-fc-flip').addEventListener('click', () => {
+            ui.fcFlipped = !ui.fcFlipped;
+            render();
+          });
+        }
+      }
+
+      // ---------- REVIEW VIEW (List + Gemini Copy + Manual Add from All Words) ----------
+      function renderReview() {
+        const reviewWords = getReviewWords();
+        const tags = getAllTags();
+
+        const sortedReview = reviewWords.slice().sort((a, b) => {
+          if (ui.reviewSort === 'wrongDesc') {
+            const diff = getWrongCount(b.id) - getWrongCount(a.id);
+            if (diff !== 0) return diff;
+          } else if (ui.reviewSort === 'addedDesc') {
+            return ((state.reviewMap[b.id] && state.reviewMap[b.id].addedAt) || 0) - ((state.reviewMap[a.id] && state.reviewMap[a.id].addedAt) || 0);
+          }
+          return a.word.localeCompare(b.word);
+        });
+
+        const geminiPreviewText = ui.showGeminiPreview ? buildGeminiPrompt(ui.geminiCopyMode) : '';
+
+        let bodyHtml = '';
+        if (ui.reviewSubTab === 'list') {
+          bodyHtml = `
+            <div class="gemini-card">
+              <div class="gemini-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+                <span>Gemini記述テスト連携</span>
+              </div>
+              <div class="gemini-desc">復習リストの単語で「英→日」記述テストを始められるプロンプトをそのままコピーします。</div>
+              <div class="row-flex">
+                <select id="gemini-mode-select" class="select flex-1" style="padding:9px 10px; font-size:13.5px;">
+                  <option value="all" ${ui.geminiCopyMode === 'all' ? 'selected' : ''}>全件コピー（${reviewWords.length}語）</option>
+                  <option value="random20" ${ui.geminiCopyMode === 'random20' ? 'selected' : ''}>ランダム20語だけコピー</option>
+                  <option value="random10" ${ui.geminiCopyMode === 'random10' ? 'selected' : ''}>ランダム10語だけコピー</option>
+                  <option value="topWrong20" ${ui.geminiCopyMode === 'topWrong20' ? 'selected' : ''}>間違いが多い順 20語コピー</option>
+                </select>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-gemini-preview" ${reviewWords.length === 0 ? 'disabled' : ''}>
+                  ${ui.showGeminiPreview ? '閉じる' : '確認'}
+                </button>
+              </div>
+              <button type="button" class="btn btn-primary btn-block" id="btn-copy-gemini" ${reviewWords.length === 0 ? 'disabled' : ''}>
+                Gemini記述テスト用にコピー
+              </button>
+              ${ui.showGeminiPreview && geminiPreviewText ? `<div class="gemini-preview">${escapeHtml(geminiPreviewText)}</div>` : ''}
+            </div>
+
+            <div class="row-flex" style="justify-content:space-between; margin-top:2px;">
+              <select id="review-sort-select" class="select" style="width:auto; padding:7px 10px; font-size:13px;">
+                <option value="wrongDesc" ${ui.reviewSort === 'wrongDesc' ? 'selected' : ''}>間違い回数が多い順</option>
+                <option value="addedDesc" ${ui.reviewSort === 'addedDesc' ? 'selected' : ''}>登録が新しい順</option>
+                <option value="alpha" ${ui.reviewSort === 'alpha' ? 'selected' : ''}>アルファベット順</option>
+              </select>
+              ${reviewWords.length > 0 ? `<button type="button" class="btn btn-danger-outline btn-sm" id="btn-clear-review">一括クリア</button>` : ''}
+            </div>
+
+            ${sortedReview.length > 0 ? `
+              <div class="word-list">
+                ${sortedReview.map(w => {
+                  const wc = getWrongCount(w.id);
+                  return `
+                    <div class="word-row">
+                      <div class="word-row-main">
+                        <div class="word-row-head">
+                          <span class="word-row-en">${escapeHtml(w.word)}</span>
+                          ${w.pos ? `<span class="badge badge-pos">${escapeHtml(w.pos)}</span>` : ''}
+                          <span class="badge badge-wrong">ミス ${wc}回</span>
+                        </div>
+                        <div class="word-row-ja">${escapeHtml(w.meaning)}</div>
+                        ${w.note ? `<div class="word-row-note">${escapeHtml(w.note)}</div>` : ''}
+                      </div>
+                      <div class="word-row-actions">
+                        <button type="button" class="audio-btn audio-btn-sm" data-speak="${escapeHtml(w.word)}" aria-label="発音">${ICON_AUDIO}</button>
+                        <button type="button" class="icon-btn danger" data-remove-review="${w.id}" aria-label="復習リストから外す">${ICON_TRASH}</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : `
+              <div class="empty-state">
+                <div class="empty-state-title">復習リストは空です</div>
+                <p class="helper-text" style="margin:0;">クイズで間違えた単語が自動で入るほか、上の「全単語から追加・解除」タブからも手動で選べます。</p>
+              </div>
+            `}
+          `;
+        } else {
+          // Manual browse & check from all words
+          const q = ui.reviewBrowseQuery.trim().toLowerCase();
+          const filtered = state.words.filter(w => {
+            const matchTag = !ui.reviewBrowseTag || (w.tag || '').trim() === ui.reviewBrowseTag;
+            const matchQ = !q || w.word.toLowerCase().includes(q) || w.meaning.toLowerCase().includes(q) || (w.tag || '').toLowerCase().includes(q);
+            return matchTag && matchQ;
+          });
+
+          bodyHtml = `
+            <div class="card" style="padding:12px;">
+              <div class="row-flex">
+                <input type="search" id="review-browse-search" class="input flex-1" placeholder="英単語・意味で検索..." value="${escapeHtml(ui.reviewBrowseQuery)}" />
+                <select id="review-browse-tag" class="select" style="width:118px; padding:10px 8px; font-size:13px;">
+                  <option value="">全タグ</option>
+                  ${tags.map(t => `<option value="${escapeHtml(t)}" ${ui.reviewBrowseTag === t ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="helper-text" style="margin-top:8px;">★ボタンをタップして復習リストへ手動追加・解除できます（現在 ${reviewWords.length}語登録中）。</div>
+            </div>
+
+            <div class="helper-text">該当: ${filtered.length}語（先頭 ${Math.min(ui.reviewBrowseLimit, filtered.length)}語を表示中）</div>
+            <div class="word-list">
+              ${filtered.length > 0 ? filtered.slice(0, ui.reviewBrowseLimit).map(w => {
+                const inRev = isInReview(w.id);
+                return `
+                  <div class="word-row" style="${inRev ? 'border-color:var(--amber-border); background:#fffdf5;' : ''}">
+                    <div class="word-row-main">
+                      <div class="word-row-head">
+                        <span class="word-row-en">${escapeHtml(w.word)}</span>
+                        ${w.pos ? `<span class="badge badge-pos">${escapeHtml(w.pos)}</span>` : ''}
+                        ${w.tag ? `<span class="badge badge-tag">${escapeHtml(w.tag)}</span>` : ''}
+                      </div>
+                      <div class="word-row-ja">${escapeHtml(w.meaning)}</div>
+                    </div>
+                    <div class="word-row-actions">
+                      <button type="button" class="audio-btn audio-btn-sm" data-speak="${escapeHtml(w.word)}" aria-label="発音">${ICON_AUDIO}</button>
+                      <button type="button" class="icon-btn ${inRev ? 'star-on' : ''}" data-toggle-review="${w.id}" aria-label="復習登録トグル">
+                        ${inRev ? ICON_STAR_FILLED : ICON_STAR_OUTLINE}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('') : `<div class="empty-state"><div class="empty-state-title">該当する単語がありません</div></div>`}
+            </div>
+            ${filtered.length > ui.reviewBrowseLimit ? `<button type="button" class="btn btn-outline btn-block" id="btn-rev-load-more">さらに50件を表示（残り ${filtered.length - ui.reviewBrowseLimit}語）</button>` : ''}
+          `;
+        }
+
+        mainEl.innerHTML = `
+          <div class="seg-tabs">
+            <button type="button" class="seg-tab ${ui.reviewSubTab === 'list' ? 'active' : ''}" data-rev-tab="list">復習リスト（${reviewWords.length}）</button>
+            <button type="button" class="seg-tab ${ui.reviewSubTab === 'browse' ? 'active' : ''}" data-rev-tab="browse">全単語から追加・解除</button>
+          </div>
+          ${bodyHtml}
+        `;
+
+        document.querySelectorAll('[data-rev-tab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.reviewSubTab = btn.getAttribute('data-rev-tab');
+            render();
+          });
+        });
+
+        mainEl.querySelectorAll('[data-speak]').forEach(btn => {
+          btn.addEventListener('click', () => speakWord(btn.getAttribute('data-speak'), btn));
+        });
+
+        if (ui.reviewSubTab === 'list') {
+          const modeSel = document.getElementById('gemini-mode-select');
+          modeSel.addEventListener('change', (e) => {
+            ui.geminiCopyMode = e.target.value;
+            if (ui.showGeminiPreview) render();
+          });
+
+          document.getElementById('btn-gemini-preview').addEventListener('click', () => {
+            ui.showGeminiPreview = !ui.showGeminiPreview;
+            render();
+          });
+
+          document.getElementById('btn-copy-gemini').addEventListener('click', () => {
+            const promptText = buildGeminiPrompt(ui.geminiCopyMode);
+            if (!promptText) return;
+            copyToClipboard(promptText, 'Gemini記述テスト用プロンプトをコピーしました！');
+          });
+
+          document.getElementById('review-sort-select').addEventListener('change', (e) => {
+            ui.reviewSort = e.target.value;
+            render();
+          });
+
+          const clearBtn = document.getElementById('btn-clear-review');
+          if (clearBtn) {
+            clearBtn.addEventListener('click', () => {
+              openConfirmModal({
+                title: '復習リストをすべてクリアしますか？',
+                message: `登録中の ${reviewWords.length}語を復習リストから解除します（単語帳データ自体は消えません）。`,
+                confirmLabel: '一括クリア',
+                danger: true,
+                onConfirm: () => {
+                  state.reviewMap = {};
+                  saveState();
+                  showToast('復習リストをクリアしました');
+                  render();
+                }
+              });
+            });
+          }
+
+          mainEl.querySelectorAll('[data-remove-review]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-remove-review');
+              removeFromReview(id);
+              saveState();
+              showToast('復習リストから外しました');
+              render();
+            });
+          });
+        } else {
+          const searchInput = document.getElementById('review-browse-search');
+          searchInput.addEventListener('input', (e) => {
+            ui.reviewBrowseQuery = e.target.value;
+            render();
+            const el = document.getElementById('review-browse-search');
+            if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+          });
+
+          document.getElementById('review-browse-tag').addEventListener('change', (e) => {
+            ui.reviewBrowseTag = e.target.value;
+            ui.reviewBrowseLimit = 50;
+            render();
+          });
+          const revMoreBtn = document.getElementById('btn-rev-load-more');
+          if (revMoreBtn) {
+            revMoreBtn.addEventListener('click', () => {
+              ui.reviewBrowseLimit += 50;
+              render();
+            });
+          }
+
+          mainEl.querySelectorAll('[data-toggle-review]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-toggle-review');
+              toggleReview(id);
+              render();
+            });
+          });
+        }
+      }
+
+      // ---------- MANAGE VIEW (CRUD + Bulk Paste + Backup) ----------
+      function openWordFormModal(wordObj) {
+        const isEdit = Boolean(wordObj);
+        const w = wordObj || { word: '', meaning: '', pos: '動', tag: '', note: '' };
+
+        openModal(`
+          <h3 class="modal-title">${isEdit ? '単語を編集' : '新しい単語を追加'}</h3>
+          <form id="word-modal-form">
+            <div class="form-group">
+              <label class="form-label" for="wf-word">英単語 *</label>
+              <input id="wf-word" class="input" required placeholder="例: implement" value="${escapeHtml(w.word)}" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="wf-meaning">日本語の意味 *</label>
+              <input id="wf-meaning" class="input" required placeholder="例: 〜を実施する、実行する" value="${escapeHtml(w.meaning)}" />
+            </div>
+            <div class="row-flex">
+              <div class="form-group flex-1">
+                <label class="form-label" for="wf-pos">品詞</label>
+                <input id="wf-pos" class="input" list="pos-suggestions" placeholder="動 / 名 / 形 / 副" value="${escapeHtml(w.pos || '')}" />
+                <datalist id="pos-suggestions">
+                  <option value="動"></option>
+                  <option value="名"></option>
+                  <option value="形"></option>
+                  <option value="副"></option>
+                  <option value="前"></option>
+                  <option value="接"></option>
+                  <option value="熟"></option>
+                </datalist>
+              </div>
+              <div class="form-group flex-1">
+                <label class="form-label" for="wf-tag">範囲・タグ</label>
+                <input id="wf-tag" class="input" placeholder="例: Stage2" value="${escapeHtml(w.tag || '')}" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="wf-note">補足メモ（多義語・フレーズ等）</label>
+              <textarea id="wf-note" class="textarea" style="min-height:74px; font-family:inherit; font-size:14px;" placeholder="例: implement a policy（政策を実施する）">${escapeHtml(w.note || '')}</textarea>
+            </div>
+            <div class="modal-actions">
+              <button type="button" class="btn btn-outline flex-1" data-modal-cancel>キャンセル</button>
+              <button type="submit" class="btn btn-primary flex-1">${isEdit ? '更新する' : '追加する'}</button>
+            </div>
+          </form>
+        `, (panel) => {
+          panel.querySelector('[data-modal-cancel]').addEventListener('click', closeModal);
+          panel.querySelector('#word-modal-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const word = panel.querySelector('#wf-word').value.trim();
+            const meaning = panel.querySelector('#wf-meaning').value.trim();
+            const pos = panel.querySelector('#wf-pos').value.trim();
+            const tag = panel.querySelector('#wf-tag').value.trim();
+            const note = panel.querySelector('#wf-note').value.trim();
+            if (!word || !meaning) {
+              showToast('英単語と意味は必須です', 'error');
+              return;
+            }
+            if (isEdit) {
+              wordObj.word = word;
+              wordObj.meaning = meaning;
+              wordObj.pos = pos;
+              wordObj.tag = tag;
+              wordObj.note = note;
+              showToast('単語を更新しました', 'success');
+            } else {
+              state.words.unshift({
+                id: generateId(),
+                word,
+                meaning,
+                pos,
+                tag,
+                note
+              });
+              showToast('単語を追加しました', 'success');
+            }
+            saveState();
+            closeModal();
+            render();
+          });
+        });
+      }
+
+      function renderManage() {
+        const tags = getAllTags();
+        let bodyHtml = '';
+
+        if (ui.manageSubTab === 'list') {
+          const q = ui.manageQuery.trim().toLowerCase();
+          const filtered = state.words.filter(w => {
+            const matchTag = !ui.manageTag || (w.tag || '').trim() === ui.manageTag;
+            const matchQ = !q || w.word.toLowerCase().includes(q) || w.meaning.toLowerCase().includes(q) || (w.note || '').toLowerCase().includes(q);
+            return matchTag && matchQ;
+          });
+
+          bodyHtml = `
+            <button type="button" class="btn btn-primary btn-block" id="btn-add-word">＋ 新しい単語を1語追加</button>
+
+            <div class="row-flex">
+              <input type="search" id="manage-search" class="input flex-1" placeholder="単語・意味・メモを検索..." value="${escapeHtml(ui.manageQuery)}" />
+              <select id="manage-tag-filter" class="select" style="width:118px; padding:10px 8px; font-size:13px;">
+                <option value="">全タグ</option>
+                ${tags.map(t => `<option value="${escapeHtml(t)}" ${ui.manageTag === t ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="helper-text">該当: ${filtered.length} / 全 ${state.words.length}語（先頭 ${Math.min(ui.manageLimit, filtered.length)}語を表示中）</div>
+
+            <div class="word-list">
+              ${filtered.length > 0 ? filtered.slice(0, ui.manageLimit).map(w => `
+                <div class="word-row">
+                  <div class="word-row-main">
+                    <div class="word-row-head">
+                      <span class="word-row-en">${escapeHtml(w.word)}</span>
+                      ${w.pos ? `<span class="badge badge-pos">${escapeHtml(w.pos)}</span>` : ''}
+                      ${w.tag ? `<span class="badge badge-tag">${escapeHtml(w.tag)}</span>` : ''}
+                    </div>
+                    <div class="word-row-ja">${escapeHtml(w.meaning)}</div>
+                    ${w.note ? `<div class="word-row-note">${escapeHtml(w.note)}</div>` : ''}
+                  </div>
+                  <div class="word-row-actions">
+                    <button type="button" class="audio-btn audio-btn-sm" data-speak="${escapeHtml(w.word)}" aria-label="発音">${ICON_AUDIO}</button>
+                    <button type="button" class="icon-btn" data-edit-word="${w.id}" aria-label="編集">${ICON_EDIT}</button>
+                    <button type="button" class="icon-btn danger" data-delete-word="${w.id}" aria-label="削除">${ICON_TRASH}</button>
+                  </div>
+                </div>
+              `).join('') : `<div class="empty-state"><div class="empty-state-title">該当する単語がありません</div></div>`}
+            </div>
+            ${filtered.length > ui.manageLimit ? `<button type="button" class="btn btn-outline btn-block" id="btn-manage-load-more">さらに50件を表示（残り ${filtered.length - ui.manageLimit}語）</button>` : ''}
+          `;
+        } else if (ui.manageSubTab === 'bulk') {
+          const placeholder = ui.bulkFormat === 'csv'
+            ? 'compel, 〜に強制する, 動, Stage2, compel A to do\nscarce, 乏しい・不足した, 形, Stage3, scarce resources'
+            : '[\n  {\n    "word": "compel",\n    "meaning": "〜に強制する",\n    "pos": "動",\n    "tag": "Stage2",\n    "note": "compel A to do"\n  }\n]';
+
+          bodyHtml = `
+            <div class="card">
+              <div class="section-label"><span>貼り付け形式</span></div>
+              <div class="seg-tabs" style="margin-bottom:12px;">
+                <button type="button" class="seg-tab ${ui.bulkFormat === 'csv' ? 'active' : ''}" data-bulk-fmt="csv">行形式（カンマ / タブ）</button>
+                <button type="button" class="seg-tab ${ui.bulkFormat === 'json' ? 'active' : ''}" data-bulk-fmt="json">JSON形式</button>
+              </div>
+
+              <p class="helper-text" style="margin:0 0 10px;">
+                ${ui.bulkFormat === 'csv'
+                  ? '1行1語：<code>英単語, 意味, 品詞, 範囲タグ, 補足メモ</code>（品詞以降は省略可。スプレッドシートからのタブ区切りコピーにも対応）'
+                  : '単語オブジェクトのJSON配列を貼り付けて既存データに追記します。'}
+              </p>
+
+              <textarea id="bulk-textarea" class="textarea" placeholder="${escapeHtml(placeholder)}">${escapeHtml(ui.bulkText)}</textarea>
+
+              <div class="section-label" style="margin-top:14px;"><span>同じ英単語が既に存在する場合</span></div>
+              <div class="chip-grid" style="margin-bottom:14px;">
+                <button type="button" class="chip-btn ${ui.bulkDuplicate === 'skip' ? 'selected' : ''}" data-bulk-dup="skip">スキップ（既存維持）</button>
+                <button type="button" class="chip-btn ${ui.bulkDuplicate === 'overwrite' ? 'selected' : ''}" data-bulk-dup="overwrite">上書き更新する</button>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-block" id="btn-run-bulk">一括追加を実行する</button>
+            </div>
+          `;
+        } else {
+          // Backup Tab
+          bodyHtml = `
+            <div class="card">
+              <div class="section-label"><span>全データのバックアップ（エクスポート）</span></div>
+              <p class="helper-text" style="margin:0 0 12px;">単語帳・復習リスト・学習履歴・クイズ途中経過をまとめてJSON形式で保存します。</p>
+              <div class="row-flex">
+                <button type="button" class="btn btn-primary flex-1" id="btn-export-file">JSONダウンロード</button>
+                <button type="button" class="btn btn-outline" id="btn-export-copy">コピー</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-label"><span>バックアップから復元（インポート）</span></div>
+              <p class="helper-text" style="margin:0 0 12px;">エクスポートしたJSONファイルを選択すると、全データを復元します（現在のデータは上書きされます）。</p>
+              <input type="file" id="import-file-input" accept=".json,application/json" class="hidden" />
+              <button type="button" class="btn btn-soft btn-block" id="btn-import-file">JSONファイルを選択して復元</button>
+            </div>
+
+            <div class="card" style="border-color:var(--danger-border);">
+              <div class="section-label"><span style="color:var(--danger);">データの初期化</span></div>
+              <p class="helper-text" style="margin:0 0 12px;">初期データ（全1,000熟語）の状態にリセットします（復習リスト・学習履歴も初期化されます）。</p>
+              <button type="button" class="btn btn-danger-outline btn-block" id="btn-reset-sample">初期サンプルデータに戻す</button>
+            </div>
+          `;
+        }
+
+        mainEl.innerHTML = `
+          <div class="seg-tabs">
+            <button type="button" class="seg-tab ${ui.manageSubTab === 'list' ? 'active' : ''}" data-m-tab="list">一覧・編集</button>
+            <button type="button" class="seg-tab ${ui.manageSubTab === 'bulk' ? 'active' : ''}" data-m-tab="bulk">一括追加</button>
+            <button type="button" class="seg-tab ${ui.manageSubTab === 'backup' ? 'active' : ''}" data-m-tab="backup">バックアップ</button>
+          </div>
+          ${bodyHtml}
+        `;
+
+        document.querySelectorAll('[data-m-tab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.manageSubTab = btn.getAttribute('data-m-tab');
+            render();
+          });
+        });
+
+        if (ui.manageSubTab === 'list') {
+          document.getElementById('btn-add-word').addEventListener('click', () => openWordFormModal(null));
+
+          const searchEl = document.getElementById('manage-search');
+          searchEl.addEventListener('input', (e) => {
+            ui.manageQuery = e.target.value;
+            render();
+            const nextEl = document.getElementById('manage-search');
+            if (nextEl) { nextEl.focus(); nextEl.setSelectionRange(nextEl.value.length, nextEl.value.length); }
+          });
+
+          document.getElementById('manage-tag-filter').addEventListener('change', (e) => {
+            ui.manageTag = e.target.value;
+            ui.manageLimit = 50;
+            render();
+          });
+          const manageMoreBtn = document.getElementById('btn-manage-load-more');
+          if (manageMoreBtn) {
+            manageMoreBtn.addEventListener('click', () => {
+              ui.manageLimit += 50;
+              render();
+            });
+          }
+
+          mainEl.querySelectorAll('[data-speak]').forEach(btn => {
+            btn.addEventListener('click', () => speakWord(btn.getAttribute('data-speak'), btn));
+          });
+
+          mainEl.querySelectorAll('[data-edit-word]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const w = getWordById(btn.getAttribute('data-edit-word'));
+              if (w) openWordFormModal(w);
+            });
+          });
+
+          mainEl.querySelectorAll('[data-delete-word]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-delete-word');
+              const w = getWordById(id);
+              if (!w) return;
+              openConfirmModal({
+                title: `「${w.word}」を削除しますか？`,
+                message: '単語帳および復習リストから完全に削除されます。',
+                confirmLabel: '削除する',
+                danger: true,
+                onConfirm: () => {
+                  state.words = state.words.filter(item => item.id !== id);
+                  delete state.reviewMap[id];
+                  delete state.stats[id];
+                  saveState();
+                  showToast(`「${w.word}」を削除しました`);
+                  render();
+                }
+              });
+            });
+          });
+        } else if (ui.manageSubTab === 'bulk') {
+          const ta = document.getElementById('bulk-textarea');
+          ta.addEventListener('input', (e) => { ui.bulkText = e.target.value; });
+
+          document.querySelectorAll('[data-bulk-fmt]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              ui.bulkFormat = btn.getAttribute('data-bulk-fmt');
+              render();
+            });
+          });
+
+          document.querySelectorAll('[data-bulk-dup]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              ui.bulkDuplicate = btn.getAttribute('data-bulk-dup');
+              render();
+            });
+          });
+
+          document.getElementById('btn-run-bulk').addEventListener('click', () => {
+            const { items, error } = parseBulkInput(ui.bulkText, ui.bulkFormat);
+            if (error) {
+              showToast(error, 'error');
+              return;
+            }
+            const res = executeBulkImport(items, ui.bulkDuplicate);
+            ui.bulkText = '';
+            showToast(`追加 ${res.added}語 / 上書き ${res.updated}語 / スキップ ${res.skipped}語`, 'success');
+            ui.manageSubTab = 'list';
+            render();
+          });
+        } else {
+          const getExportJson = () => JSON.stringify({
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            words: state.words,
+            reviewMap: state.reviewMap,
+            stats: state.stats,
+            quizSession: state.quizSession,
+            prefs: state.prefs
+          }, null, 2);
+
+          document.getElementById('btn-export-file').addEventListener('click', () => {
+            try {
+              const blob = new Blob([getExportJson()], { type: 'application/json' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              const dateStr = new Date().toISOString().slice(0, 10);
+              a.href = url;
+              a.download = `idiom_backup_${dateStr}.json`;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              URL.revokeObjectURL(url);
+              showToast('バックアップJSONをダウンロードしました', 'success');
+            } catch (e) {
+              showToast('ダウンロードに失敗しました。コピーをお試しください。', 'error');
+            }
+          });
+
+          document.getElementById('btn-export-copy').addEventListener('click', () => {
+            copyToClipboard(getExportJson(), '全データのJSONをコピーしました');
+          });
+
+          const fileInput = document.getElementById('import-file-input');
+          document.getElementById('btn-import-file').addEventListener('click', () => fileInput.click());
+          fileInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              try {
+                const parsed = JSON.parse(String(reader.result || ''));
+                if (!parsed || !Array.isArray(parsed.words)) {
+                  showToast('無効なバックアップファイルです', 'error');
+                  return;
+                }
+                openConfirmModal({
+                  title: 'バックアップを復元しますか？',
+                  message: `ファイル内の ${parsed.words.length}語と復習・履歴データで現在のデータを上書き復元します。`,
+                  confirmLabel: '復元する',
+                  danger: false,
+                  onConfirm: () => {
+                    state = {
+                      version: 1,
+                      words: parsed.words,
+                      reviewMap: parsed.reviewMap && typeof parsed.reviewMap === 'object' ? parsed.reviewMap : {},
+                      stats: parsed.stats && typeof parsed.stats === 'object' ? parsed.stats : {},
+                      quizSession: parsed.quizSession || null,
+                      prefs: parsed.prefs && typeof parsed.prefs === 'object' ? parsed.prefs : { showPosInQuiz: true }
+                    };
+                    saveState();
+                    showToast(`${state.words.length}語のデータを復元しました`, 'success');
+                    ui.tab = 'home';
+                    render();
+                  }
+                });
+              } catch (err) {
+                showToast('JSONの読み込みに失敗しました', 'error');
+              }
+              fileInput.value = '';
+            };
+            reader.readAsText(file);
+          });
+
+          document.getElementById('btn-reset-sample').addEventListener('click', () => {
+            openConfirmModal({
+              title: '初期サンプルデータに戻しますか？',
+              message: '追加した単語・復習リスト・学習履歴はすべて消去され、初期1,000熟語の状態に戻ります。',
+              confirmLabel: '初期化する',
+              danger: true,
+              onConfirm: () => {
+                state = createDefaultState();
+                saveState();
+                showToast('初期データ（1,000熟語）に戻しました');
+                ui.tab = 'home';
+                render();
+              }
+            });
+          });
+        }
+      }
+
+      // ==========================================
+      // 9. Global Navigation & Keyboard Shortcuts
+      // ==========================================
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextTab = btn.getAttribute('data-tab');
+          ui.tab = nextTab;
+          if (nextTab === 'flashcard') {
+            rebuildFlashcardDeck(false);
+          }
+          render();
+        });
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (modalBackdrop && !modalBackdrop.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeModal();
+          return;
+        }
+        if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+
+        if (ui.tab === 'flashcard') {
+          if (e.key === 'ArrowRight') fcStep(1);
+          else if (e.key === 'ArrowLeft') fcStep(-1);
+          else if (e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            ui.fcFlipped = !ui.fcFlipped;
+            render();
+          }
+        }
+      });
+
+      // Initial render
+      render();
+    })();
+  </script>
+</body>
+</html>
